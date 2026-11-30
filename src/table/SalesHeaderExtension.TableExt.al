@@ -3946,14 +3946,18 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                                         ListeCF := CopyStr(NouvelleListeCF, 1, 100) //Copystr juste pour eviter l'alerte CodeCop;
                                 end;
                             until TamponSuiviAchatsDocument.Next() = 0;
+                    end;
+                    if TableTampon."Article divers" then
+                        QteAchetee := 0
+                    else
                         if QteAchetee < TableTampon.Quantite then begin
                             TableTampon."Infos prepa" := 'Stock';
                             if ListeCF <> '' then
                                 TableTampon."Infos prepa" := copystr(TableTampon."Infos prepa" + '+' + ListeCF, 1, 100);
                         end else
                             TableTampon."Infos prepa" := copystr(ListeCF, 1, 100);
-                        TableTampon.Modify();
-                    end;
+                    TableTampon.Modify();
+                    //Message(TableTampon."Infos prepa");
                 until TableTampon.Next() = 0;
             end;
             //KAN.FHA 26/11/2026 FIN

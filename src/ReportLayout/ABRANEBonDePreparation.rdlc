@@ -10,178 +10,6 @@
       <rd:DataSourceID>4465c6a7-2b0e-4668-ba38-a5cf10dcfef8</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="DocType_SalesHeader">
-          <DataField>DocType_SalesHeader</DataField>
-        </Field>
-        <Field Name="No_SalesHeader">
-          <DataField>No_SalesHeader</DataField>
-        </Field>
-        <Field Name="Version">
-          <DataField>Version</DataField>
-        </Field>
-        <Field Name="DateVersion">
-          <DataField>DateVersion</DataField>
-        </Field>
-        <Field Name="DocDate_SalesHeader">
-          <DataField>DocDate_SalesHeader</DataField>
-        </Field>
-        <Field Name="ShipToContact_SalesHeader">
-          <DataField>ShipToContact_SalesHeader</DataField>
-        </Field>
-        <Field Name="Comments_SalesHeader">
-          <DataField>Comments_SalesHeader</DataField>
-        </Field>
-        <Field Name="CommentairesPrepaTxt">
-          <DataField>CommentairesPrepaTxt</DataField>
-        </Field>
-        <Field Name="LabelNoLocationName_SalesHeader">
-          <DataField>LabelNoLocationName_SalesHeader</DataField>
-        </Field>
-        <Field Name="NoLocationName_SalesHeader">
-          <DataField>NoLocationName_SalesHeader</DataField>
-        </Field>
-        <Field Name="LabelCommentaire">
-          <DataField>LabelCommentaire</DataField>
-        </Field>
-        <Field Name="LabellTotalWeight">
-          <DataField>LabellTotalWeight</DataField>
-        </Field>
-        <Field Name="LabelPrepNoArticle">
-          <DataField>LabelPrepNoArticle</DataField>
-        </Field>
-        <Field Name="LabelPrepDesignation">
-          <DataField>LabelPrepDesignation</DataField>
-        </Field>
-        <Field Name="LabelPrepQuantite">
-          <DataField>LabelPrepQuantite</DataField>
-        </Field>
-        <Field Name="LabelPrepPhase">
-          <DataField>LabelPrepPhase</DataField>
-        </Field>
-        <Field Name="LabelPrepNoCdeFourn">
-          <DataField>LabelPrepNoCdeFourn</DataField>
-        </Field>
-        <Field Name="LabelPrepNoPalette">
-          <DataField>LabelPrepNoPalette</DataField>
-        </Field>
-        <Field Name="LabelPrepManquants">
-          <DataField>LabelPrepManquants</DataField>
-        </Field>
-        <Field Name="ColonneCommentaireLbl">
-          <DataField>ColonneCommentaireLbl</DataField>
-        </Field>
-        <Field Name="Phase1Txt">
-          <DataField>Phase1Txt</DataField>
-        </Field>
-        <Field Name="Phase2Txt">
-          <DataField>Phase2Txt</DataField>
-        </Field>
-        <Field Name="Phase3Txt">
-          <DataField>Phase3Txt</DataField>
-        </Field>
-        <Field Name="DateChargementPhase1">
-          <DataField>DateChargementPhase1</DataField>
-        </Field>
-        <Field Name="DateChargementPhase2">
-          <DataField>DateChargementPhase2</DataField>
-        </Field>
-        <Field Name="DateChargementPhase3">
-          <DataField>DateChargementPhase3</DataField>
-        </Field>
-        <Field Name="DateLivraisonPhase1">
-          <DataField>DateLivraisonPhase1</DataField>
-        </Field>
-        <Field Name="DateLivraisonPhase2">
-          <DataField>DateLivraisonPhase2</DataField>
-        </Field>
-        <Field Name="DateLivraisonPhase3">
-          <DataField>DateLivraisonPhase3</DataField>
-        </Field>
-        <Field Name="AutresPhasesTxt">
-          <DataField>AutresPhasesTxt</DataField>
-        </Field>
-        <Field Name="SalesCopyText">
-          <DataField>SalesCopyText</DataField>
-        </Field>
-        <Field Name="TitreDocumentFRALbl">
-          <DataField>TitreDocumentFRALbl</DataField>
-        </Field>
-        <Field Name="SalesPersonText">
-          <DataField>SalesPersonText</DataField>
-        </Field>
-        <Field Name="SalesPurchPersonName">
-          <DataField>SalesPurchPersonName</DataField>
-        </Field>
-        <Field Name="ReferenceText">
-          <DataField>ReferenceText</DataField>
-        </Field>
-        <Field Name="OutputNo">
-          <DataField>OutputNo</DataField>
-        </Field>
-        <Field Name="PageCaption">
-          <DataField>PageCaption</DataField>
-        </Field>
-        <Field Name="SalesHeaderNoCaption">
-          <DataField>SalesHeaderNoCaption</DataField>
-        </Field>
-        <Field Name="ShiptoAddrCaption">
-          <DataField>ShiptoAddrCaption</DataField>
-        </Field>
-        <Field Name="ShipToAddr1">
-          <DataField>ShipToAddr1</DataField>
-        </Field>
-        <Field Name="ShipToAddr2">
-          <DataField>ShipToAddr2</DataField>
-        </Field>
-        <Field Name="ShipToAddr3">
-          <DataField>ShipToAddr3</DataField>
-        </Field>
-        <Field Name="ShipToAddr4">
-          <DataField>ShipToAddr4</DataField>
-        </Field>
-        <Field Name="ShipToAddr5">
-          <DataField>ShipToAddr5</DataField>
-        </Field>
-        <Field Name="ShipToAddr6">
-          <DataField>ShipToAddr6</DataField>
-        </Field>
-        <Field Name="ShipToAddr7">
-          <DataField>ShipToAddr7</DataField>
-        </Field>
-        <Field Name="ShipToAddr8">
-          <DataField>ShipToAddr8</DataField>
-        </Field>
-        <Field Name="Lig_NoLigne">
-          <DataField>Lig_NoLigne</DataField>
-        </Field>
-        <Field Name="Lig_NoArticle">
-          <DataField>Lig_NoArticle</DataField>
-        </Field>
-        <Field Name="Lig_Designation">
-          <DataField>Lig_Designation</DataField>
-        </Field>
-        <Field Name="Lig_Quantite">
-          <DataField>Lig_Quantite</DataField>
-        </Field>
-        <Field Name="Lig_QuantiteFormat">
-          <DataField>Lig_QuantiteFormat</DataField>
-        </Field>
-        <Field Name="Lig_Phase">
-          <DataField>Lig_Phase</DataField>
-        </Field>
-        <Field Name="InfosPrepa">
-          <DataField>InfosPrepa</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -2513,12 +2341,6 @@ Cstr(Fields!LabelCommentaire.value)+ Chr(177) +
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -2614,4 +2436,176 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>1c018c53-9485-45b8-86c3-49eb2763c85f</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="DocType_SalesHeader">
+          <DataField>DocType_SalesHeader</DataField>
+        </Field>
+        <Field Name="No_SalesHeader">
+          <DataField>No_SalesHeader</DataField>
+        </Field>
+        <Field Name="Version">
+          <DataField>Version</DataField>
+        </Field>
+        <Field Name="DateVersion">
+          <DataField>DateVersion</DataField>
+        </Field>
+        <Field Name="DocDate_SalesHeader">
+          <DataField>DocDate_SalesHeader</DataField>
+        </Field>
+        <Field Name="ShipToContact_SalesHeader">
+          <DataField>ShipToContact_SalesHeader</DataField>
+        </Field>
+        <Field Name="Comments_SalesHeader">
+          <DataField>Comments_SalesHeader</DataField>
+        </Field>
+        <Field Name="CommentairesPrepaTxt">
+          <DataField>CommentairesPrepaTxt</DataField>
+        </Field>
+        <Field Name="LabelNoLocationName_SalesHeader">
+          <DataField>LabelNoLocationName_SalesHeader</DataField>
+        </Field>
+        <Field Name="NoLocationName_SalesHeader">
+          <DataField>NoLocationName_SalesHeader</DataField>
+        </Field>
+        <Field Name="LabelCommentaire">
+          <DataField>LabelCommentaire</DataField>
+        </Field>
+        <Field Name="LabellTotalWeight">
+          <DataField>LabellTotalWeight</DataField>
+        </Field>
+        <Field Name="LabelPrepNoArticle">
+          <DataField>LabelPrepNoArticle</DataField>
+        </Field>
+        <Field Name="LabelPrepDesignation">
+          <DataField>LabelPrepDesignation</DataField>
+        </Field>
+        <Field Name="LabelPrepQuantite">
+          <DataField>LabelPrepQuantite</DataField>
+        </Field>
+        <Field Name="LabelPrepPhase">
+          <DataField>LabelPrepPhase</DataField>
+        </Field>
+        <Field Name="LabelPrepNoCdeFourn">
+          <DataField>LabelPrepNoCdeFourn</DataField>
+        </Field>
+        <Field Name="LabelPrepNoPalette">
+          <DataField>LabelPrepNoPalette</DataField>
+        </Field>
+        <Field Name="LabelPrepManquants">
+          <DataField>LabelPrepManquants</DataField>
+        </Field>
+        <Field Name="ColonneCommentaireLbl">
+          <DataField>ColonneCommentaireLbl</DataField>
+        </Field>
+        <Field Name="Phase1Txt">
+          <DataField>Phase1Txt</DataField>
+        </Field>
+        <Field Name="Phase2Txt">
+          <DataField>Phase2Txt</DataField>
+        </Field>
+        <Field Name="Phase3Txt">
+          <DataField>Phase3Txt</DataField>
+        </Field>
+        <Field Name="DateChargementPhase1">
+          <DataField>DateChargementPhase1</DataField>
+        </Field>
+        <Field Name="DateChargementPhase2">
+          <DataField>DateChargementPhase2</DataField>
+        </Field>
+        <Field Name="DateChargementPhase3">
+          <DataField>DateChargementPhase3</DataField>
+        </Field>
+        <Field Name="DateLivraisonPhase1">
+          <DataField>DateLivraisonPhase1</DataField>
+        </Field>
+        <Field Name="DateLivraisonPhase2">
+          <DataField>DateLivraisonPhase2</DataField>
+        </Field>
+        <Field Name="DateLivraisonPhase3">
+          <DataField>DateLivraisonPhase3</DataField>
+        </Field>
+        <Field Name="AutresPhasesTxt">
+          <DataField>AutresPhasesTxt</DataField>
+        </Field>
+        <Field Name="SalesCopyText">
+          <DataField>SalesCopyText</DataField>
+        </Field>
+        <Field Name="TitreDocumentFRALbl">
+          <DataField>TitreDocumentFRALbl</DataField>
+        </Field>
+        <Field Name="SalesPersonText">
+          <DataField>SalesPersonText</DataField>
+        </Field>
+        <Field Name="SalesPurchPersonName">
+          <DataField>SalesPurchPersonName</DataField>
+        </Field>
+        <Field Name="ReferenceText">
+          <DataField>ReferenceText</DataField>
+        </Field>
+        <Field Name="OutputNo">
+          <DataField>OutputNo</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="SalesHeaderNoCaption">
+          <DataField>SalesHeaderNoCaption</DataField>
+        </Field>
+        <Field Name="ShiptoAddrCaption">
+          <DataField>ShiptoAddrCaption</DataField>
+        </Field>
+        <Field Name="ShipToAddr1">
+          <DataField>ShipToAddr1</DataField>
+        </Field>
+        <Field Name="ShipToAddr2">
+          <DataField>ShipToAddr2</DataField>
+        </Field>
+        <Field Name="ShipToAddr3">
+          <DataField>ShipToAddr3</DataField>
+        </Field>
+        <Field Name="ShipToAddr4">
+          <DataField>ShipToAddr4</DataField>
+        </Field>
+        <Field Name="ShipToAddr5">
+          <DataField>ShipToAddr5</DataField>
+        </Field>
+        <Field Name="ShipToAddr6">
+          <DataField>ShipToAddr6</DataField>
+        </Field>
+        <Field Name="ShipToAddr7">
+          <DataField>ShipToAddr7</DataField>
+        </Field>
+        <Field Name="ShipToAddr8">
+          <DataField>ShipToAddr8</DataField>
+        </Field>
+        <Field Name="Lig_NoLigne">
+          <DataField>Lig_NoLigne</DataField>
+        </Field>
+        <Field Name="Lig_NoArticle">
+          <DataField>Lig_NoArticle</DataField>
+        </Field>
+        <Field Name="Lig_Designation">
+          <DataField>Lig_Designation</DataField>
+        </Field>
+        <Field Name="Lig_Quantite">
+          <DataField>Lig_Quantite</DataField>
+        </Field>
+        <Field Name="Lig_QuantiteFormat">
+          <DataField>Lig_QuantiteFormat</DataField>
+        </Field>
+        <Field Name="Lig_Phase">
+          <DataField>Lig_Phase</DataField>
+        </Field>
+        <Field Name="InfosPrepa">
+          <DataField>InfosPrepa</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

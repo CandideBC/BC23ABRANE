@@ -329,8 +329,11 @@ page 50123 "Fiche saisie expedition"
                 begin
                     EnteteVente.SetRange("Document Type", Rec."Document Type");
                     EnteteVente.SetRange("No.", Rec."No.");
-                    if EnteteVente.FindFirst() then
+                    if EnteteVente.FindFirst() then begin
+                        EnteteVente.EtablirSuiviAchats();
+                        Commit();
                         Report.Run(Report::"ABRANE : recap achats vente", true, true, EnteteVente);
+                    end;
                 end;
             }
             action(Expedier)
@@ -362,9 +365,6 @@ page 50123 "Fiche saisie expedition"
                     DetailPalettesFourni: Boolean;
 
                 begin
-                    //if not Confirm(ConfirmerExpedierQst, false) then
-                    //    Error(AnnulationExpedierErr);
-
                     Rec.CalcSubTotal(Rec);
                     Commit();
 

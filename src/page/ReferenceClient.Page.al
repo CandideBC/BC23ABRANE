@@ -4,6 +4,7 @@ page 50037 "Reference client"
     UsageCategory = Lists;
     PageType = List;
     SourceTable = "Reference client";
+    Caption = 'Références clients';
 
     layout
     {

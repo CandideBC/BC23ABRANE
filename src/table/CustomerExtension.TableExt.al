@@ -48,7 +48,7 @@ tableextension 50027 CustomerExtension extends Customer
             begin
                 if ("Code enseigne" <> '') and (Rec."Payment Terms Code" = '') then
                     if Enseigne.get("Code enseigne") then
-                        if confirm(MAJCondPaiementQst,true) then begin
+                        if confirm(MAJCondPaiementQst,true,Enseigne.Code) then begin
                             Rec.validate("Payment Terms Code",Enseigne."Code conditions paiement");
                             Rec.Validate("Code cond. paiement acomptes",Enseigne."Code conditions paiement");
                             Rec.Validate("Code cond. paiement situation",Enseigne."Code conditions paiement");

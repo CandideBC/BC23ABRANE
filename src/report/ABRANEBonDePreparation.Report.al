@@ -201,7 +201,7 @@ report 50012 "ABRANE : bon de preparation"
                         column(Lig_Phase; Phase)
                         {
                         }
-                        column(InfosPrepa; InfosPrepa)
+                        column(InfosPrepa; "Infos prepa")
                         {
                         }
 
@@ -386,7 +386,7 @@ report 50012 "ABRANE : bon de preparation"
         AutresPhasesLbl: Label 'Autres phases : voir récap infos achat';
         AutresPhasesTxt: Text[80];
         NomChantier: Text[50];
-        InfosPrepa: Text[80];
+        InfosPrepa: Text[100];
         CommentairesPrepaTxt: Text;
         MontantDernArchive: Decimal;
         NoVersionDernArchive : integer; 

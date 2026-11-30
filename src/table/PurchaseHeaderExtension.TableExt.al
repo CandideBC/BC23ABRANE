@@ -1124,7 +1124,7 @@ tableextension 50021 PurchaseHeaderExtension extends "Purchase Header"
         lLigneAchat.SETRANGE("Document Type", "Document Type");
         lLigneAchat.SETRANGE("Document No.", "No.");
         lLigneAchat.SETRANGE(Type, lLigneAchat.Type::Item);
-        if lLigneAchat.FINDSET(TRUE) THEN
+        if lLigneAchat.FINDSET(true) THEN
             repeat
                 if not lLigneAchat."Article divers" THEN
                     if TraductionArticle.GET(lLigneAchat."No.", lLigneAchat."Variant Code", 'ENU') then begin
