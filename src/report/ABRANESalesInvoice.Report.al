@@ -588,6 +588,14 @@ report 50006 "ABRANE : Sales - Invoice"
                             AutoFormatExpression = "Sales Invoice Header"."Currency Code";
                             AutoFormatType = 1;
                         }
+                        /*
+                        column(SubTot; SousTotal)
+                        {
+                        }
+                        */
+                        column(SubAmount; "Sales Invoice Line"."SubTotal Amount")
+                        {
+                        }
                         column(TotalInvoiceDiscAmt; TotalInvoiceDiscountAmount)
                         {
                             AutoFormatExpression = "Sales Invoice Header"."Currency Code";

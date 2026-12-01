@@ -95,7 +95,7 @@ codeunit 50017 ConsommerEventsCodeunits
 
         //KAN.FHA 17/11/2026 DEBUT
         if SalesInvoiceHeader."Code chantier" <> '' then
-            if not DocumentChantier.Get(SalesInvoiceHeader."Code chantier",DocumentChantier."Type document"::"Facture vente",SalesInvoiceHeader."No.") then begin
+            if not DocumentChantier.Get(SalesInvoiceHeader."Code chantier", DocumentChantier."Type document"::"Facture vente", SalesInvoiceHeader."No.") then begin
                 DocumentChantier.Init();
                 DocumentChantier."Code chantier" := SalesInvoiceHeader."Code chantier";
                 DocumentChantier."Type document" := DocumentChantier."Type document"::"Facture vente";
@@ -121,7 +121,7 @@ codeunit 50017 ConsommerEventsCodeunits
         end;
         //KAN.FHA 17/11/2026 DEBUT
         if SalesCrMemoHeader."Code chantier" <> '' then
-            if not DocumentChantier.Get(SalesCrMemoHeader."Code chantier",DocumentChantier."Type document"::"Facture vente",SalesCrMemoHeader."No.") then begin
+            if not DocumentChantier.Get(SalesCrMemoHeader."Code chantier", DocumentChantier."Type document"::"Facture vente", SalesCrMemoHeader."No.") then begin
                 DocumentChantier.Init();
                 DocumentChantier."Code chantier" := SalesCrMemoHeader."Code chantier";
                 DocumentChantier."Type document" := DocumentChantier."Type document"::"Avoir vente";
@@ -502,6 +502,42 @@ codeunit 50017 ConsommerEventsCodeunits
         //KAN.FHA 30/10/2026 DEBUT
         SalesShipmentHeader.Modify();
         //KAN.FHA 30/10/2026 FIN
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterSalesInvLineInsert, '', false, false)]
+    local procedure OnAfterSalesInvLineInsert(var SalesInvLine: Record "Sales Invoice Line")
+    begin
+        // les paramètres suivants de l'événement peuvent être omis
+        CalcSubTotal(SalesInvLine);
+    end;
+
+    procedure CalcSubTotal(var pLigneFinTotal: Record "Sales Invoice Line")
+    var
+        lLine: Record "Sales Invoice Line";
+        //lTotal: Decimal;
+        lStartLineNo: Integer;
+    begin
+        if pLigneFinTotal."Type ligne" <> pLigneFinTotal."Type ligne"::"Fin total" then
+            exit;
+
+        // 1. Dernier "Début total" avant cette ligne
+        lLine.SetRange("Document No.", pLigneFinTotal."Document No.");
+        lLine.SetFilter("Line No.", '<%1', pLigneFinTotal."Line No.");
+        lLine.SetRange("Type ligne", lLine."Type ligne"::"Début total");
+        if lLine.FindLast() then
+            lStartLineNo := lLine."Line No."
+        else
+            lStartLineNo := 0;
+
+        // 2. Somme des lignes entre ce début et la fin
+        lLine.Reset();
+        lLine.SetRange("Document No.", pLigneFinTotal."Document No.");
+        lLine.SetFilter("Line No.", '>%1&<%2', lStartLineNo, pLigneFinTotal."Line No.");
+        lLine.SetRange("Eco Tax Furniture Line", false);
+        lLine.CalcSums("Line Amount");
+
+        pLigneFinTotal."SubTotal Amount" := lLine."Line Amount";
+        pLigneFinTotal.Modify();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 81, OnBeforeConfirmSalesPost, '', false, false)]
@@ -1142,7 +1178,7 @@ codeunit 50017 ConsommerEventsCodeunits
 
         //KAN.FHA 17/11/2026 DEBUT
         if PurchInvHeader."Code chantier" <> '' then
-            if not DocumentChantier.Get(PurchInvHeader."Code chantier",DocumentChantier."Type document"::"Facture achat",PurchInvHeader."No.") then begin
+            if not DocumentChantier.Get(PurchInvHeader."Code chantier", DocumentChantier."Type document"::"Facture achat", PurchInvHeader."No.") then begin
                 DocumentChantier.Init();
                 DocumentChantier."Code chantier" := PurchInvHeader."Code chantier";
                 DocumentChantier."Type document" := DocumentChantier."Type document"::"Facture achat";
@@ -1151,7 +1187,7 @@ codeunit 50017 ConsommerEventsCodeunits
                 DocumentChantier.Insert();
             end;
         //KAN.FHA 17/11/2026 FIN
-  
+
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 90, OnBeforePurchCrMemoHeaderInsert, '', false, false)]
@@ -1168,9 +1204,9 @@ codeunit 50017 ConsommerEventsCodeunits
             PurchCrMemoHdr."Concerne DEB" := (Pays."Intrastat Code" <> '');
         //KAN.FHA 16/02/2023 FIN
 
-                //KAN.FHA 17/11/2026 DEBUT
+        //KAN.FHA 17/11/2026 DEBUT
         if PurchCrMemoHdr."Code chantier" <> '' then
-            if not DocumentChantier.Get(PurchCrMemoHdr."Code chantier",DocumentChantier."Type document"::"Avoir achat",PurchCrMemoHdr."No.") then begin
+            if not DocumentChantier.Get(PurchCrMemoHdr."Code chantier", DocumentChantier."Type document"::"Avoir achat", PurchCrMemoHdr."No.") then begin
                 DocumentChantier.Init();
                 DocumentChantier."Code chantier" := PurchCrMemoHdr."Code chantier";
                 DocumentChantier."Type document" := DocumentChantier."Type document"::"Avoir achat";

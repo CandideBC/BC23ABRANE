@@ -35,9 +35,6 @@ report 50012 "ABRANE : bon de preparation"
             column(Comments_SalesHeader; Commentaire)
             {
             }
-            column(CommentairesPrepaTxt; CommentairesPrepaTxt)
-            {
-            }
             column(LabelNoLocationName_SalesHeader; NomChantierLbl)
             {
             }
@@ -246,7 +243,6 @@ report 50012 "ABRANE : bon de preparation"
                     SalesCopyTextTxt := 'Devis';
 
 
-                CommentairesPrepaTxt := GetCommentairesPrepa();
                 RecupInfosDerniereArchive(MontantDernArchive, NoVersionDernArchive, DateDernArchive);
 
                 //KAN.FHA 26/11/2026 DEBUT
@@ -357,7 +353,7 @@ report 50012 "ABRANE : bon de preparation"
         PageCaptionLbl: Label 'Page';
         SalesHeaderNoCaptionLbl: Label 'No.';
         ShiptoAddrCaptionLbl: Label 'Adresse de livraison';
-        NomChantierLbl: Label 'Magasin :';
+        NomChantierLbl: Label 'Magasin ';
         CommentaireLbl: Label 'Commentaires : ';
         TotalWeightLbl: Label 'Poids net total';
         SalesCopyTextTxt: Text[100];
@@ -387,7 +383,6 @@ report 50012 "ABRANE : bon de preparation"
         AutresPhasesTxt: Text[80];
         NomChantier: Text[50];
         InfosPrepa: Text[100];
-        CommentairesPrepaTxt: Text;
         MontantDernArchive: Decimal;
         NoVersionDernArchive : integer; 
         DateDernArchive: Date;

@@ -2151,15 +2151,18 @@
                                                                                   <Paragraph>
                                                                                     <TextRuns>
                                                                                       <TextRun>
-                                                                                        <Value />
+                                                                                        <Value>=Code.BlankZero(Fields!SubAmount.Value)</Value>
                                                                                         <Style>
                                                                                           <FontStyle>Normal</FontStyle>
                                                                                           <FontFamily>Segoe UI</FontFamily>
                                                                                           <FontSize>8pt</FontSize>
+                                                                                          <Format>=Fields!SubAmountFormat.Value</Format>
                                                                                         </Style>
                                                                                       </TextRun>
                                                                                     </TextRuns>
-                                                                                    <Style />
+                                                                                    <Style>
+                                                                                      <TextAlign>Right</TextAlign>
+                                                                                    </Style>
                                                                                   </Paragraph>
                                                                                 </Paragraphs>
                                                                                 <rd:DefaultName>Textbox58</rd:DefaultName>
@@ -2177,6 +2180,7 @@
                                                                                   <PaddingRight>5pt</PaddingRight>
                                                                                 </Style>
                                                                               </Textbox>
+                                                                              <rd:Selected>true</rd:Selected>
                                                                             </CellContents>
                                                                           </TablixCell>
                                                                         </TablixCells>
@@ -7510,6 +7514,12 @@ End Function</Code>
         </Field>
         <Field Name="TotalSubTotalFormat">
           <DataField>TotalSubTotalFormat</DataField>
+        </Field>
+        <Field Name="SubAmount">
+          <DataField>SubAmount</DataField>
+        </Field>
+        <Field Name="SubAmountFormat">
+          <DataField>SubAmountFormat</DataField>
         </Field>
         <Field Name="TotalInvoiceDiscAmt">
           <DataField>TotalInvoiceDiscAmt</DataField>

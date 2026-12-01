@@ -186,12 +186,16 @@ report 50075 "ABRANE : recap achats vente"
                         column(Ach_NomFournisseur; "Nom fournisseur")
                         {
                         }
-                        column(Ach_DateSemaineChargement; "Date semaine chargement")
+                        column(DateIntentionChargement; "Date intention chargement")
                         {
                         }
-                        column(Ach_DateChargementConfirmee; "Date chargement confirmee")
+                        column(DateChargementConfirmee; "Date chargement confirmee")
                         {
                         }
+                        column(DateReceptionPrevue; "Date reception prevue")
+                        {
+                        }
+                        
                         column(LabelAchNoCommande; NoCommandeAchatLbl)
                         {
                         }
@@ -204,13 +208,52 @@ report 50075 "ABRANE : recap achats vente"
                         column(LabelAchDateChargementConfirmee; DateChargementConfirmeeLbl)
                         {
                         }
-
+                        column(DateReceptionPrevueLbl; DateReceptionPrevueLbl)
+                        {
+                            
+                        }
                         trigger OnPreDataItem()
                         begin
                             // Commandes d'achat du document de vente en cours (tampon rempli par EtablirSuiviAchats)
                             SetRange("Code utilisateur", CopyStr(UserId, 1, MaxStrLen("Code utilisateur")));
                             SetRange("Type document vente", "Sales Header"."Document Type");
                             SetRange("No. document vente", "Sales Header"."No.");
+                        end;
+                    }
+
+                    dataitem(Phases; "Phases document")
+                    {
+                        DataItemTableView = sorting("Type document", "No. document", Phase);
+                        column(Ph_Phase; Phase)
+                        {
+                        }
+                        column(Ph_Description; Description)
+                        {
+                        }
+                        column(Ph_DateChargement; "Date chargement")
+                        {
+                        }
+                        column(Ph_DateLivraisonDemandee; "Date livraison demandee")
+                        {
+                        }
+                        column(LabelPhPhase; PhaseLbl)
+                        {
+                        }
+                        column(LabelPhDescription; DescriptionPhaseLbl)
+                        {
+                        }
+                        column(LabelPhDateChargement; DateChargementLbl)
+                        {
+                        }
+                        column(LabelPhDateLivraisonDemandee; DateLivraisonDemandeeLbl)
+                        {
+                        }
+
+                        trigger OnPreDataItem()
+                        begin
+                            // Phases du document de vente en cours
+                            SetRange("Type document", "Sales Header"."Document Type");
+                            SetRange("No. document", "Sales Header"."No.");
                         end;
                     }
             }
@@ -295,7 +338,7 @@ report 50075 "ABRANE : recap achats vente"
         PageCaptionLbl: Label 'Page';
         SalesHeaderNoCaptionLbl: Label 'No.';
         ShiptoAddrCaptionLbl: Label 'Adresse de livraison';
-        NomChantierLbl: Label 'Magasin :';
+        NomChantierLbl: Label 'Magasin ';
         CommentaireLbl: Label 'Commentaires : ';
         TotalWeightLbl: Label 'Poids net total';
         SalesCopyTextTxt: Text[100];
@@ -330,6 +373,10 @@ report 50075 "ABRANE : recap achats vente"
         DateDernArchive: Date;
         NoCommandeAchatLbl: Label 'N° commande';
         NomFournisseurLbl: Label 'Nom du fournisseur';
-        DateSemaineChargementLbl: Label 'Date semaine chargement';
+        DateSemaineChargementLbl: Label 'Date intention chargement';
         DateChargementConfirmeeLbl: Label 'Date chargement confirmée';
+        DateReceptionPrevueLbl: Label 'Date réception prévue';
+        DescriptionPhaseLbl: Label 'Description';
+        DateChargementLbl: Label 'Date chargement';
+        DateLivraisonDemandeeLbl: Label 'Date livraison demandée';
 }

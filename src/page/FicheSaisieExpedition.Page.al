@@ -383,10 +383,12 @@ page 50123 "Fiche saisie expedition"
 
                     ChoixLivraison.GetResult(SelonColisage, DateCompta);
 
+                    /*
                     if SelonColisage then
                         Message('Livraison selon colisage\Date : %1', DateCompta)
                     else
                         Message('Livraison selon quantités à expédier\Date : %1', DateCompta);
+                    */
 
                     if SelonColisage then begin
                         //On liste les palettes liées à la commande pour que l'utilisateur puisse choisir lesquelles il va expédier
@@ -493,6 +495,9 @@ page 50123 "Fiche saisie expedition"
 
                     EnteteColisageExpedie.MAJPoidsSurContenuColisage();
 
+                    //KAN.FHA 30/11/2026 DEBUT
+                    Rec.Validate("Posting Date",DateCompta);
+                    //KAN.FHA 30/11/2026 FIN
                     //On valide le BL
                     Rec.Ship := true;
                     Rec.Invoice := false;

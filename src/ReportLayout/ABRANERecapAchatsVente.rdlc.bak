@@ -655,7 +655,7 @@ Cstr(Fields!LabelCommentaire.value)+ Chr(177) +
 <Paragraph>
 <TextRuns>
 <TextRun>
-<Value>=CStr(Fields!Ach_DateSemaineChargement.Value)</Value>
+<Value>=CStr(Fields!DateItentionChargement.Value)</Value>
 <Style>
 <FontFamily>Segoe UI</FontFamily>
 <FontSize>8pt</FontSize>
@@ -689,7 +689,7 @@ Cstr(Fields!LabelCommentaire.value)+ Chr(177) +
 <Paragraph>
 <TextRuns>
 <TextRun>
-<Value>=CStr(Fields!Ach_DateChargementConfirmee.Value)</Value>
+<Value>=CStr(Fields!DateChargementConfirmee.Value)</Value>
 <Style>
 <FontFamily>Segoe UI</FontFamily>
 <FontSize>8pt</FontSize>

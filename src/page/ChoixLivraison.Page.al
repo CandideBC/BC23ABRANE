@@ -16,6 +16,8 @@ layout
                     ApplicationArea = All;
                     Caption = 'Livrer selon colisage';
                     Visible = ColisageDisponible;
+                    ToolTip = 'A cocher pour que le système se base sur les quantités détaillées au niveau des palettes. Il remplira pour vous les quantités à expédier de chaque ligne.';
+
 
                     trigger OnValidate()
                     begin
@@ -28,7 +30,7 @@ layout
                 {
                     ApplicationArea = All;
                     Caption = 'Livrer selon quantités à expédier';
-
+                    ToolTip = 'A cocher pour que le système se base sur les quantités à expédier de chaque ligne (pas sur les quantités détaillées au niveau des palettes.';
                     trigger OnValidate()
                     begin
                         if SelonQuantites then
@@ -73,6 +75,12 @@ layout
         OutDate := DateCompta;
     end;
 
+    trigger OnOpenPage()
+    begin
+        if not ColisageDisponible then
+            SelonQuantites := true;
+
+    end;
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     begin
         if CloseAction = Action::OK then

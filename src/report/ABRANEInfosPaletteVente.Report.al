@@ -259,7 +259,7 @@ report 50074 "ABRANE : infos palette vente"
         PageCaptionLbl: Label 'Page';
         SalesHeaderNoCaptionLbl: Label 'No.';
         ShiptoAddrCaptionLbl: Label 'Adresse de livraison';
-        NomChantierLbl: Label 'Magasin :';
+        NomChantierLbl: Label 'Magasin';
         CommentaireLbl: Label 'Commentaires : ';
         TotalWeightLbl: Label 'Poids net total';
         SalesCopyTextTxt: Text[100];
