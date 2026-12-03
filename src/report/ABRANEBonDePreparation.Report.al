@@ -265,7 +265,9 @@ report 50012 "ABRANE : bon de preparation"
 
                 ReferenceText := copystr(FieldCaption("Your Reference"), 1, 80);
 
-                FormatAddr.SalesHeaderShipTo(ShipToAddr, CustAddr, "Sales Header");
+                // Copie : un abonné à OnBeforeSalesHeaderShipTo vide "Ship-to Contact"
+                SalesHeaderAdr := "Sales Header";
+                FormatAddr.SalesHeaderShipTo(ShipToAddr, CustAddr, SalesHeaderAdr);
 
                 NbPhases := 1;
                 AutresPhasesTxt := '';
@@ -339,6 +341,7 @@ report 50012 "ABRANE : bon de preparation"
         PhasesDocument: Record "Phases document";
         Chantier: Record chantier;
         FormatAddr: Codeunit "Format Address";
+        SalesHeaderAdr: Record "Sales Header";
         ShipToAddr: array[8] of Text[100];
         CustAddr: array[8] of Text[100];
         SalesPersonText: Text[30];

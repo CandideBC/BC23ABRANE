@@ -118,9 +118,7 @@ report 50075 "ABRANE : recap achats vente"
             {
                 DataItemTableView = sorting(Number) where(Number = const(1));
 
-                    column(SalesCopyText; SalesCopyTextTxt)
-                    {
-                    }
+                    
                     column(TitreDocumentFRALbl; TitreDocumentFRALbl)
                     {
 
@@ -260,11 +258,6 @@ report 50075 "ABRANE : recap achats vente"
 
             trigger OnAfterGetRecord()
             begin
-                if "Document Type" = "Document Type"::Order then
-                    SalesCopyTextTxt := 'Commande'
-                else
-                    SalesCopyTextTxt := 'Devis';
-
 
                 CommentairesPrepaTxt := GetCommentairesPrepa();
                 RecupInfosDerniereArchive(MontantDernArchive, NoVersionDernArchive, DateDernArchive);
@@ -289,7 +282,9 @@ report 50075 "ABRANE : recap achats vente"
 
                 ReferenceText := copystr(FieldCaption("Your Reference"), 1, 80);
 
-                FormatAddr.SalesHeaderShipTo(ShipToAddr, CustAddr, "Sales Header");
+                // Copie : un abonné à OnBeforeSalesHeaderShipTo vide "Ship-to Contact"
+                SalesHeaderAdr := "Sales Header";
+                FormatAddr.SalesHeaderShipTo(ShipToAddr, CustAddr, SalesHeaderAdr);
 
                 NbPhases := 1;
                 AutresPhasesTxt := '';
@@ -328,20 +323,20 @@ report 50075 "ABRANE : recap achats vente"
         PhasesDocument: Record "Phases document";
         Chantier: Record chantier;
         FormatAddr: Codeunit "Format Address";
+        SalesHeaderAdr: Record "Sales Header";
         ShipToAddr: array[8] of Text[100];
         CustAddr: array[8] of Text[100];
         SalesPersonText: Text[30];
         ReferenceText: Text[80];
         OutputNo: Integer;
         Text000Lbl: Label 'Suivi par';
-        TitreDocumentFRALbl: Label 'Récap achats';
+        TitreDocumentFRALbl: Label 'Synthèse Infos Dossier';
         PageCaptionLbl: Label 'Page';
         SalesHeaderNoCaptionLbl: Label 'No.';
         ShiptoAddrCaptionLbl: Label 'Adresse de livraison';
         NomChantierLbl: Label 'Magasin ';
         CommentaireLbl: Label 'Commentaires : ';
         TotalWeightLbl: Label 'Poids net total';
-        SalesCopyTextTxt: Text[100];
         NoArticleLbl: Label 'N° article';
         DesignationLbl: Label 'Désignation';
         QuantiteLigneLbl: Label 'Quantité';

@@ -10,10 +10,8 @@
 
             trigger OnValidate()
             begin
-
                 if "No. client final" <> '' then
                     CreateCustomerCrosReference("No. client final", "No.");
-
             end;
         }
         field(50020; "Qte stock tampon"; Decimal)
@@ -571,17 +569,14 @@
         }
         field(56100; PMP; Decimal)
         {
-
             Caption = 'PMP';
             BlankZero = true;
             DecimalPlaces = 2 : 2;
             Description = 'Il reste à developper le fait de le calculer chaque nuit';
             DataClassification = ToBeClassified;
-
         }
         field(56110; Phase; Integer)
         {
-
             Caption = 'Phase';
             BlankZero = true;
             MinValue = 0;
@@ -605,7 +600,6 @@
 
         }
     }
-
 
     procedure CreateCustomerCrosReference(CustomerNo: Code[20]; ItemNo: Code[20]): Boolean
     var
@@ -771,7 +765,6 @@
 
         HistoPMP."PMP recalcule" := CoutMoyenAvecFrais;
         HistoPMP.Modify();
-
     end;
 
     procedure CalculerDispo(Afficher: Boolean; var QteDispo: Decimal);

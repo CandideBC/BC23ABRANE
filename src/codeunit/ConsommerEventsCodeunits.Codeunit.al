@@ -1923,7 +1923,6 @@ codeunit 50017 ConsommerEventsCodeunits
                                 error(DateObligatoireErr, PhasesDocument.Phase);
                     until PhasesDocument.Next() = 0;
             end;
-
         end;
         //KAN.FHA 21/10/2025 FIN
 

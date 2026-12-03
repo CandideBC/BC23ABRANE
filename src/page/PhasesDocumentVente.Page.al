@@ -64,6 +64,7 @@ page 50105 "Phases document vente"
     {
         area(Processing)
         {
+            /*
             action(PhaserReliquat)
             {
                 ApplicationArea = All;
@@ -93,6 +94,7 @@ page 50105 "Phases document vente"
                     EnteteVente.PhaserReliquat();
                 end;
             }
+            */
             action(RouvrirDocument)
             {
                 ApplicationArea = All;
