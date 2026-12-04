@@ -1,6 +1,6 @@
 report 50063 "Supprimer Articles ANNULE"
 {
-    // Ce traitement supprime en masse tous les articles dont le champ [Réf Client] (champ "No. 2") vaut ANNULE.
+    // Ce traitement supprime en masse tous les articles dont le champ [Réf Client] (ex champ "No. 2") vaut ANNULE.
     // Il effectue les contrôles standard du système mais sans renvoyer de message d'erreur. Au final, seuls les articles qu'on pourrait supprimer manuellement seront supprimés.
 
     ProcessingOnly = true;
@@ -10,7 +10,7 @@ report 50063 "Supprimer Articles ANNULE"
     {
         dataitem(Item; Item)
         {
-            DataItemTableView = SORTING ("Ref. client") WHERE ("Ref. client" = CONST ('ANNULE'));
+            DataItemTableView = sorting ("Ref. client") where ("Ref. client" = const ('ANNULE'));
 
             trigger OnAfterGetRecord()
             begin

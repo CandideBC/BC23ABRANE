@@ -15,11 +15,11 @@ pageextension 50065 ReqWorksheetExtension extends "Req. Worksheet"
                 Caption = 'Complément ref. client';
                 ToolTip = 'Complément ref. client';
             }
-            field("No. 2"; Rec."No. 2")
+            field("Ref. client"; Rec."Ref. client")
             {
                 ApplicationArea = All;
-                Caption = 'N° 2';
-                ToolTip = 'N° 2';
+                Caption = 'Réf. client';
+                ToolTip = 'Réf. client';
             }
         }
 

@@ -3827,8 +3827,17 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
         BonPrep: Report "ABRANE : bon de preparation";
         InfosPalette: Report "ABRANE : infos palette vente";
         RecapAchats: Report "ABRANE : recap achats vente";
+        ReleaseSalesDocCU: Codeunit "Release Sales Document";
         Tri: Integer;
     begin
+        //KAN.FHA 03/12/2026 DEBUT
+        if Status <> Status::Released then begin
+            ReleaseSalesDocCU.PerformManualRelease(Rec);
+            Commit();
+        end;
+        Archiver();
+        Commit();
+        //KAN.FHA 03/12/2026 FIN
         Tri := ChoisirTri();
         Rec.EtablirSuiviAchats();
         Rec.RemplirLignesBonPrepa(Tri);

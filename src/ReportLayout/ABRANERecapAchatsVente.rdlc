@@ -279,7 +279,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!LabelAchNoCommande.Value)</Value>
+                                                    <Value>=First(Fields!LabelAchNoCommande.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -315,7 +315,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!LabelAchNomFournisseur.Value)</Value>
+                                                    <Value>=First(Fields!LabelAchNomFournisseur.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -351,7 +351,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!LabelAchDateSemaineChargement.Value)</Value>
+                                                    <Value>=First(Fields!LabelAchDateSemaineChargement.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -387,7 +387,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!LabelAchDateChargementConfirmee.Value)</Value>
+                                                    <Value>=First(Fields!LabelAchDateChargementConfirmee.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -423,7 +423,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!DateReceptionPrevueLbl.Value</Value>
+                                                    <Value>=First(Fields!DateReceptionPrevueLbl.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -707,7 +707,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!LabelPhPhase.Value)</Value>
+                                                    <Value>=First(Fields!LabelPhPhase.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -743,7 +743,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!LabelPhDescription.Value)</Value>
+                                                    <Value>=First(Fields!LabelPhDescription.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -779,7 +779,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!LabelPhDateChargement.Value)</Value>
+                                                    <Value>=First(Fields!LabelPhDateChargement.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -815,7 +815,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!LabelPhDateLivraisonDemandee.Value)</Value>
+                                                    <Value>=First(Fields!LabelPhDateLivraisonDemandee.Value, "DataSet_Result")</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1109,6 +1109,8 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                     <TextRun>
                                       <Value>Phases :</Value>
                                       <Style>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>9pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                         <TextDecoration>Underline</TextDecoration>
                                       </Style>
@@ -1697,7 +1699,6 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0cm</Top>
               <Left>16.1cm</Left>
               <Height>12pt</Height>
               <Width>3.80556cm</Width>
@@ -1888,6 +1889,33 @@ End Function
         <Field Name="ColonneCommentaireLbl">
           <DataField>ColonneCommentaireLbl</DataField>
         </Field>
+        <Field Name="LabelAchNoCommande">
+          <DataField>LabelAchNoCommande</DataField>
+        </Field>
+        <Field Name="LabelAchNomFournisseur">
+          <DataField>LabelAchNomFournisseur</DataField>
+        </Field>
+        <Field Name="LabelAchDateSemaineChargement">
+          <DataField>LabelAchDateSemaineChargement</DataField>
+        </Field>
+        <Field Name="LabelAchDateChargementConfirmee">
+          <DataField>LabelAchDateChargementConfirmee</DataField>
+        </Field>
+        <Field Name="DateReceptionPrevueLbl">
+          <DataField>DateReceptionPrevueLbl</DataField>
+        </Field>
+        <Field Name="LabelPhPhase">
+          <DataField>LabelPhPhase</DataField>
+        </Field>
+        <Field Name="LabelPhDescription">
+          <DataField>LabelPhDescription</DataField>
+        </Field>
+        <Field Name="LabelPhDateChargement">
+          <DataField>LabelPhDateChargement</DataField>
+        </Field>
+        <Field Name="LabelPhDateLivraisonDemandee">
+          <DataField>LabelPhDateLivraisonDemandee</DataField>
+        </Field>
         <Field Name="Phase1Txt">
           <DataField>Phase1Txt</DataField>
         </Field>
@@ -1981,21 +2009,6 @@ End Function
         <Field Name="DateReceptionPrevue">
           <DataField>DateReceptionPrevue</DataField>
         </Field>
-        <Field Name="LabelAchNoCommande">
-          <DataField>LabelAchNoCommande</DataField>
-        </Field>
-        <Field Name="LabelAchNomFournisseur">
-          <DataField>LabelAchNomFournisseur</DataField>
-        </Field>
-        <Field Name="LabelAchDateSemaineChargement">
-          <DataField>LabelAchDateSemaineChargement</DataField>
-        </Field>
-        <Field Name="LabelAchDateChargementConfirmee">
-          <DataField>LabelAchDateChargementConfirmee</DataField>
-        </Field>
-        <Field Name="DateReceptionPrevueLbl">
-          <DataField>DateReceptionPrevueLbl</DataField>
-        </Field>
         <Field Name="Ph_Phase">
           <DataField>Ph_Phase</DataField>
         </Field>
@@ -2007,18 +2020,6 @@ End Function
         </Field>
         <Field Name="Ph_DateLivraisonDemandee">
           <DataField>Ph_DateLivraisonDemandee</DataField>
-        </Field>
-        <Field Name="LabelPhPhase">
-          <DataField>LabelPhPhase</DataField>
-        </Field>
-        <Field Name="LabelPhDescription">
-          <DataField>LabelPhDescription</DataField>
-        </Field>
-        <Field Name="LabelPhDateChargement">
-          <DataField>LabelPhDateChargement</DataField>
-        </Field>
-        <Field Name="LabelPhDateLivraisonDemandee">
-          <DataField>LabelPhDateLivraisonDemandee</DataField>
         </Field>
       </Fields>
       <Query>

@@ -28,7 +28,7 @@ tableextension 50036 ItemJournalLineExtension extends "Item Journal Line"
         }
         field(50030; "Cust Ref."; Code[20])
         {
-            CalcFormula = lookup (Item."No. 2" where ("No." = field ("Item No.")));
+            CalcFormula = lookup (Item."Ref. client" where ("No." = field ("Item No.")));
             Caption = 'Réf. Client';
             FieldClass = FlowField;
             

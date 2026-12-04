@@ -73,6 +73,34 @@ report 50075 "ABRANE : recap achats vente"
             column(ColonneCommentaireLbl; ColonneCommentaireLbl)
             {
             }
+            // Titres des tableaux Achats et Phases : au niveau entête pour exister même sans ligne
+            column(LabelAchNoCommande; NoCommandeAchatLbl)
+            {
+            }
+            column(LabelAchNomFournisseur; NomFournisseurLbl)
+            {
+            }
+            column(LabelAchDateSemaineChargement; DateSemaineChargementLbl)
+            {
+            }
+            column(LabelAchDateChargementConfirmee; DateChargementConfirmeeLbl)
+            {
+            }
+            column(DateReceptionPrevueLbl; DateReceptionPrevueLbl)
+            {
+            }
+            column(LabelPhPhase; PhaseLbl)
+            {
+            }
+            column(LabelPhDescription; DescriptionPhaseLbl)
+            {
+            }
+            column(LabelPhDateChargement; DateChargementLbl)
+            {
+            }
+            column(LabelPhDateLivraisonDemandee; DateLivraisonDemandeeLbl)
+            {
+            }
             column(Phase1Txt; Phase1Txt)
             {
                 
@@ -194,22 +222,6 @@ report 50075 "ABRANE : recap achats vente"
                         {
                         }
                         
-                        column(LabelAchNoCommande; NoCommandeAchatLbl)
-                        {
-                        }
-                        column(LabelAchNomFournisseur; NomFournisseurLbl)
-                        {
-                        }
-                        column(LabelAchDateSemaineChargement; DateSemaineChargementLbl)
-                        {
-                        }
-                        column(LabelAchDateChargementConfirmee; DateChargementConfirmeeLbl)
-                        {
-                        }
-                        column(DateReceptionPrevueLbl; DateReceptionPrevueLbl)
-                        {
-                            
-                        }
                         trigger OnPreDataItem()
                         begin
                             // Commandes d'achat du document de vente en cours (tampon rempli par EtablirSuiviAchats)
@@ -232,18 +244,6 @@ report 50075 "ABRANE : recap achats vente"
                         {
                         }
                         column(Ph_DateLivraisonDemandee; "Date livraison demandee")
-                        {
-                        }
-                        column(LabelPhPhase; PhaseLbl)
-                        {
-                        }
-                        column(LabelPhDescription; DescriptionPhaseLbl)
-                        {
-                        }
-                        column(LabelPhDateChargement; DateChargementLbl)
-                        {
-                        }
-                        column(LabelPhDateLivraisonDemandee; DateLivraisonDemandeeLbl)
                         {
                         }
 

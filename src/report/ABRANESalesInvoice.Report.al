@@ -80,7 +80,7 @@ report 50006 "ABRANE : Sales - Invoice"
             column(LabelNetaPayer; LabelNetaPayerLbl)
             {
             }
-            
+
             column(NoLocationName_SalesInvHeader; "No. And Location Name")
             {
             }
@@ -528,7 +528,7 @@ report 50006 "ABRANE : Sales - Invoice"
                     {
                         DataItemLink = "Document No." = field("No.");
                         DataItemLinkReference = "Sales Invoice Header";
-                        DataItemTableView = sorting("Document No.", "Line No.") where("Linked to line" = const(0));
+                        DataItemTableView = sorting("Document No.", "Line No."); //FHA 03/12/2026 where("Linked to line" = const(0));
                         column(PrepAmount; -PrepAmount)
                         {
                         }
@@ -588,11 +588,7 @@ report 50006 "ABRANE : Sales - Invoice"
                             AutoFormatExpression = "Sales Invoice Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        /*
-                        column(SubTot; SousTotal)
-                        {
-                        }
-                        */
+
                         column(SubAmount; "Sales Invoice Line"."SubTotal Amount")
                         {
                         }
@@ -878,10 +874,18 @@ report 50006 "ABRANE : Sales - Invoice"
 
                         trigger OnAfterGetRecord()
                         begin
+                            //KAN.FHA 03/12/2026 DEBUT
+                            /*
                             PostedShipmentDate := 0D;
                             if Quantity <> 0 then
                                 PostedShipmentDate := FindPostedShipmentDate();
+                            */
 
+                            //KAN.FHA 03/12/2026 DEBUT
+                            if "Linked to line" <> 0 THEN
+                                if LigneParent.GET("Document No.", "Linked to line") THEN
+                                    CurrReport.SKIP();
+                            //KAN.FHA 03/12/2026 FIN
                             if (Type = Type::"G/L Account") and (not ShowInternalInfo) then
                                 "No." := '';
 
@@ -1171,7 +1175,7 @@ report 50006 "ABRANE : Sales - Invoice"
                     SalesPersonText := '';
                 end else begin
                     SalesPurchPerson.Get("Salesperson Code");
-                    if "Sales Invoice Header"."Language Code" in ['','FRA'] then
+                    if "Sales Invoice Header"."Language Code" in ['', 'FRA'] then
                         SalesPersonText := Text000FRALbl
                     else
                         SalesPersonText := Text000ENULbl;
@@ -1192,7 +1196,7 @@ report 50006 "ABRANE : Sales - Invoice"
                 ClientFrancais := ("Sell-to Country/Region Code" = '') OR ("Sell-to Country/Region Code" = CompanyInfo."Country/Region Code");
 
                 TexteTVA := '';
-                if "Bill-to Country/Region Code" = CompanyInfo."Country/Region Code" then 
+                if "Bill-to Country/Region Code" = CompanyInfo."Country/Region Code" then
                     TexteTVA := MentionTVAFRLbl
                 else begin
                     if not Pays.Get("Bill-to Country/Region Code") then
@@ -1212,12 +1216,12 @@ report 50006 "ABRANE : Sales - Invoice"
                     if RecDimSetEntry.Get("Dimension Set ID", GLSetup."Shortcut Dimension 3 Code") then begin
                         RecDimSetEntry.CalcFields("Dimension Value Name");
                         SiteName := RecDimSetEntry."Dimension Value Name";
-                    end; 
+                    end;
 
                 if "Currency Code" = '' then begin
                     GLSetup.TestField("LCY Code");
-                    
-                    if "Language Code" in ['','FRA'] then begin
+
+                    if "Language Code" in ['', 'FRA'] then begin
                         TotalText := StrSubstNo(Text001FRALbl, GLSetup."LCY Code");
                         TotalInclVATText := StrSubstNo(Text002FRALbl, GLSetup."LCY Code");
                         TotalExclVATText := StrSubstNo(Text006FRALbl, GLSetup."LCY Code");
@@ -1227,7 +1231,7 @@ report 50006 "ABRANE : Sales - Invoice"
                         TotalExclVATText := StrSubstNo(Text006ENULbl, GLSetup."LCY Code");
                     end;
                 end else
-                    if "Language Code" in ['','FRA'] then begin
+                    if "Language Code" in ['', 'FRA'] then begin
                         TotalText := StrSubstNo(Text001FRALbl, "Currency Code");
                         TotalInclVATText := StrSubstNo(Text002FRALbl, "Currency Code");
                         TotalExclVATText := StrSubstNo(Text006FRALbl, "Currency Code");
@@ -1237,7 +1241,7 @@ report 50006 "ABRANE : Sales - Invoice"
                         TotalExclVATText := StrSubstNo(Text006ENULbl, "Currency Code");
 
                     end;
-                
+
                 FormatAddr.SalesInvBillTo(CustAddr, "Sales Invoice Header");
 
                 FormatAddr.SalesInvSellTo(SellToAddr, "Sales Invoice Header");
@@ -1457,6 +1461,7 @@ report 50006 "ABRANE : Sales - Invoice"
         recLigneFacture: Record "Sales Invoice Line";
         FactorTable: Record Factor;
         Chantier: Record Chantier;
+        LigneParent: Record "Sales Invoice Line";
         LanguageMgt: codeunit Language;
         FormatAddr: Codeunit "Format Address";
         Text000ENULbl: Label 'Followed by:';
@@ -1465,7 +1470,6 @@ report 50006 "ABRANE : Sales - Invoice"
         Text001FRALbl: Label 'Total %1', Comment = '%1 = Devise';
         Text002ENULbl: Label 'Total %1 Incl. VAT', Comment = '%1 = Devise';
         Text002FRALbl: Label 'Total %1 TTC', Comment = '%1 = Devise';
-        Text002LblTxt: Text[30];
         Text004ENULbl: Label 'Invoice No.%1', Comment = '%1 = N° facture';
         Text004FRALbl: Label 'Facture N° %1', Comment = '%1 = N° facture';
         Text004LblTxt: Text[30];
@@ -1579,7 +1583,7 @@ report 50006 "ABRANE : Sales - Invoice"
         PenalitesRetardFRALbl: label 'Pénalité de retard : 3 fois le taux d''intérêt légal en vigueur + indemnité forfaitaire de frais de recouvrement de 40 € (Art. L. 441-6 du Code du Commerce)';
         PenalitesRetardENULbl: Label 'Late payment penalty: 3 times the legal interest rate in force + a fixed recovery cost indemnity of €40 (Art. L. 441-10 of the French Commercial Code)';
         CompanyInfoVATRegNoFRALbl: Label 'N° TVA :';
-        CompanyInfoVATRegNoENULbl: Label 'VAT No.:';    
+        CompanyInfoVATRegNoENULbl: Label 'VAT No.:';
         CompanyInfoVATRegNoLblTxt: Text[30];
         ContactCaptionLbl: Label 'For the attention of ';
         CompanyInfoStockCapitalCaptionLbl: Label 'with a capital of';
@@ -1637,7 +1641,7 @@ report 50006 "ABRANE : Sales - Invoice"
         DevisLblTxt: Text[20];
         NoRayonENULbl: Label 'Range No.: ';
         NoRayonFRALbl: Label 'N° rayon : ';
-        NoRayonLblTxt : Text[20];
+        NoRayonLblTxt: Text[20];
         InterlocuteurClientENULbl: Label 'Contact Name:';
         InterlocuteurClientFRALbl: Label 'Contact :';
         InterlocuteurClientLblTxt: Text[30];
@@ -1856,7 +1860,7 @@ report 50006 "ABRANE : Sales - Invoice"
     begin
         if "Sales Invoice Header"."Prepayment Invoice" then
             exit(Text010Lbl);
-        if "Sales Invoice Header"."Language Code" in ['','FRA'] then
+        if "Sales Invoice Header"."Language Code" in ['', 'FRA'] then
             exit(Text004FRALbl)
         else
             exit(Text004ENULbl);

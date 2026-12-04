@@ -50,7 +50,7 @@ tableextension 50033 ItemLedgerEntryExtension extends "Item Ledger Entry"
         }
         field(50041; "Ref Client"; Code[20])
         {
-            CalcFormula = lookup (Item."No. 2" where ("No." = field ("Item No.")));
+            CalcFormula = lookup (Item."Ref. client" where ("No." = field ("Item No.")));
             Caption = 'Réf Client';
             FieldClass = FlowField;
         }

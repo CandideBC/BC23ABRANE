@@ -22,7 +22,7 @@ report 50061 "Calculer stock a date"
         dataitem(Item; Item)
         {
             DataItemTableView = sorting("No.") where("No." = filter('102*'));
-            RequestFilterFields = "No. 2", "No.";
+            RequestFilterFields = "Ref. client", "No.";
             dataitem(Location; Location)
             {
                 DataItemTableView = where(Code = filter(<> '*C*'));
@@ -36,7 +36,7 @@ report 50061 "Calculer stock a date"
                         ListeStock."No. article" := Item."No.";
                         ListeStock.Designation := Item.Description;
                         ListeStock."Code magasin" := Location.Code;
-                        ListeStock."Ref client" := Item."No. 2";
+                        ListeStock."Ref client" := Item."Ref. client";
                         ListeStock."Annee N" := AnneeN;
 
                         ListeStock."Date dernier mouvement" := DateDernMouvement;

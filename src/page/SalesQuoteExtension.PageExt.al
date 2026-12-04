@@ -522,7 +522,6 @@ pageextension 50087 SalesQuoteExtension extends "Sales Quote"
                 ToolTip = 'N° palette';
             }
         }
-
     }
 
     actions

@@ -21,8 +21,11 @@ table 50029 "Nomenclature saisie article"
             begin
                 ArticleParent.Get("No. article parent");
                 Composant.Reset();
-                Composant.SetCurrentKey("No. 2");
-                Composant.SetRange("No. 2", ArticleParent."Ref. client");
+                Composant.SetCurrentKey("Ref. client");
+                //KAN.FHA 04/12/2026 DEBUT
+                //Composant.SetRange("No. 2", ArticleParent."Ref. client");
+                Composant.SetRange("Ref. client", ArticleParent."Ref. client");
+                //KAN.FHA 04/12/2026 FIN
                 if PAGE.RunModal(PAGE::"Item List", Composant) = ACTION::LookupOK then
                     "N° article" := Composant."No.";
             end;

@@ -22,7 +22,7 @@ report 50033 "Fiche palette"
                 column(CopyLoop_Regroupement; txtRegroupement)
                 {
                 }
-                column(Item_Ref; Item."No. 2")
+                column(Item_Ref; Item."Ref. client")
                 {
                 }
 

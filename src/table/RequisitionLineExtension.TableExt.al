@@ -9,10 +9,10 @@ tableextension 50044 RequisitionLineExtension extends "Requisition Line"
             Description = 'DIA';
             FieldClass = FlowField;
         }
-        field(50001; "No. 2"; Code[20])
+        field(50001; "Ref. client"; Code[20])
         {
-            CalcFormula = lookup (Item."No. 2" where ("No." = field ("No.")));
-            Caption = 'N° 2';
+            CalcFormula = lookup (Item."Ref. client" where ("No." = field ("No.")));
+            Caption = 'Réf. client';
             FieldClass = FlowField;
         }
         field(50050; LineSelected; Boolean)

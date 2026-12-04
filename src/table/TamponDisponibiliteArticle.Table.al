@@ -10,9 +10,9 @@ table 50006 "Tampon disponibilite article"
         {
             Caption = 'N°';
         }
-        field(2; "No. 2"; Code[20])
+        field(2; "Ref. client"; Code[20])
         {
-            CalcFormula = lookup (Item."No. 2" where ("No." = field ("No.")));
+            CalcFormula = lookup (Item."Ref. client" where ("No." = field ("No.")));
             Caption = 'N° 2';
             Editable = false;
             FieldClass = FlowField;

@@ -18,9 +18,7 @@ page 50047 "SFSaisieArticleNomenclature"
                 {
                     ToolTip = 'Description';
                 }
-                //field("Indice article"; Rec."Indice article")
-                //{
-                //}
+
                 field(Quantite; Rec.Quantite)
                 {
                     ToolTip = 'Quantité';
