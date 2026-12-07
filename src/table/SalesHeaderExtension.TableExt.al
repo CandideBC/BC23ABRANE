@@ -3869,7 +3869,7 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
 
     end;
 
-    procedure RemplirLignesBonPrepa(pTri: Integer)
+        procedure RemplirLignesBonPrepa(pTri: Integer)
     var
         TableTampon: Record TamponTriLignesDocument;
         LigneVente: Record "Sales Line";
@@ -3878,9 +3878,18 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
         NumLigne: Integer;
         NumLigneDocCumul: Integer;
         CodeUtil: Text[50];
-        ListeCF: Text[100];
-        ListeCFTropLongueLbl: Label '... + Autres ...';
-        NouvelleListeCF: Text[200];
+        ListeCF: Text;
+        SeparateurLbl: Label ' - ';
+        StockLbl: Label 'Stock';
+        ListeCFTropLongueLbl: Label ' ... + Autres ...';
+        ListeCmd: List of [Text];
+        QtesCmd: Dictionary of [Text, Decimal];
+        NoCmd: Text;
+        QteRestante: Decimal;
+        QtePrise: Decimal;
+        QteStock: Decimal;
+        LongueurMax: Integer;
+        Tronque: Boolean;
         LignesCumulees: Dictionary of [Text, Integer];
         CleCumul: Text;
     begin
@@ -3933,8 +3942,8 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
             Commit();
             //KAN.FHA 26/11/2026 DEBUT
             //On va maintenant parcourir toutes les lignes de la table tampon pour comparer la quantité à préparer avec la quantité achetée
-            //Si tout est acheté, on indiqué les N° commandes achat en face de chaque article.
-            //Si une partie est achetée et l'autre prise sur stock, on dit "Stock+liste des commandes fournisseurs"
+            //Si tout est acheté, on indique les N° commandes achat (avec quantités) en face de chaque article.
+            //Si une partie est achetée et l'autre prise sur stock, on dit "Stock : x - CFxxxx : y"
             //Si rien n'est acheté, on dit "Stock".
             //Pour info, les lignes dont au moins une partie est prise sur stock apparaitront en premier sur le bon de prépa.
             //Au début de l'action "ImprimerBP", on appelle la fonction EtablirSuiviAchats() qui s'occupe de lister les quantités achetées par
@@ -3947,40 +3956,68 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                 TamponSuiviAchatsDocument.Reset();
                 TamponSuiviAchatsDocument.SetCurrentKey("Code utilisateur", "No. article achete");
                 TamponSuiviAchatsDocument.SetRange("Code utilisateur", CodeUtil);
+                LongueurMax := MaxStrLen(TableTampon."Infos prepa");
                 repeat
-                    QteAchetee := 0;
-                    ListeCF := '';
                     if not TableTampon."Article divers" then begin
+                        Clear(ListeCmd);
+                        Clear(QtesCmd);
+                        QteAchetee := 0;
+                        QteRestante := TableTampon.Quantite;
+
                         TamponSuiviAchatsDocument.SetRange("No. article achete", TableTampon."No.");
                         if TamponSuiviAchatsDocument.FindSet(false) then
                             repeat
-                                QteAchetee := QteAchetee + TamponSuiviAchatsDocument."Quantite affectee";
-                                if ListeCF = '' then
-                                    ListeCF := TamponSuiviAchatsDocument."No. commande achat"
-                                else begin
-                                    NouvelleListeCF := ListeCF + '-' + TamponSuiviAchatsDocument."No. commande achat";
-                                    if StrLen(NouvelleListeCF) > 80 then
-                                        ListeCF := copystr(ListeCF + ListeCFTropLongueLbl, 1, 100) //Copystr juste pour eviter l'alerte CodeCop 
-                                    else
-                                        ListeCF := CopyStr(NouvelleListeCF, 1, 100) //Copystr juste pour eviter l'alerte CodeCop;
+                                if QteRestante > 0 then begin
+                                    // On ne prend sur cette commande que ce qui reste à servir
+                                    QtePrise := TamponSuiviAchatsDocument."Quantite affectee";
+                                    if QtePrise > QteRestante then
+                                        QtePrise := QteRestante;
+                                    if QtePrise > 0 then begin
+                                        NoCmd := TamponSuiviAchatsDocument."No. commande achat";
+                                        if QtesCmd.ContainsKey(NoCmd) then
+                                            QtesCmd.Set(NoCmd, QtesCmd.Get(NoCmd) + QtePrise)
+                                        else begin
+                                            QtesCmd.Add(NoCmd, QtePrise);
+                                            ListeCmd.Add(NoCmd);
+                                        end;
+                                        QteRestante -= QtePrise;
+                                        QteAchetee += QtePrise;
+                                    end;
                                 end;
                             until TamponSuiviAchatsDocument.Next() = 0;
-                    end;
-                    if TableTampon."Article divers" then
-                        QteAchetee := 0
-                    else
-                        if QteAchetee < TableTampon.Quantite then begin
-                            TableTampon."Infos prepa" := 'Stock';
-                            if ListeCF <> '' then
-                                TableTampon."Infos prepa" := copystr(TableTampon."Infos prepa" + '+' + ListeCF, 1, 100);
+
+                        QteStock := TableTampon.Quantite - QteAchetee;
+
+                        // Construction du texte : "Stock : 6 - CF1234 : 4"
+                        ListeCF := '';
+                        Tronque := false;
+                        foreach NoCmd in ListeCmd do
+                            if not Tronque then begin
+                                if StrLen(ListeCF + SeparateurLbl + NoCmd + ' : ' + Format(QtesCmd.Get(NoCmd))) > LongueurMax - StrLen(ListeCFTropLongueLbl) then
+                                    Tronque := true
+                                else 
+                                    if ListeCF <> '' then
+                                        ListeCF += SeparateurLbl;
+                                    ListeCF += NoCmd + ' : ' + Format(QtesCmd.Get(NoCmd));
+                                
+                            end;
+                        if Tronque then
+                            ListeCF += ListeCFTropLongueLbl;
+
+                        if QteStock > 0 then begin
+                            if QteAchetee > 0 then
+                                TableTampon."Infos prepa" := CopyStr(StockLbl + ' : ' + Format(QteStock) + SeparateurLbl + ListeCF, 1, LongueurMax)
+                            else
+                                TableTampon."Infos prepa" := StockLbl; // tout sur stock : pas de quantité
                         end else
-                            TableTampon."Infos prepa" := copystr(ListeCF, 1, 100);
+                            TableTampon."Infos prepa" := CopyStr(ListeCF, 1, LongueurMax);
+                    end;
                     TableTampon.Modify();
-                    //Message(TableTampon."Infos prepa");
                 until TableTampon.Next() = 0;
             end;
             //KAN.FHA 26/11/2026 FIN
         end;
     end;
+
 }
 
