@@ -14,7 +14,7 @@ page 50011 "Vue simplifiee doc vente SF"
         {
             repeater(General)
             {
-                                field("No. ligne"; Rec."No. ligne")
+                field("No. ligne"; Rec."No. ligne")
                 {
                     ToolTip = 'N° ligne';
                 }

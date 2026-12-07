@@ -671,7 +671,7 @@ report 50006 "ABRANE : Sales - Invoice"
                         column(PostedShpDateCaption; PostedShpDateCaptionLbl)
                         {
                         }
-                        column(InvDiscAmtCaption; InvDiscAmtCaptionLbl)
+                        column(InvDiscAmtCaption; InvDiscAmtCaption1LblTxt)
                         {
                         }
                         column(SubtotalCaption; SubtotalLblTxt)
@@ -1468,14 +1468,14 @@ report 50006 "ABRANE : Sales - Invoice"
         Text000FRALbl: Label 'Suivi par :';
         Text001ENULbl: Label 'Total %1', Comment = '%1 = Devise';
         Text001FRALbl: Label 'Total %1', Comment = '%1 = Devise';
-        Text002ENULbl: Label 'Total %1 Incl. VAT', Comment = '%1 = Devise';
-        Text002FRALbl: Label 'Total %1 TTC', Comment = '%1 = Devise';
+        Text002ENULbl: Label 'Total Incl. VAT', Comment = '%1 = Devise (non affichee, comme sur le devis)';
+        Text002FRALbl: Label 'Total TTC', Comment = '%1 = Devise (non affichee, comme sur le devis)';
         Text004ENULbl: Label 'Invoice No.%1', Comment = '%1 = N° facture';
         Text004FRALbl: Label 'Facture N° %1', Comment = '%1 = N° facture';
         Text004LblTxt: Text[30];
         Text005Lbl: Label 'Page %1', Comment = '%1 = N° page';
-        Text006ENULbl: Label 'Total %1 Excl. VAT', Comment = '%1 = Devise';
-        Text006FRALbl: Label 'Total %1 H.T.', Comment = '%1 = Devise';
+        Text006ENULbl: Label 'Total Excl. VAT', Comment = '%1 = Devise (non affichee, comme sur le devis)';
+        Text006FRALbl: Label 'Total H.T.', Comment = '%1 = Devise (non affichee, comme sur le devis)';
         Text006LblTxt: Text[20];
         EscompteENULbl: Label 'No prompt-payment discount granted in the case of payment before invoice due date.';
         EscompteFRALbl: Label 'Pas d''escompte en cas de règlement avant échéance.';
@@ -1553,7 +1553,7 @@ report 50006 "ABRANE : Sales - Invoice"
         PostedShpDateCaptionLbl: Label 'Posted Shipment Date';
         InvDiscAmtCaptionLbl: Label 'Inv. Discount Amount';
         SubtotalENULbl: Label 'Subtotal';
-        SubtotalFRALbl: Label 'Sous-total';
+        SubtotalFRALbl: Label 'Sous-total H.T.';
         SubtotalLblTxt: Text[20];
         PmtDiscVATCaptionLbl: Label 'Payment Discount on VAT';
         ShpCaptionLbl: Label 'Shipment';
@@ -1671,8 +1671,8 @@ report 50006 "ABRANE : Sales - Invoice"
         MontantDejaVerseFRALbl: Label 'Montant déjà versé :';
         MontantDejaVerseLblTxt: Text[30];
         InfosPaiement2: Text[1024];
-        ResteAPayerENULbl: Label 'Remaining Amount to Pay:';
-        ResteAPayerFRALbl: Label 'Reste à payer :';
+        ResteAPayerENULbl: Label 'Still to pay (€)';
+        ResteAPayerFRALbl: Label 'Reste à payer (€)';
         ResteAPayerLblTxt: Text[30];
         DescriptionENULbl: Label 'Description';
         DescriptionFRALbl: Label 'Désignation';

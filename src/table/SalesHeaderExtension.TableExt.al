@@ -1265,6 +1265,22 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
 
     procedure AfficherVueSimplifiee()
     var
+        LigneVenteSimplifiee: Record "Ligne vente simplifiee";
+    begin
+        if not (Rec."Document Type" in [Rec."Document Type"::Quote, Rec."Document Type"::Order]) then
+            exit;
+
+        RemplirVueSimplifiee();
+
+        LigneVenteSimplifiee.FilterGroup(2);
+        LigneVenteSimplifiee.SetRange("Type document", Rec."Document Type");
+        LigneVenteSimplifiee.SetRange("No. document", Rec."No.");
+        LigneVenteSimplifiee.FilterGroup(0);
+        Page.Run(Page::"Vue simplifiee document vente", LigneVenteSimplifiee);
+    end;
+
+    procedure RemplirVueSimplifiee()
+    var
         LigneVente: Record "Sales Line";
         LigneVenteSimplifiee: Record "Ligne vente simplifiee";
         intTypeDoc: Integer;
@@ -1343,12 +1359,6 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                 LigneVenteSimplifiee."Poids unitaire" := LigneVente."Net Weight";
                 LigneVenteSimplifiee.Insert();
             until lignevente.Next() = 0;
-
-        LigneVenteSimplifiee.FilterGroup(2);
-        LigneVenteSimplifiee.SetRange("Type document", intTypeDoc);
-        LigneVenteSimplifiee.SetRange("No. document", "No.");
-        LigneVenteSimplifiee.FilterGroup(0);
-        page.run(page::"Vue simplifiee document vente", LigneVenteSimplifiee);
     end;
 
     procedure CalcSubTotal(pHeader: Record "Sales Header")

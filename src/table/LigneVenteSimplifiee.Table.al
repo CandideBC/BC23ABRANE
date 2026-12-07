@@ -898,17 +898,16 @@ table 50005 "Ligne vente simplifiee"
         StdSalesLine: Record "Standard Sales Line";
         StdSalesCode: Record "Standard Sales Code";
         LigneVenteSimplifiee: Record "Ligne vente simplifiee";
+        LigneVierge: Record "Ligne vente simplifiee";
         TamponExtraireDocument: Record TamponExtraireDocType;
-        Article: Record Item;
-        dNegDEEE: Codeunit "Gestion Ecopart";
+        //Article: Record Item;
+        //dNegDEEE: Codeunit "Gestion Ecopart";
         StdCustSalesCodes: Page "Standard Customer Sales Codes";
         PageExtraireDevisTypePartiel: Page ExtraireDocTypePartiel;
         NumLigne: Integer;
 
     begin
-        //TestField("No.");
         EnteteDocument.get("Type document", "No. document");
-        //TestField("Sell-to Customer No.");
 
         TamponExtraireDocument.SetRange("Code utilisateur", Copystr(UserId, 1, 50));
         TamponExtraireDocument.DeleteAll();
@@ -937,7 +936,7 @@ table 50005 "Ligne vente simplifiee"
 
                     LigneVenteSimplifiee."Type Document" := EnteteDocument."Document Type";
                     LigneVenteSimplifiee."No. document" := EnteteDocument."No.";
-                    LigneVenteSimplifiee.SetRange("Type Document", EnteteDocument."Document Type");
+                    LigneVenteSimplifiee.SetRange("Type document", EnteteDocument."Document Type");
                     LigneVenteSimplifiee.SetRange("No. document", EnteteDocument."No.");
 
                     StdSalesLine.LockTable();
@@ -959,9 +958,7 @@ table 50005 "Ligne vente simplifiee"
                                     TamponExtraireDocument.Description := StdSalesLine.Description;
                                     TamponExtraireDocument."Type ligne" := StdSalesLine."Type ligne";
                                     TamponExtraireDocument."Type fiche BE" := StdSalesLine."Type Fiche BE";
-                                    //KAN.FHA 15/01/2026 FIN
                                     TamponExtraireDocument.Phase := StdSalesLine.Phase;
-                                    //KAN.FHA 15/01/2026 FIN
                                     TamponExtraireDocument."Poids net" := StdSalesLine."Poids net";
                                     TamponExtraireDocument."Country/Region of Origin Code" := StdSalesLine."Country/Region of Origin Code";
                                     TamponExtraireDocument."Nomenclature produits" := StdSalesLine."Nomenclature produits";
@@ -983,6 +980,21 @@ table 50005 "Ligne vente simplifiee"
             PageExtraireDevisTypePartiel.SetTableView(TamponExtraireDocument);
             PageExtraireDevisTypePartiel.LookupMode(true);
             if PageExtraireDevisTypePartiel.RunModal() = ACTION::LookupOK then begin
+                //Supprimer la ligne vierge éventuellement enregistrée par la page avant l'extraction
+                LigneVierge.SetRange("Type document", EnteteDocument."Document Type");
+                LigneVierge.SetRange("No. document", EnteteDocument."No.");
+                LigneVierge.SetRange("Type ligne simplifiee", LigneVierge."Type ligne simplifiee"::Mere);
+                LigneVierge.SetRange(Type, LigneVierge.Type::" ");
+                LigneVierge.SetRange("No.", '');
+                LigneVierge.SetRange(Description, '');
+                LigneVierge.SetRange("Type ligne", LigneVierge."Type ligne"::" ");
+                if LigneVierge.FindSet(true) then
+                    repeat
+                        LigneVierge.CalcFields("Ligne devis existe");
+                        if not LigneVierge."Ligne devis existe" then
+                            LigneVierge.Delete(); //Sans trigger : aucune ligne vente à supprimer
+                    until LigneVierge.Next() = 0;
+
                 TamponExtraireDocument.SetRange("Ajouter au document", true);
                 if TamponExtraireDocument.FindSet() then
                     repeat
@@ -998,7 +1010,8 @@ table 50005 "Ligne vente simplifiee"
                                 LigneVenteSimplifiee.Validate("No.", TamponExtraireDocument."No.");
                                 LigneVenteSimplifiee.Validate(Quantite, TamponExtraireDocument.Quantite);
                                 //KAN.FHA 13/05/2026 DEBUT
-                                LigneVenteSimplifiee.Validate(Phase, TamponExtraireDocument.Phase);
+                                if LigneVenteSimplifiee.Type = LigneVenteSimplifiee.Type::Item then
+                                    LigneVenteSimplifiee.Validate(Phase, TamponExtraireDocument.Phase);
                                 LigneVenteSimplifiee.Validate("Prix achat prevu", TamponExtraireDocument."Prix achat prevu");
                                 LigneVenteSimplifiee.Validate("Code variante", TamponExtraireDocument."Code variante");
                                 //KAN.FHA 13/05/2026 FIN
@@ -1020,6 +1033,10 @@ table 50005 "Ligne vente simplifiee"
                             LigneVenteSimplifiee.Insert(true);
                         end;
                     until TamponExtraireDocument.Next() = 0;
+
+                //Création immédiate des lignes vente (et éclatement des articles composés) puis rechargement de la vue
+                CreerLignesVentes();
+                EnteteDocument.RemplirVueSimplifiee();
             end;
         end;
     end;

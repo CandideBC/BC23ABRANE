@@ -1434,6 +1434,7 @@ report 50004 "ABRANE : Sales - Quote"
                     CommentaireLblTxt := CommentaireFRALbl;
                     DescriptionLblTxt := DescriptionFRALbl;
                     InvDiscAmtCaptionLblTxt := InvDiscAmtCaptionFRALbl;
+                    VATRegNoCaptionLblTxt := VATRegNoCaptionFRALbl;
                 end else begin
                     if ImpressionProforma then
                         Text004txt := Text004ProformaENULbl
@@ -1475,6 +1476,7 @@ report 50004 "ABRANE : Sales - Quote"
                     CommentaireLblTxt := CommentaireENULbl;
                     DescriptionLblTxt := DescriptionENULbl;
                     InvDiscAmtCaptionLblTxt := InvDiscAmtCaptionENULbl;
+                    VATRegNoCaptionLblTxt := VATRegNoCaptionENULbl;
                 end;
                 //KAN.FHA 10/11/2026 FIN
 

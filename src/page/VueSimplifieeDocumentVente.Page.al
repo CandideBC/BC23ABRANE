@@ -121,7 +121,7 @@ page 50030 "Vue simplifiee document vente"
             {
                 Caption = 'Lignes';
                 SubPageLink = "Type document" = field("Type document"),
-                              "No. Document" = field("No. Document"),
+                              "No. document" = field("No. Document"),
                               "No. ligne mere" = field("No. ligne");
             }
 
@@ -171,6 +171,7 @@ page 50030 "Vue simplifiee document vente"
 
                 begin
                     rec.AjouterDocumentTypePartiel();
+                    CurrPage.Update(false);
                 end;
             }
             action(Rouvrir)

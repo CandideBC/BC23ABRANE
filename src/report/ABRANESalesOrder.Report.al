@@ -1400,6 +1400,7 @@ report 50005 "ABRANE : Sales - Order"
                         Text004txt := Text004FRALbl;
                     Text000txt := Text000FRALbl;
                     BilltoAddrCaptionTxt := BilltoAddrFRALbl;
+                    VATRegNoCaptionLblTxt := VATRegNoCaptionFRALbl;
                     ShiptoAddrCaptionTxt := ShiptoAddrFRALbl;
                     SalesHeaderQuoteNoLblTxt := SalesHeaderQuoteNoFRALbl;
                     ExternalDocNoLblTxt := ExternalDocNoFRALbl;
@@ -1442,6 +1443,7 @@ report 50005 "ABRANE : Sales - Order"
                         Text004txt := Text004ENULbl;
                     Text000txt := Text000ENULbl;
                     BilltoAddrCaptionTxt := BilltoAddrENULbl;
+                    VATRegNoCaptionLblTxt := VATRegNoCaptionENULbl;
                     ShiptoAddrCaptionTxt := ShiptoAddrENULbl;
                     SalesHeaderQuoteNoLblTxt := SalesHeaderQuoteNoENULbl;
                     ExternalDocNoLblTxt := ExternalDocNoENULbl;
@@ -1784,8 +1786,8 @@ report 50005 "ABRANE : Sales - Order"
         InvDiscAmtCaptionENULbl: Label 'Invoice Discount Amount';
         InvDiscAmtCaptionFRALbl: Label 'Montant remise facture';
         InvDiscAmtCaption1LblTxt: Text[30];
-        VATRegNoCaptionENULbl: Label 'VAT Registration No.';
-        VATRegNoCaptionFRALbl: Label 'N° TVA';
+        VATRegNoCaptionENULbl: Label 'VAT Registration No.:';
+        VATRegNoCaptionFRALbl: Label 'N° TVA :';
         VATRegNoCaptionLblTxt: Text[30];
         SalesHeaderNoCaptionLbl: Label 'No.';
         HomePageCaptionLbl: Label 'Home Page';

@@ -97,8 +97,8 @@ table 50051 "Dossier BE"
         {
             Caption = 'PJ sur serveur ';
         }
-        
-        
+
+
         field(105; "Alerte decalage date"; Boolean)
         {
             Caption = 'Alerte décalage date';
@@ -139,7 +139,7 @@ table 50051 "Dossier BE"
 
             end;
         }
-        
+
         field(110; "Commentaires dossier BE"; Blob)
         {
             Caption = 'Commentaires dossier BE';
@@ -202,12 +202,12 @@ table 50051 "Dossier BE"
         {
 
         }
-        
+
         key(MyKey2; "Alerte decalage date")
         {
 
         }
-        
+
         key(MyKey3; Archive)
         {
 
@@ -266,36 +266,29 @@ table 50051 "Dossier BE"
 
         case "Type document" of
             Rec."Type document"::Devis:
-                begin
-                    //EnteteVente.SetRange("Document Type", EnteteVente."Document Type"::Quote);
-                    //if EnteteVente.Find('-') then
-                    if EnteteVente.Get(EnteteVente."Document Type"::Quote, "No. document") then
-                        Page.Run(Page::"Sales Quote", EnteteVente);
-                end;
+                if EnteteVente.Get(EnteteVente."Document Type"::Quote, "No. document") then
+                    Page.Run(Page::"Sales Quote", EnteteVente);
             Rec."Type document"::Commande:
-                begin
-                    //EnteteVente.SetRange(EnteteVente."Document Type", EnteteVente."Document Type"::Order);
-                    //if EnteteVente.Find('-') then
-                    if EnteteVente.Get(EnteteVente."Document Type"::Order, "No. document") then
-                        Page.Run(Page::"Sales Order", EnteteVente);
-                end;
+                if EnteteVente.Get(EnteteVente."Document Type"::Order, "No. document") then
+                    Page.Run(Page::"Sales Order", EnteteVente);
             else
                 exit;
         end;
     end;
 
-    procedure LigneEnRetard() : Text
+    procedure LigneEnRetard(): Text
     var
         LigneFicheBE: Record "Ligne fiche BE";
     begin
-        LigneFicheBE.SetRange("No. dossier BE",Rec."No.");
-        LigneFicheBE.SetFilter("Statut ligne",'%1|%2|%3',LigneFicheBE."Statut ligne"::" ", LigneFicheBE."Statut ligne"::"En cours", LigneFicheBE."Statut ligne"::"En attente validation client");
-        LigneFicheBE.SetFilter("Date limite reponse BE",'<%1',Today);
+        LigneFicheBE.SetRange("No. dossier BE", Rec."No.");
+        LigneFicheBE.SetFilter("Statut ligne", '%1|%2|%3', LigneFicheBE."Statut ligne"::" ", LigneFicheBE."Statut ligne"::"En cours", LigneFicheBE."Statut ligne"::"En attente validation client");
+        LigneFicheBE.SetFilter("Date limite reponse BE", '<%1', Today);
         if LigneFicheBE.IsEmpty then
             exit('')
         else
             exit('RETARD BE');
     end;
+
     procedure Desarchiver()
     var
         ConfirmQst: Label 'Souhaitez-vous désarchiver ce dossier ? Il réapparaitra dans la liste des dossiers BE (non archivés).';
