@@ -604,6 +604,7 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
         {
             Visible = false;
         }
+        
         addafter(GetRecurringSalesLines)
         {
             action(ExtraireDevisTypePartiel)
@@ -661,7 +662,7 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
                     Rec.ImprimerBP();
                 end;
             }
-                action(InfosPalette)
+            action(InfosPalette)
             {
                 ApplicationArea = All;
                 Caption = 'Infos palette';
@@ -721,6 +722,10 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
 
         }
         modify(ProformaInvoice)
+        {
+            Visible = false;
+        }
+        modify("Send IC Sales Order")
         {
             Visible = false;
         }
@@ -923,14 +928,15 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
 
             action("Créer facture acompte")
             {
-                ToolTip = 'Créer facture acompte';
-                //Promoted = true;
-                //PromotedIsBig = true;
+                ToolTip = 'Créer facture acompte/Situation';
+                Caption = 'Créer facture acompte/situation';
                 Image = PrepaymentPost;
-                //PromotedCategory = Process;
                 trigger OnAction()
                 begin
-                    Rec.CreerFactureAcompte();
+                    if (rec."No. facture acompte" = '') and (rec."No. facture acompte enregistre" = '') then
+                        Rec.CreerFactureAcompte()
+                    else
+                        Rec.CreerFactureSituation();
                 end;
             }
 
@@ -1019,7 +1025,7 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
                     Commit();
                     //KAN.FHA 23/11/2026 DEBUT
                     Rec.CalcFields("Completely Shipped");
-                    if not Rec."Completely Shipped" then   
+                    if not Rec."Completely Shipped" then
                         if not Confirm(AlerteFactureAlorsQueNonLivreQst) then
                             error(OperationInterrompueErr);
                     //KAN.FHA 23/11/2026 FIN
@@ -1042,7 +1048,7 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
             }
         }
 
-        addbefore("Archive Document_Promoted")   
+        addbefore("Archive Document_Promoted")
         {
             actionref(ExtraireDevisType_Promoted; ExtraireDevisTypePartiel)
             {
@@ -1054,7 +1060,7 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
             }
             actionref(ComparerVersions_Promoted; ComparerVersions)
             {
-                
+
             }
             actionref(CreerCdeAchat_Promoted; "Créer cde d'achat") { }
             actionref(SuiviAchats_Promoted; SuiviAchats) { }
@@ -1064,7 +1070,7 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
             actionref(CalculerPoidsTotal_Promoted; "Calculer Poids total") { }
             actionref(VueSimplifiee_Promoted; VueSimplifiee) { }
         }
-        moveafter(Facturer_Promoted;PostAndSend_Promoted)
+        moveafter(Facturer_Promoted; PostAndSend_Promoted)
         modify(PreviewPosting_Promoted)
         {
             Visible = false;
@@ -1078,15 +1084,15 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
             actionref(ImprimerProforma_Promoted; ImprimerProforma)
             {
             }
-            actionref(ImprimerBP_Promoted;ImprimerBP) 
+            actionref(ImprimerBP_Promoted; ImprimerBP)
             {
 
             }
-            actionref(ImprimerInfosPalette_Promoted;InfosPalette) 
+            actionref(ImprimerInfosPalette_Promoted; InfosPalette)
             {
 
             }
-            actionref(ImprimerInfosAchats_Promoted;InfosAchat) 
+            actionref(ImprimerInfosAchats_Promoted; InfosAchat)
             {
 
             }

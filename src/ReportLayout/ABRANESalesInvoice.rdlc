@@ -5449,6 +5449,129 @@
                                                       <TablixCells>
                                                         <TablixCell>
                                                           <CellContents>
+                                                            <Textbox Name="Textbox10">
+                                                              <CanGrow>true</CanGrow>
+                                                              <KeepTogether>true</KeepTogether>
+                                                              <Paragraphs>
+                                                                <Paragraph>
+                                                                  <TextRuns>
+                                                                    <TextRun>
+                                                                      <Value>=Fields!LabelMontantRemisesLignes.Value</Value>
+                                                                      <Style>
+                                                                        <FontStyle>Italic</FontStyle>
+                                                                        <FontFamily>Segoe UI</FontFamily>
+                                                                        <FontSize>8pt</FontSize>
+                                                                      </Style>
+                                                                    </TextRun>
+                                                                  </TextRuns>
+                                                                  <Style>
+                                                                    <TextAlign>Left</TextAlign>
+                                                                  </Style>
+                                                                </Paragraph>
+                                                              </Paragraphs>
+                                                              <rd:DefaultName>Textbox10</rd:DefaultName>
+                                                              <Style>
+                                                                <Border>
+                                                                  <Style>None</Style>
+                                                                </Border>
+                                                                <TopBorder>
+                                                                  <Style>None</Style>
+                                                                </TopBorder>
+                                                                <BottomBorder>
+                                                                  <Style>None</Style>
+                                                                </BottomBorder>
+                                                                <LeftBorder>
+                                                                  <Style>Solid</Style>
+                                                                </LeftBorder>
+                                                                <PaddingLeft>5pt</PaddingLeft>
+                                                                <PaddingRight>5pt</PaddingRight>
+                                                              </Style>
+                                                            </Textbox>
+                                                          </CellContents>
+                                                        </TablixCell>
+                                                        <TablixCell>
+                                                          <CellContents>
+                                                            <Textbox Name="Textbox11">
+                                                              <CanGrow>true</CanGrow>
+                                                              <KeepTogether>true</KeepTogether>
+                                                              <Paragraphs>
+                                                                <Paragraph>
+                                                                  <TextRuns>
+                                                                    <TextRun>
+                                                                      <Value>=Last(Fields!MontantRemisesLignes.Value)</Value>
+                                                                      <Style>
+                                                                        <FontStyle>Italic</FontStyle>
+                                                                        <FontFamily>Segoe UI</FontFamily>
+                                                                        <FontSize>8pt</FontSize>
+                                                                        <Format>=Fields!MontantRemisesLignesFormat.Value</Format>
+                                                                      </Style>
+                                                                    </TextRun>
+                                                                  </TextRuns>
+                                                                  <Style>
+                                                                    <TextAlign>Right</TextAlign>
+                                                                  </Style>
+                                                                </Paragraph>
+                                                              </Paragraphs>
+                                                              <rd:DefaultName>Textbox11</rd:DefaultName>
+                                                              <Style>
+                                                                <Border>
+                                                                  <Style>None</Style>
+                                                                </Border>
+                                                                <RightBorder>
+                                                                  <Style>Solid</Style>
+                                                                </RightBorder>
+                                                                <PaddingLeft>5pt</PaddingLeft>
+                                                                <PaddingRight>5pt</PaddingRight>
+                                                              </Style>
+                                                            </Textbox>
+                                                          </CellContents>
+                                                        </TablixCell>
+                                                        <TablixCell>
+                                                          <CellContents>
+                                                            <Textbox Name="Textbox12">
+                                                              <CanGrow>true</CanGrow>
+                                                              <KeepTogether>true</KeepTogether>
+                                                              <Paragraphs>
+                                                                <Paragraph>
+                                                                  <TextRuns>
+                                                                    <TextRun>
+                                                                      <Value />
+                                                                      <Style>
+                                                                        <FontStyle>Italic</FontStyle>
+                                                                        <FontFamily>Segoe UI</FontFamily>
+                                                                        <FontSize>8pt</FontSize>
+                                                                      </Style>
+                                                                    </TextRun>
+                                                                  </TextRuns>
+                                                                  <Style>
+                                                                    <TextAlign>Right</TextAlign>
+                                                                  </Style>
+                                                                </Paragraph>
+                                                              </Paragraphs>
+                                                              <rd:DefaultName>Textbox12</rd:DefaultName>
+                                                              <Style>
+                                                                <Border>
+                                                                  <Style>None</Style>
+                                                                </Border>
+                                                                <BottomBorder>
+                                                                  <Style>None</Style>
+                                                                </BottomBorder>
+                                                                <RightBorder>
+                                                                  <Style>Solid</Style>
+                                                                </RightBorder>
+                                                                <PaddingLeft>5pt</PaddingLeft>
+                                                                <PaddingRight>5pt</PaddingRight>
+                                                              </Style>
+                                                            </Textbox>
+                                                          </CellContents>
+                                                        </TablixCell>
+                                                      </TablixCells>
+                                                    </TablixRow>
+                                                    <TablixRow>
+                                                      <Height>0.6cm</Height>
+                                                      <TablixCells>
+                                                        <TablixCell>
+                                                          <CellContents>
                                                             <Textbox Name="Textbox37">
                                                               <CanGrow>true</CanGrow>
                                                               <KeepTogether>true</KeepTogether>
@@ -5558,7 +5681,7 @@
                                                                 <Paragraph>
                                                                   <TextRuns>
                                                                     <TextRun>
-                                                                      <Value>=Fields!LabelAcompteverse.Value</Value>
+                                                                      <Value>=Fields!LabelAcompte.Value</Value>
                                                                       <Style>
                                                                         <FontStyle>Italic</FontStyle>
                                                                         <FontFamily>Segoe UI</FontFamily>
@@ -5947,102 +6070,6 @@
                                                                 <BackgroundColor>LightGrey</BackgroundColor>
                                                                 <FontFamily>Segoe UI</FontFamily>
                                                                 <FontSize>8pt</FontSize>
-                                                                <PaddingLeft>5pt</PaddingLeft>
-                                                                <PaddingRight>5pt</PaddingRight>
-                                                              </Style>
-                                                            </Textbox>
-                                                          </CellContents>
-                                                        </TablixCell>
-                                                      </TablixCells>
-                                                    </TablixRow>
-                                                    <TablixRow>
-                                                      <Height>0.58858cm</Height>
-                                                      <TablixCells>
-                                                        <TablixCell>
-                                                          <CellContents>
-                                                            <Textbox Name="Textbox36">
-                                                              <CanGrow>true</CanGrow>
-                                                              <KeepTogether>true</KeepTogether>
-                                                              <Paragraphs>
-                                                                <Paragraph>
-                                                                  <TextRuns>
-                                                                    <TextRun>
-                                                                      <Value>=Fields!LabelAcompte.Value</Value>
-                                                                      <Style>
-                                                                        <FontStyle>Italic</FontStyle>
-                                                                        <FontFamily>Segoe UI</FontFamily>
-                                                                        <FontSize>9pt</FontSize>
-                                                                      </Style>
-                                                                    </TextRun>
-                                                                  </TextRuns>
-                                                                  <Style>
-                                                                    <TextAlign>Left</TextAlign>
-                                                                  </Style>
-                                                                </Paragraph>
-                                                              </Paragraphs>
-                                                              <rd:DefaultName>Textbox36</rd:DefaultName>
-                                                              <Style>
-                                                                <Border>
-                                                                  <Style>None</Style>
-                                                                </Border>
-                                                                <TopBorder>
-                                                                  <Color>Black</Color>
-                                                                  <Style>Solid</Style>
-                                                                  <Width>1pt</Width>
-                                                                </TopBorder>
-                                                                <BottomBorder>
-                                                                  <Color>Black</Color>
-                                                                  <Style>Solid</Style>
-                                                                  <Width>1pt</Width>
-                                                                </BottomBorder>
-                                                                <LeftBorder>
-                                                                  <Color>Black</Color>
-                                                                  <Style>Solid</Style>
-                                                                  <Width>1pt</Width>
-                                                                </LeftBorder>
-                                                                <VerticalAlign>Middle</VerticalAlign>
-                                                                <PaddingLeft>5pt</PaddingLeft>
-                                                                <PaddingRight>5pt</PaddingRight>
-                                                              </Style>
-                                                            </Textbox>
-                                                            <ColSpan>2</ColSpan>
-                                                          </CellContents>
-                                                        </TablixCell>
-                                                        <TablixCell />
-                                                        <TablixCell>
-                                                          <CellContents>
-                                                            <Textbox Name="Textbox38">
-                                                              <CanGrow>true</CanGrow>
-                                                              <KeepTogether>true</KeepTogether>
-                                                              <Paragraphs>
-                                                                <Paragraph>
-                                                                  <TextRuns>
-                                                                    <TextRun>
-                                                                      <Value>=Fields!MontantAcpte.Value</Value>
-                                                                      <Style>
-                                                                        <FontStyle>Italic</FontStyle>
-                                                                        <FontFamily>Segoe UI</FontFamily>
-                                                                        <FontSize>9pt</FontSize>
-                                                                        <Format>=Fields!MontantAcpteFormat.Value</Format>
-                                                                      </Style>
-                                                                    </TextRun>
-                                                                  </TextRuns>
-                                                                  <Style>
-                                                                    <TextAlign>Right</TextAlign>
-                                                                  </Style>
-                                                                </Paragraph>
-                                                              </Paragraphs>
-                                                              <rd:DefaultName>Textbox38</rd:DefaultName>
-                                                              <Style>
-                                                                <Border>
-                                                                  <Style>None</Style>
-                                                                </Border>
-                                                                <TopBorder>
-                                                                  <Style>Solid</Style>
-                                                                </TopBorder>
-                                                                <RightBorder>
-                                                                  <Style>Solid</Style>
-                                                                </RightBorder>
                                                                 <PaddingLeft>5pt</PaddingLeft>
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
@@ -6510,6 +6537,12 @@
                                                         </TablixMember>
                                                         <TablixMember>
                                                           <Visibility>
+                                                            <Hidden>=iif(Last(Fields!MontantRemisesLignes.Value)=0,true,false)</Hidden>
+                                                          </Visibility>
+                                                          <KeepWithGroup>Before</KeepWithGroup>
+                                                        </TablixMember>
+                                                        <TablixMember>
+                                                          <Visibility>
                                                             <Hidden>=IIF(SUM(Fields!InvDiscAmt.Value)=0,TRUE,FALSE)</Hidden>
                                                           </Visibility>
                                                           <KeepWithGroup>Before</KeepWithGroup>
@@ -6534,12 +6567,6 @@
                                                           <Visibility>
                                                             <Hidden>=Not(Fields!PricesInclVAT_SalesInvHdr.Value = false and 
 (Sum(Fields!AmtInclVAT_SalesInvLine.Value) &lt;&gt; Sum(Fields!Amt_SalesInvLine.Value)))</Hidden>
-                                                          </Visibility>
-                                                          <KeepWithGroup>Before</KeepWithGroup>
-                                                        </TablixMember>
-                                                        <TablixMember>
-                                                          <Visibility>
-                                                            <Hidden>=IIF(Fields!MontantAcpte.Value=0,TRUE,FALSE)</Hidden>
                                                           </Visibility>
                                                           <KeepWithGroup>Before</KeepWithGroup>
                                                         </TablixMember>
@@ -6577,7 +6604,7 @@
                                                 </Filters>
                                                 <Top>11.60399cm</Top>
                                                 <Left>10.18933cm</Left>
-                                                <Height>5.97655cm</Height>
+                                                <Height>5.98797cm</Height>
                                                 <Width>9.5893cm</Width>
                                                 <ZIndex>1</ZIndex>
                                                 <Style>
@@ -7664,7 +7691,6 @@ Cstr(Fields!Facto.value)+ Chr(177) +
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox72</rd:DefaultName>
-              <Top>0cm</Top>
               <Height>0.49417cm</Height>
               <Width>19.80305cm</Width>
               <ZIndex>1</ZIndex>
@@ -8000,9 +8026,6 @@ End Function</Code>
         </Field>
         <Field Name="LabelRefArticle">
           <DataField>LabelRefArticle</DataField>
-        </Field>
-        <Field Name="LabelAcompteverse">
-          <DataField>LabelAcompteverse</DataField>
         </Field>
         <Field Name="labelVariant">
           <DataField>labelVariant</DataField>

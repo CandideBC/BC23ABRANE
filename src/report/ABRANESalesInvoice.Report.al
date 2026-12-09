@@ -91,7 +91,7 @@ report 50006 "ABRANE : Sales - Invoice"
             column(Facto; Factoring)
             {
             }
-            column(LabelAcompte; LabelAcompteLbl)
+            column(LabelAcompte; AcompteLblTxt)
             {
             }
             column(TexteTVA; TexteTVA)
@@ -153,9 +153,7 @@ report 50006 "ABRANE : Sales - Invoice"
             column(LabelRefArticle; RefArticleLblTxt)
             {
             }
-            column(LabelAcompteverse; LabelAcompteverseLbl)
-            {
-            }
+
             column(labelVariant; VariantLblTxt)
             {
             }
@@ -539,7 +537,7 @@ report 50006 "ABRANE : Sales - Invoice"
                         column(PrepAmount; -PrepAmount)
                         {
                         }
-                        column(PrepLine; "Sales Invoice Line"."Ligne deduction acompte")
+                        column(PrepLine; LigneAcompte)
                         {
                         }
                         column(LineAmt_SalesInvLine; "Line Amount")
@@ -953,6 +951,10 @@ report 50006 "ABRANE : Sales - Invoice"
                                 codNoImprime := "Item Reference No.";
                             //DIA£NBE 17/02/2015 FIN
 
+                            //KAN.FHA 09/12/2026 DEBUT
+                            LigneAcompte := ("Sales Invoice Line"."Ligne deduction acompte") or ("Sales Invoice Line"."Ligne deduction situation");
+                            //KAN.FHA 09/12/2026 FIN
+
                             // FR0001.begin
                             if IncludeShptNo then begin
                                 ShipmentInvoiced.Reset();
@@ -1350,6 +1352,7 @@ report 50006 "ABRANE : Sales - Invoice"
                     EcoTaxLblTxt := EcoTaxFRALbl;
                     ReserveProprieteTxt := ReserveProprieteFRALbl;
                     MontantRemisesLignesTxt := MontantRemisesLignesFRALbl;
+                    AcompteLblTxt := AcompteFRALbl;
                 end else begin
                     Text004Lbltxt := Text004ENULbl;
                     BilltoAddrLblTxt := BilltoAddrENULbl;
@@ -1388,6 +1391,7 @@ report 50006 "ABRANE : Sales - Invoice"
                     EcoTaxLblTxt := EcoTaxENULbl;
                     ReserveProprieteTxt := ReserveProprieteENULbl;
                     MontantRemisesLignesTxt := MontantRemisesLignesENULbl;
+                    AcompteLblTxt := AcompteENULbl;
                 end;
                 //KAN.FHA 10/11/2026 FIN
 
@@ -1646,7 +1650,9 @@ report 50006 "ABRANE : Sales - Invoice"
         NNCSalesLineEcoAmt: Decimal;
         NNCVATEcoAMt: Decimal;
         TotalWeight: Decimal;
-        LabelAcompteLbl: Label 'Prepayment';
+        AcompteFRALbl: Label 'Acomptes';
+        AcompteENULbl: Label 'Prepayment';
+        AcompteLblTxt: Text[10];
         VATLegalMention: Text;
         LabelSiteLbl: Label 'Site :';
         SiteName: Text[50];
@@ -1678,9 +1684,9 @@ report 50006 "ABRANE : Sales - Invoice"
         RefArticleLblTxt: Text[20];
 
         codNoImprime: Code[50];
+        LigneAcompte: Boolean;
         PrepAmount: Decimal;
         MontantRemisesLignes: Decimal;
-        LabelAcompteverseLbl: Label 'Prepayment';
 
         VariantENULbl: Label 'Variant';
         VariantFRALbl: Label 'Variante';
