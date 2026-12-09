@@ -1,4 +1,4 @@
-page 50123 "Fiche saisie expedition"
+page 50123 "Fiche expedition"
 {
     ApplicationArea = All;
     Caption = 'Fiche saisie expédition';

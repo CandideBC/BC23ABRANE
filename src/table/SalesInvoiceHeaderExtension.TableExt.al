@@ -82,6 +82,12 @@ tableextension 50004 SalesInvoiceHeaderExtension extends "Sales Invoice Header"
             Description = 'CPTO2';
             Editable = false;
         }
+        field(50124; "Facture situation"; Boolean)
+        {
+            Caption = 'Facture situation';
+            DataClassification = ToBeClassified;
+            Description = 'KAN';
+        }
         field(50130; "Total Net Weight"; Decimal)
         {
             Caption = 'Poids net total';

@@ -7,7 +7,7 @@ page 50124 "Liste saisie expedition"
     SourceTableView = where("Document Type"= const(Order));
     UsageCategory = Lists;
     Editable = false;
-    CardPageId = "Fiche saisie expedition";
+    CardPageId = "Fiche expedition";
 
     layout
     {

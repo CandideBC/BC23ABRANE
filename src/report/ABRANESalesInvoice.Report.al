@@ -68,6 +68,10 @@ report 50006 "ABRANE : Sales - Invoice"
             column(LabelEcoTax; EcoTaxLblTxt)
             {
             }
+            column(LabelMontantRemisesLignes; MontantRemisesLignesTxt)
+            {
+
+            }
             column(LabelSite; LabelSiteLbl)
             {
             }
@@ -91,6 +95,9 @@ report 50006 "ABRANE : Sales - Invoice"
             {
             }
             column(TexteTVA; TexteTVA)
+            {
+            }
+            column(ReserveProprieteTxt;ReserveProprieteTxt)
             {
             }
             column(TextePenalitesRetard; TextePenalitesRetard)
@@ -600,6 +607,11 @@ report 50006 "ABRANE : Sales - Invoice"
                         column(TotalText; TotalText)
                         {
                         }
+                        column(SalsLinAmtExclLineDiscAmt; "Sales Invoice Line"."Line Amount" - "Sales Invoice Line"."Inv. Discount Amount")
+                        {
+                            AutoFormatExpression = "Sales Invoice Header"."Currency Code";
+                            AutoFormatType = 1;
+                        }
                         column(TotalWeight; TotalWeight)
                         {
                         }
@@ -636,6 +648,10 @@ report 50006 "ABRANE : Sales - Invoice"
                         {
                             AutoFormatExpression = "Sales Invoice Header"."Currency Code";
                             AutoFormatType = 1;
+                        }
+                        column(MontantRemisesLignes; MontantRemisesLignes)
+                        {
+
                         }
                         column(TotalAmtVAT; TotalAmountVAT)
                         {
@@ -914,6 +930,8 @@ report 50006 "ABRANE : Sales - Invoice"
                                 NNCVATEcoAMt += "Amount Including VAT" - Amount;
                             end;
 
+                            MontantRemisesLignes := MontantRemisesLignes + "Line Discount Amount";
+
                             //DIA£NBE 17/02/2015 DEBUT
                             if "Sales Invoice Line"."Explode Line" = false then
                                 TotalWeight += "Net Weight" * Quantity
@@ -944,7 +962,7 @@ report 50006 "ABRANE : Sales - Invoice"
                             // FR0001.end
 
                             //Gestion des acomptes
-                            if "Ligne deduction acompte" then
+                            if "Ligne deduction acompte" or "Ligne deduction situation" then
                                 PrepAmount += "Line Amount";
                         end;
 
@@ -967,6 +985,7 @@ report 50006 "ABRANE : Sales - Invoice"
                             TotalWeight := 0;
                             NNCVATEcoAMt := 0;
                             PrepAmount := 0;
+                            MontantRemisesLignes := 0;
                         end;
                     }
                     dataitem(VATCounter; "Integer")
@@ -1329,6 +1348,8 @@ report 50006 "ABRANE : Sales - Invoice"
                     InvDiscAmtCaption1LblTxt := InvDiscAmtCaption1FRALbl;
                     SubtotalLblTxt := SubtotalFRALbl;
                     EcoTaxLblTxt := EcoTaxFRALbl;
+                    ReserveProprieteTxt := ReserveProprieteFRALbl;
+                    MontantRemisesLignesTxt := MontantRemisesLignesFRALbl;
                 end else begin
                     Text004Lbltxt := Text004ENULbl;
                     BilltoAddrLblTxt := BilltoAddrENULbl;
@@ -1364,7 +1385,9 @@ report 50006 "ABRANE : Sales - Invoice"
                     EscompteLblTxt := EscompteENULbl;
                     InvDiscAmtCaption1LblTxt := InvDiscAmtCaption1ENULbl;
                     SubtotalLblTxt := SubtotalENULbl;
-                    EcoTaxLblTxt := EcoTaxENULbl
+                    EcoTaxLblTxt := EcoTaxENULbl;
+                    ReserveProprieteTxt := ReserveProprieteENULbl;
+                    MontantRemisesLignesTxt := MontantRemisesLignesENULbl;
                 end;
                 //KAN.FHA 10/11/2026 FIN
 
@@ -1476,7 +1499,6 @@ report 50006 "ABRANE : Sales - Invoice"
         Text005Lbl: Label 'Page %1', Comment = '%1 = N° page';
         Text006ENULbl: Label 'Total Excl. VAT', Comment = '%1 = Devise (non affichee, comme sur le devis)';
         Text006FRALbl: Label 'Total H.T.', Comment = '%1 = Devise (non affichee, comme sur le devis)';
-        Text006LblTxt: Text[20];
         EscompteENULbl: Label 'No prompt-payment discount granted in the case of payment before invoice due date.';
         EscompteFRALbl: Label 'Pas d''escompte en cas de règlement avant échéance.';
         EscompteLblTxt: Text[100];
@@ -1551,7 +1573,6 @@ report 50006 "ABRANE : Sales - Invoice"
         AmtCaptionFRALbl: Label 'Montant';
         AmtCaptionLblTxt: Text[10];
         PostedShpDateCaptionLbl: Label 'Posted Shipment Date';
-        InvDiscAmtCaptionLbl: Label 'Inv. Discount Amount';
         SubtotalENULbl: Label 'Subtotal';
         SubtotalFRALbl: Label 'Sous-total H.T.';
         SubtotalLblTxt: Text[20];
@@ -1577,8 +1598,6 @@ report 50006 "ABRANE : Sales - Invoice"
         HomePageCaptionLbl: Label 'Home Page';
         EMailCaptionLbl: Label 'E-Mail';
         CompanyInfoFaxNoCaptionLbl: Label 'Fax No.';
-        //CompanyInfoVATRegNoENULbl: Label 'VAT Registration No.:';
-        //CompanyInfoVATRegNoFRALbl: Label 'N° ident. intracom. :';
         TextePenalitesRetard: Text[1024];
         PenalitesRetardFRALbl: label 'Pénalité de retard : 3 fois le taux d''intérêt légal en vigueur + indemnité forfaitaire de frais de recouvrement de 40 € (Art. L. 441-6 du Code du Commerce)';
         PenalitesRetardENULbl: Label 'Late payment penalty: 3 times the legal interest rate in force + a fixed recovery cost indemnity of €40 (Art. L. 441-10 of the French Commercial Code)';
@@ -1634,8 +1653,8 @@ report 50006 "ABRANE : Sales - Invoice"
         EcoTaxENULbl: Label 'Including Ecocontribution Amount';
         EcoTaxFRALbl: Label 'Dont éco-participation';
         EcoTaxLblTxt: Text[50];
+        
 
-        //EcoTaxTextLbl: Label 'Eco Tax VAT';
         DevisENULbl: Label 'Quote No.:';
         DevisFRALbl: Label 'N° devis :';
         DevisLblTxt: Text[20];
@@ -1660,6 +1679,7 @@ report 50006 "ABRANE : Sales - Invoice"
 
         codNoImprime: Code[50];
         PrepAmount: Decimal;
+        MontantRemisesLignes: Decimal;
         LabelAcompteverseLbl: Label 'Prepayment';
 
         VariantENULbl: Label 'Variant';
@@ -1683,6 +1703,12 @@ report 50006 "ABRANE : Sales - Invoice"
         MentionTVAExportLbl: Label 'VAT exempt under Article 262 I of the French General Tax Code (CGI)';
 
         TexteTVA: Text[1024];
+        MontantRemisesLignesENULbl: Label 'Including line discounts';
+        MontantRemisesLignesFRALbl: Label 'Dont remises lignes';
+        MontantRemisesLignesTxt: Text[30];
+        ReserveProprieteFRALbl: Label 'Réserve de propriété : Abrane conservera la propriété des biens vendus jusqu’au paiement effectif de l’intégralité du prix';
+        ReserveProprieteENULbl: Label 'Retention of title: Abrane shall retain ownership of the goods sold until full payment of the price has been received';
+        ReserveProprieteTxt: Text[1024];
         MentionsLegalesLblTxt: Text[20];
         DescriptionLblTxt: Text[20];
         ClientFrancais: Boolean;

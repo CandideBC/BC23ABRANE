@@ -270,16 +270,7 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
             Caption = 'Poids brut total (pesé)';
             DataClassification = ToBeClassified;
         }
-        /*
-        field(50160; "At least One Ship"; Boolean)
-        {
-            FieldClass = FlowField;
-            CalcFormula = exist("Sales Line" where("Document Type" = field("Document Type"), "Document No." = field("No."), Type = filter(<> ' '), "No." = filter(<> ''), "Quantity Shipped" = filter(<> 0)));
-            Caption = 'Au moins une expédition';
-            Description = 'P21';
-            Editable = false;
-        }
-        */
+
         field(50165; "Necessite Fiche BE"; Boolean)
         {
             FieldClass = FlowField;

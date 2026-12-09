@@ -661,6 +661,47 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
                     Rec.ImprimerBP();
                 end;
             }
+                action(InfosPalette)
+            {
+                ApplicationArea = All;
+                Caption = 'Infos palette';
+                //Promoted = true;
+                //PromotedCategory = Category9;
+                Image = Print;
+                ToolTip = 'Imprime la feuille Infos palette vente';
+
+                trigger OnAction()
+                var
+                    EnteteVente: Record "Sales Header";
+                begin
+                    EnteteVente.SetRange("Document Type", Rec."Document Type");
+                    EnteteVente.SetRange("No.", Rec."No.");
+                    if EnteteVente.FindFirst() then
+                        Report.Run(Report::"ABRANE : infos palette vente", true, true, EnteteVente);
+                end;
+            }
+            action(InfosAchat)
+            {
+                ApplicationArea = All;
+                Caption = 'Infos achat';
+                //Promoted = true;
+                //PromotedCategory = Category9;
+                Image = PrintReport;
+                ToolTip = 'Imprime la feuille Récap achats vente';
+
+                trigger OnAction()
+                var
+                    EnteteVente: Record "Sales Header";
+                begin
+                    EnteteVente.SetRange("Document Type", Rec."Document Type");
+                    EnteteVente.SetRange("No.", Rec."No.");
+                    if EnteteVente.FindFirst() then begin
+                        EnteteVente.EtablirSuiviAchats();
+                        Commit();
+                        Report.Run(Report::"ABRANE : recap achats vente", true, true, EnteteVente);
+                    end;
+                end;
+            }
             action("Packing List")
             {
                 ToolTip = 'Packing List';
@@ -953,7 +994,7 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
                     RecSalesHeader: Record "Sales Header";
                 begin
                     RecSalesHeader.Get(Rec."Document Type", Rec."No.");
-                    page.run(page::"Fiche saisie expedition", RecSalesHeader);
+                    page.run(page::"Fiche expedition", RecSalesHeader);
                 end;
 
             }
@@ -1041,6 +1082,15 @@ pageextension 50086 SalesOrderExtension extends "Sales Order"
             {
 
             }
+            actionref(ImprimerInfosPalette_Promoted;InfosPalette) 
+            {
+
+            }
+            actionref(ImprimerInfosAchats_Promoted;InfosAchat) 
+            {
+
+            }
+
         }
         modify("Pick Instruction_Promoted")
         {

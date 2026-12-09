@@ -18,12 +18,12 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>20.31208cm</Width>
+                  <Width>19.90929cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>16.25525cm</Height>
+                  <Height>17.76133cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -33,12 +33,12 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>20.10312cm</Width>
+                                    <Width>19.90929cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>15.7505cm</Height>
+                                    <Height>17.76133cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -48,7 +48,7 @@
                                                 <TablixBody>
                                                   <TablixColumns>
                                                     <TablixColumn>
-                                                      <Width>19.80305cm</Width>
+                                                      <Width>19.90929cm</Width>
                                                     </TablixColumn>
                                                   </TablixColumns>
                                                   <TablixRows>
@@ -206,7 +206,7 @@
                                                                       <Left>0.33753cm</Left>
                                                                       <Height>12pt</Height>
                                                                       <Width>7.93949cm</Width>
-                                                                      <ZIndex>3</ZIndex>
+                                                                      <ZIndex>4</ZIndex>
                                                                       <Style>
                                                                         <Border>
                                                                           <Style>None</Style>
@@ -236,7 +236,7 @@
                                                                       <Left>0.33753cm</Left>
                                                                       <Height>12pt</Height>
                                                                       <Width>7.93949cm</Width>
-                                                                      <ZIndex>4</ZIndex>
+                                                                      <ZIndex>5</ZIndex>
                                                                       <Style>
                                                                         <Border>
                                                                           <Style>None</Style>
@@ -267,7 +267,7 @@
                                                                       <Left>0.31974cm</Left>
                                                                       <Height>12pt</Height>
                                                                       <Width>7.93949cm</Width>
-                                                                      <ZIndex>5</ZIndex>
+                                                                      <ZIndex>6</ZIndex>
                                                                       <Style>
                                                                         <Border>
                                                                           <Style>None</Style>
@@ -281,7 +281,7 @@
                                                                   <Top>0.83093cm</Top>
                                                                   <Left>10.97733cm</Left>
                                                                   <Height>3.30155cm</Height>
-                                                                  <Width>8.54843cm</Width>
+                                                                  <Width>8.60528cm</Width>
                                                                   <Style>
                                                                     <Border>
                                                                       <Style>Solid</Style>
@@ -808,7 +808,7 @@
                                                                   <Top>0.22215cm</Top>
                                                                   <Left>10.97907cm</Left>
                                                                   <Height>0.60878cm</Height>
-                                                                  <Width>8.54669cm</Width>
+                                                                  <Width>8.60354cm</Width>
                                                                   <ZIndex>2</ZIndex>
                                                                   <Style>
                                                                     <Border>
@@ -850,7 +850,7 @@
                                                       </TablixCells>
                                                     </TablixRow>
                                                     <TablixRow>
-                                                      <Height>3.72208cm</Height>
+                                                      <Height>3.72502cm</Height>
                                                       <TablixCells>
                                                         <TablixCell>
                                                           <CellContents>
@@ -1028,8 +1028,8 @@
                                                                   <KeepTogether>true</KeepTogether>
                                                                   <Top>1.11448cm</Top>
                                                                   <Left>10.95462cm</Left>
-                                                                  <Height>2.6034cm</Height>
-                                                                  <Width>8.62799cm</Width>
+                                                                  <Height>2.61054cm</Height>
+                                                                  <Width>8.82401cm</Width>
                                                                   <Style>
                                                                     <Border>
                                                                       <Style>Solid</Style>
@@ -1445,7 +1445,7 @@
                                                                   <Top>0.3031cm</Top>
                                                                   <Left>10.95462cm</Left>
                                                                   <Height>0.81138cm</Height>
-                                                                  <Width>8.62799cm</Width>
+                                                                  <Width>8.82401cm</Width>
                                                                   <ZIndex>3</ZIndex>
                                                                   <Style>
                                                                     <Border>
@@ -1576,7 +1576,7 @@
                                                       </TablixCells>
                                                     </TablixRow>
                                                     <TablixRow>
-                                                      <Height>1cm</Height>
+                                                      <Height>3.47024cm</Height>
                                                       <TablixCells>
                                                         <TablixCell>
                                                           <CellContents>
@@ -1586,10 +1586,10 @@
                                                                   <TablixBody>
                                                                     <TablixColumns>
                                                                       <TablixColumn>
-                                                                        <Width>3.83751cm</Width>
+                                                                        <Width>3.63896cm</Width>
                                                                       </TablixColumn>
                                                                       <TablixColumn>
-                                                                        <Width>7.21982cm</Width>
+                                                                        <Width>7.61435cm</Width>
                                                                       </TablixColumn>
                                                                       <TablixColumn>
                                                                         <Width>1.1825cm</Width>
@@ -2368,7 +2368,6 @@
                                                                                   <PaddingRight>7pt</PaddingRight>
                                                                                 </Style>
                                                                               </Textbox>
-                                                                              <rd:Selected>true</rd:Selected>
                                                                             </CellContents>
                                                                           </TablixCell>
                                                                         </TablixCells>
@@ -5030,10 +5029,10 @@
                                                                       </FilterValues>
                                                                     </Filter>
                                                                   </Filters>
-                                                                  <Top>0.04cm</Top>
+                                                                  <Top>0.167cm</Top>
                                                                   <Left>0.03243cm</Left>
-                                                                  <Height>2.94086cm</Height>
-                                                                  <Width>19.55022cm</Width>
+                                                                  <Height>3.30324cm</Height>
+                                                                  <Width>19.7462cm</Width>
                                                                   <Style />
                                                                 </Tablix>
                                                               </ReportItems>
@@ -5087,10 +5086,8 @@
                                                   </TablixMembers>
                                                 </TablixRowHierarchy>
                                                 <DataSetName>DataSet_Result</DataSetName>
-                                                <Top>0cm</Top>
-                                                <Left>0cm</Left>
-                                                <Height>8.96924cm</Height>
-                                                <Width>19.80305cm</Width>
+                                                <Height>11.44242cm</Height>
+                                                <Width>19.90929cm</Width>
                                                 <Style>
                                                   <FontSize>9pt</FontSize>
                                                 </Style>
@@ -5099,7 +5096,10 @@
                                                 <TablixBody>
                                                   <TablixColumns>
                                                     <TablixColumn>
-                                                      <Width>6.78604cm</Width>
+                                                      <Width>4.19627cm</Width>
+                                                    </TablixColumn>
+                                                    <TablixColumn>
+                                                      <Width>2.5cm</Width>
                                                     </TablixColumn>
                                                     <TablixColumn>
                                                       <Width>2.89303cm</Width>
@@ -5126,6 +5126,36 @@
                                                                 </Paragraph>
                                                               </Paragraphs>
                                                               <rd:DefaultName>Textbox42</rd:DefaultName>
+                                                              <Style>
+                                                                <Border>
+                                                                  <Color>LightGrey</Color>
+                                                                  <Style>Solid</Style>
+                                                                </Border>
+                                                                <PaddingLeft>2pt</PaddingLeft>
+                                                                <PaddingRight>2pt</PaddingRight>
+                                                                <PaddingTop>2pt</PaddingTop>
+                                                                <PaddingBottom>2pt</PaddingBottom>
+                                                              </Style>
+                                                            </Textbox>
+                                                          </CellContents>
+                                                        </TablixCell>
+                                                        <TablixCell>
+                                                          <CellContents>
+                                                            <Textbox Name="Textbox103">
+                                                              <CanGrow>true</CanGrow>
+                                                              <KeepTogether>true</KeepTogether>
+                                                              <Paragraphs>
+                                                                <Paragraph>
+                                                                  <TextRuns>
+                                                                    <TextRun>
+                                                                      <Value />
+                                                                      <Style />
+                                                                    </TextRun>
+                                                                  </TextRuns>
+                                                                  <Style />
+                                                                </Paragraph>
+                                                              </Paragraphs>
+                                                              <rd:DefaultName>Textbox103</rd:DefaultName>
                                                               <Style>
                                                                 <Border>
                                                                   <Color>LightGrey</Color>
@@ -5229,8 +5259,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Textbox64">
@@ -5362,6 +5394,48 @@
                                                                 <BottomBorder>
                                                                   <Style>None</Style>
                                                                 </BottomBorder>
+                                                                <RightBorder>
+                                                                  <Style>Solid</Style>
+                                                                </RightBorder>
+                                                                <PaddingLeft>5pt</PaddingLeft>
+                                                                <PaddingRight>5pt</PaddingRight>
+                                                              </Style>
+                                                            </Textbox>
+                                                          </CellContents>
+                                                        </TablixCell>
+                                                        <TablixCell>
+                                                          <CellContents>
+                                                            <Textbox Name="Textbox117">
+                                                              <CanGrow>true</CanGrow>
+                                                              <KeepTogether>true</KeepTogether>
+                                                              <Paragraphs>
+                                                                <Paragraph>
+                                                                  <TextRuns>
+                                                                    <TextRun>
+                                                                      <Value />
+                                                                      <Style>
+                                                                        <FontStyle>Italic</FontStyle>
+                                                                        <FontFamily>Segoe UI</FontFamily>
+                                                                        <FontSize>8pt</FontSize>
+                                                                      </Style>
+                                                                    </TextRun>
+                                                                  </TextRuns>
+                                                                  <Style>
+                                                                    <TextAlign>Right</TextAlign>
+                                                                  </Style>
+                                                                </Paragraph>
+                                                              </Paragraphs>
+                                                              <rd:DefaultName>Textbox117</rd:DefaultName>
+                                                              <Style>
+                                                                <Border>
+                                                                  <Style>None</Style>
+                                                                </Border>
+                                                                <BottomBorder>
+                                                                  <Style>None</Style>
+                                                                </BottomBorder>
+                                                                <RightBorder>
+                                                                  <Style>Solid</Style>
+                                                                </RightBorder>
                                                                 <PaddingLeft>5pt</PaddingLeft>
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
@@ -5416,8 +5490,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Textbox55">
@@ -5520,8 +5596,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Textbox5">
@@ -5614,8 +5692,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Textbox66">
@@ -5716,8 +5796,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="textbox42">
@@ -5813,8 +5895,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="textbox43">
@@ -5921,8 +6005,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Textbox38">
@@ -6015,8 +6101,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Textbox31">
@@ -6110,6 +6198,41 @@
                                                         </TablixCell>
                                                         <TablixCell>
                                                           <CellContents>
+                                                            <Textbox Name="Textbox114">
+                                                              <CanGrow>true</CanGrow>
+                                                              <KeepTogether>true</KeepTogether>
+                                                              <Paragraphs>
+                                                                <Paragraph>
+                                                                  <TextRuns>
+                                                                    <TextRun>
+                                                                      <Value />
+                                                                      <Style>
+                                                                        <FontStyle>Normal</FontStyle>
+                                                                        <FontFamily>Segoe UI</FontFamily>
+                                                                        <FontSize>8pt</FontSize>
+                                                                        <FontWeight>Bold</FontWeight>
+                                                                      </Style>
+                                                                    </TextRun>
+                                                                  </TextRuns>
+                                                                  <Style>
+                                                                    <TextAlign>Right</TextAlign>
+                                                                  </Style>
+                                                                </Paragraph>
+                                                              </Paragraphs>
+                                                              <rd:DefaultName>Textbox114</rd:DefaultName>
+                                                              <Style>
+                                                                <Border>
+                                                                  <Style>None</Style>
+                                                                </Border>
+                                                                <VerticalAlign>Top</VerticalAlign>
+                                                                <PaddingLeft>5pt</PaddingLeft>
+                                                                <PaddingRight>5pt</PaddingRight>
+                                                              </Style>
+                                                            </Textbox>
+                                                          </CellContents>
+                                                        </TablixCell>
+                                                        <TablixCell>
+                                                          <CellContents>
                                                             <Textbox Name="Textbox84">
                                                               <CanGrow>true</CanGrow>
                                                               <KeepTogether>true</KeepTogether>
@@ -6193,8 +6316,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Textbox68">
@@ -6289,8 +6414,10 @@
                                                                 <PaddingRight>5pt</PaddingRight>
                                                               </Style>
                                                             </Textbox>
+                                                            <ColSpan>2</ColSpan>
                                                           </CellContents>
                                                         </TablixCell>
+                                                        <TablixCell />
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Textbox80">
@@ -6347,6 +6474,7 @@
                                                 </TablixBody>
                                                 <TablixColumnHierarchy>
                                                   <TablixMembers>
+                                                    <TablixMember />
                                                     <TablixMember />
                                                     <TablixMember />
                                                   </TablixMembers>
@@ -6447,10 +6575,10 @@
                                                     </FilterValues>
                                                   </Filter>
                                                 </Filters>
-                                                <Top>9.15924cm</Top>
-                                                <Left>9.90358cm</Left>
+                                                <Top>11.60399cm</Top>
+                                                <Left>10.18933cm</Left>
                                                 <Height>5.97655cm</Height>
-                                                <Width>9.679cm</Width>
+                                                <Width>9.5893cm</Width>
                                                 <ZIndex>1</ZIndex>
                                                 <Style>
                                                   <Border>
@@ -6587,10 +6715,10 @@ Cstr(Fields!Range_SalesInvHdr.value),1)</Value>
                                                 <TablixBody>
                                                   <TablixColumns>
                                                     <TablixColumn>
-                                                      <Width>1.61937in</Width>
+                                                      <Width>1.6555in</Width>
                                                     </TablixColumn>
                                                     <TablixColumn>
-                                                      <Width>2.11676in</Width>
+                                                      <Width>2.15289in</Width>
                                                     </TablixColumn>
                                                   </TablixColumns>
                                                   <TablixRows>
@@ -6985,10 +7113,10 @@ Cstr(Fields!Range_SalesInvHdr.value),1)</Value>
                                                     </FilterValues>
                                                   </Filter>
                                                 </Filters>
-                                                <Top>9.25449cm</Top>
-                                                <Left>0.24664cm</Left>
+                                                <Top>11.66749cm</Top>
+                                                <Left>0.06311cm</Left>
                                                 <Height>3.59508cm</Height>
-                                                <Width>3.73613in</Width>
+                                                <Width>3.80839in</Width>
                                                 <ZIndex>3</ZIndex>
                                                 <Style>
                                                   <FontFamily>Segoe UI</FontFamily>
@@ -7044,10 +7172,8 @@ Cstr(Fields!Range_SalesInvHdr.value),1)</Value>
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>0cm</Top>
-                              <Left>0cm</Left>
-                              <Height>15.36579cm</Height>
-                              <Width>19.80305cm</Width>
+                              <Height>17.76133cm</Height>
+                              <Width>19.90929cm</Width>
                               <Style>
                                 <Border>
                                   <Style>None</Style>
@@ -7280,8 +7406,8 @@ Cstr(Fields!Facto.value)+ Chr(177) +
             </Filters>
             <Top>0.03409cm</Top>
             <Left>0.02442cm</Left>
-            <Height>15.87049cm</Height>
-            <Width>19.80305cm</Width>
+            <Height>17.76133cm</Height>
+            <Width>19.90929cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -7289,10 +7415,10 @@ Cstr(Fields!Facto.value)+ Chr(177) +
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>15.90458cm</Height>
+        <Height>17.8cm</Height>
         <Style />
       </Body>
-      <Width>19.82747cm</Width>
+      <Width>20.06449cm</Width>
       <Page>
         <PageHeader>
           <Height>4.21204cm</Height>
@@ -7486,8 +7612,7 @@ Cstr(Fields!Facto.value)+ Chr(177) +
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>1.57867cm</Height>
-          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <Height>1.7cm</Height>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
             <Textbox Name="PageNumberTextBox">
@@ -7509,8 +7634,8 @@ Cstr(Fields!Facto.value)+ Chr(177) +
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.12359cm</Top>
-              <Left>17.2498cm</Left>
+              <Top>1.19091cm</Top>
+              <Left>17.22538cm</Left>
               <Height>12pt</Height>
               <Width>2.57767cm</Width>
               <Style>
@@ -7526,7 +7651,7 @@ Cstr(Fields!Facto.value)+ Chr(177) +
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Réserve de propriété : Abrane conservera la propriété des biens vendus jusqu’au paiement effectif de l’intégralité du prix </Value>
+                      <Value>=First(Fields!ReserveProprieteTxt.Value, "DataSet_Result")</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -7539,8 +7664,7 @@ Cstr(Fields!Facto.value)+ Chr(177) +
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox72</rd:DefaultName>
-              <Top>0.05968cm</Top>
-              <Left>0.02442cm</Left>
+              <Top>0cm</Top>
               <Height>0.49417cm</Height>
               <Width>19.80305cm</Width>
               <ZIndex>1</ZIndex>
@@ -7575,8 +7699,7 @@ Cstr(Fields!Facto.value)+ Chr(177) +
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.60324cm</Top>
-              <Left>0.02442cm</Left>
+              <Top>0.67056cm</Top>
               <Height>12.85008pt</Height>
               <Width>19.80305cm</Width>
               <ZIndex>2</ZIndex>
@@ -7785,6 +7908,9 @@ End Function</Code>
         <Field Name="LabelEcoTax">
           <DataField>LabelEcoTax</DataField>
         </Field>
+        <Field Name="LabelMontantRemisesLignes">
+          <DataField>LabelMontantRemisesLignes</DataField>
+        </Field>
         <Field Name="LabelSite">
           <DataField>LabelSite</DataField>
         </Field>
@@ -7811,6 +7937,9 @@ End Function</Code>
         </Field>
         <Field Name="TexteTVA">
           <DataField>TexteTVA</DataField>
+        </Field>
+        <Field Name="ReserveProprieteTxt">
+          <DataField>ReserveProprieteTxt</DataField>
         </Field>
         <Field Name="TextePenalitesRetard">
           <DataField>TextePenalitesRetard</DataField>
@@ -8301,6 +8430,12 @@ End Function</Code>
         <Field Name="TotalText">
           <DataField>TotalText</DataField>
         </Field>
+        <Field Name="SalsLinAmtExclLineDiscAmt">
+          <DataField>SalsLinAmtExclLineDiscAmt</DataField>
+        </Field>
+        <Field Name="SalsLinAmtExclLineDiscAmtFormat">
+          <DataField>SalsLinAmtExclLineDiscAmtFormat</DataField>
+        </Field>
         <Field Name="TotalWeight">
           <DataField>TotalWeight</DataField>
         </Field>
@@ -8345,6 +8480,12 @@ End Function</Code>
         </Field>
         <Field Name="TotalAmtInclVATFormat">
           <DataField>TotalAmtInclVATFormat</DataField>
+        </Field>
+        <Field Name="MontantRemisesLignes">
+          <DataField>MontantRemisesLignes</DataField>
+        </Field>
+        <Field Name="MontantRemisesLignesFormat">
+          <DataField>MontantRemisesLignesFormat</DataField>
         </Field>
         <Field Name="TotalAmtVAT">
           <DataField>TotalAmtVAT</DataField>

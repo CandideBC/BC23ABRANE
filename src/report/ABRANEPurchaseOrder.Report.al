@@ -393,7 +393,7 @@ report 50015 "ABRANE : Purchase Order"
                         column(No_PurchLine; "Purchase Line"."No.")
                         {
                         }
-                        column(Desc_PurchLine; "Purchase Line".Description)
+                        column(Desc_PurchLine; DescriptionTxt)
                         {
                         }
                         column(Variante; "Purchase Line"."Variant Code")
@@ -612,6 +612,13 @@ report 50015 "ABRANE : Purchase Order"
                             Clear(HSCode_wTxt);
                             if (PurchLine.Type = PurchLine.Type::Item) and (PurchLine."No." <> '') and (Item."Tariff No." <> '') then
                                 HSCode_wTxt := StrSubstNo(HSCodeLbl, Item."Tariff No.");
+
+                            //KAN.FHA 07/12/2026 DEBUT
+                            if PurchLine."Reference 102 B.E." <> '' then
+                                DescriptionTxt := "Purchase Line"."Reference 102 B.E." + ' ' + PurchLine.Description
+                            else
+                                DescriptionTxt := PurchLine.Description;
+                            //KAN.FHA 07/12/2026 FIN
 
                         end;
 
@@ -1412,6 +1419,7 @@ report 50015 "ABRANE : Purchase Order"
         MentionTextLbl: Label 'Any invoice without mention of the correspondig Purchase Order No. will be not recorded in accounting.';
         CommentaireLbl: Label 'Comments : ';
         HSCode_wTxt: Text;
+        DescriptionTxt: Text[130];
         HSCodeLbl: Label 'HS Code : %1',Comment = '%1 = HS Code';
         VariantLbl: Label 'Variant';
         booGroupItem: Boolean;

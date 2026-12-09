@@ -198,7 +198,7 @@ report 50005 "ABRANE : Sales - Order"
             column(LabelEcoTax; EcoTaxLblTxt)
             {
             }
-            column(LabelMontantRemisesLignes; MontantRemisesLignesLbl)
+            column(LabelMontantRemisesLignes; MontantRemisesLignesTxt)
             {
 
             }
@@ -260,6 +260,9 @@ report 50005 "ABRANE : Sales - Order"
             {
             }
             column(TexteTVA; TexteTVA)
+            {
+            }
+            column(ReserveProprieteTxt;ReserveProprieteTxt)
             {
             }
             column(TextePenalitesRetard; TextePenalitesRetard)
@@ -776,6 +779,7 @@ report 50005 "ABRANE : Sales - Order"
                             AutoFormatExpression = "Sales Header"."Currency Code";
                             AutoFormatType = 1;
                         }
+
                         column(SubtotalCaption; SubTotalLblTxt)
                         {
                         }
@@ -1436,6 +1440,8 @@ report 50005 "ABRANE : Sales - Order"
                     CommentaireLblTxt := CommentaireFRALbl;
                     DescriptionLblTxt := DescriptionFRALbl;
                     InvDiscAmtCaption1LblTxt := InvDiscAmtCaptionFRALbl;
+                    ReserveProprieteTxt := ReserveProprieteFRALbl;
+                    MontantRemisesLignesTxt := MontantRemisesLignesFRALbl;
                 end else begin
                     if ImpressionProforma then
                         Text004txt := Text004ProformaENULbl
@@ -1479,6 +1485,8 @@ report 50005 "ABRANE : Sales - Order"
                     CommentaireLblTxt := CommentaireENULbl;
                     DescriptionLblTxt := DescriptionENULbl;
                     InvDiscAmtCaption1LblTxt := InvDiscAmtCaptionENULbl;
+                    ReserveProprieteTxt := ReserveProprieteENULbl;
+                    MontantRemisesLignesTxt := MontantRemisesLignesENULbl;
                 end;
                 //KAN.FHA 10/11/2026 FIN
 
@@ -1671,13 +1679,6 @@ report 50005 "ABRANE : Sales - Order"
 
     labels
     {
-        //FooterTextLine1 = 'TVA acquittée sur les débits - Exonération de TVA, art 262 ter-1 du CGI - TVA non applicable art 293B du CGI.';
-        //FooterTextLine2 = 'En cas de retard de paiement, le taux ne peut en aucun cas être inférieur à 1,5 fois le taux légal Art L 441-6 du code du commerce. Les pénalités de retard sont';
-        //FooterTextLine3 = 'exigibles sans rappel préalable. Le montant de l''indemnité forfaitaire pour frais de recouvrement due au créancier en cas de retard de paiement, conformément';
-        //FooterTextLine4 = 'à l''article 121-II de la loi n° 2012-387 du 22 mars 2012 est fixée à 40 € par le décret n° 2012-115 du 2 octobre 2012.';
-        //FooterTextLine5 = 'Réserve de propriété : nous nous réservons la propriété des marchandises jusqu''au paiement du prix complet par l''acheteur. Notre revendication porte aussi bien sur';
-        //FooterTextLine6 = 'les marchandises que sur leur prix si elles ont déjà été revendues (loi du 12 mai 1980).';
-        FooterTextLine7 = 'Le client est réputé accepter nos conditions de vente disponibles sur simple demande.';
     }
 
     trigger OnInitReport()
@@ -1873,7 +1874,9 @@ report 50005 "ABRANE : Sales - Order"
         EcoTaxENULbl: Label 'Including Ecocontribution Amount';
         EcoTaxFRALbl: Label 'Dont éco-participation';
         EcoTaxLblTxt: Text[50];
-        MontantRemisesLignesLbl: Label 'Including line discounts';
+        MontantRemisesLignesENULbl: Label 'Including line discounts';
+        MontantRemisesLignesFRALbl: Label 'Dont remises lignes';
+        MontantRemisesLignesTxt: Text[30];
         RefClientENULbl: Label 'Item Ref.';
         RefClientFRALbl: Label 'Référence article';
         RefClientLblTxt: Text[20];
@@ -1917,6 +1920,9 @@ report 50005 "ABRANE : Sales - Order"
         MentionTVAFRLbl: Label 'TVA sur les débits';
         MentionTVAUELbl: Label 'Intra-Community Supply : VAT Exemption under Article 262 ter I of the French General Tax Code';
         MentionTVAExportLbl: Label 'VAT exempt under Article 262 I of the French General Tax Code (CGI)';
+        ReserveProprieteFRALbl: Label 'Réserve de propriété : Abrane conservera la propriété des biens vendus jusqu’au paiement effectif de l’intégralité du prix';
+        ReserveProprieteENULbl: Label 'Retention of title: Abrane shall retain ownership of the goods sold until full payment of the price has been received';
+        ReserveProprieteTxt: Text[1024];
         TextePenalitesRetard: Text[1024];
         PenalitesRetardFRALbl: label 'Pénalité de retard : 3 fois le taux d''intérêt légal en vigueur + indemnité forfaitaire de frais de recouvrement de 40 € (Art. L. 441-6 du Code du Commerce)';
         PenalitesRetardENULbl: Label 'Late payment penalty: 3 times the legal interest rate in force + a fixed recovery cost indemnity of €40 (Art. L. 441-10 of the French Commercial Code)';

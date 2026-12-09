@@ -18,7 +18,7 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>19.80305cm</Width>
+                  <Width>19.80304cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -51,10 +51,10 @@
                                     </Paragraph>
                                   </Paragraphs>
                                   <rd:DefaultName>Textbox3</rd:DefaultName>
-                                  <Top>0.14111cm</Top>
+                                  <Top>0.1411cm</Top>
                                   <Left>0.33753cm</Left>
-                                  <Height>12pt</Height>
-                                  <Width>7.93949cm</Width>
+                                  <Height>11.99999pt</Height>
+                                  <Width>7.93948cm</Width>
                                   <Style>
                                     <Border>
                                       <Style>None</Style>
@@ -83,8 +83,8 @@
                                   <rd:DefaultName>Textbox3</rd:DefaultName>
                                   <Top>0.56444cm</Top>
                                   <Left>0.33753cm</Left>
-                                  <Height>12pt</Height>
-                                  <Width>7.93949cm</Width>
+                                  <Height>11.99999pt</Height>
+                                  <Width>7.93948cm</Width>
                                   <ZIndex>1</ZIndex>
                                   <Style>
                                     <Border>
@@ -114,8 +114,8 @@
                                   <rd:DefaultName>Textbox3</rd:DefaultName>
                                   <Top>1.02305cm</Top>
                                   <Left>0.33753cm</Left>
-                                  <Height>12pt</Height>
-                                  <Width>7.93949cm</Width>
+                                  <Height>11.99999pt</Height>
+                                  <Width>7.93948cm</Width>
                                   <ZIndex>2</ZIndex>
                                   <Style>
                                     <Border>
@@ -143,10 +143,10 @@
                                     </Paragraph>
                                   </Paragraphs>
                                   <rd:DefaultName>Textbox3</rd:DefaultName>
-                                  <Top>1.44638cm</Top>
-                                  <Left>0.31974cm</Left>
-                                  <Height>12pt</Height>
-                                  <Width>7.93949cm</Width>
+                                  <Top>1.44637cm</Top>
+                                  <Left>0.31973cm</Left>
+                                  <Height>11.99999pt</Height>
+                                  <Width>7.93948cm</Width>
                                   <ZIndex>3</ZIndex>
                                   <Style>
                                     <Border>
@@ -175,9 +175,9 @@
                                   </Paragraphs>
                                   <rd:DefaultName>Textbox3</rd:DefaultName>
                                   <Top>1.86972cm</Top>
-                                  <Left>0.31974cm</Left>
-                                  <Height>12pt</Height>
-                                  <Width>7.93949cm</Width>
+                                  <Left>0.31973cm</Left>
+                                  <Height>11.99999pt</Height>
+                                  <Width>7.93948cm</Width>
                                   <ZIndex>4</ZIndex>
                                   <Style>
                                     <Border>
@@ -206,9 +206,9 @@
                                   </Paragraphs>
                                   <rd:DefaultName>Textbox3</rd:DefaultName>
                                   <Top>2.29305cm</Top>
-                                  <Left>0.30195cm</Left>
-                                  <Height>12pt</Height>
-                                  <Width>7.93949cm</Width>
+                                  <Left>0.30194cm</Left>
+                                  <Height>11.99999pt</Height>
+                                  <Width>7.93948cm</Width>
                                   <ZIndex>5</ZIndex>
                                   <Style>
                                     <Border>
@@ -238,8 +238,8 @@
                                   <rd:DefaultName>Textbox3</rd:DefaultName>
                                   <Top>2.78694cm</Top>
                                   <Left>0.30447cm</Left>
-                                  <Height>12pt</Height>
-                                  <Width>7.93949cm</Width>
+                                  <Height>11.99999pt</Height>
+                                  <Width>7.93948cm</Width>
                                   <ZIndex>6</ZIndex>
                                   <Style>
                                     <Border>
@@ -251,10 +251,10 @@
                                 </Textbox>
                               </ReportItems>
                               <KeepTogether>true</KeepTogether>
-                              <Top>0.83093cm</Top>
-                              <Left>10.97733cm</Left>
-                              <Height>3.30155cm</Height>
-                              <Width>8.54843cm</Width>
+                              <Top>0.83092cm</Top>
+                              <Left>10.97732cm</Left>
+                              <Height>3.30154cm</Height>
+                              <Width>8.54842cm</Width>
                               <Style>
                                 <Border>
                                   <Style>Solid</Style>
@@ -285,15 +285,15 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>3.94303cm</Width>
+                                    <Width>3.94302cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>4.88674cm</Width>
+                                    <Width>4.88673cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -361,7 +361,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.52413cm</Height>
+                                    <Height>0.52412cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -431,7 +431,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.52413cm</Height>
+                                    <Height>0.52412cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -502,7 +502,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.52413cm</Height>
+                                    <Height>0.52412cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -571,7 +571,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -639,7 +639,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -731,9 +731,9 @@
                                 </TablixMembers>
                               </TablixRowHierarchy>
                               <Top>0.79537cm</Top>
-                              <Left>0.25623cm</Left>
-                              <Height>3.37239cm</Height>
-                              <Width>8.82977cm</Width>
+                              <Left>0.25622cm</Left>
+                              <Height>3.37238cm</Height>
+                              <Width>8.82976cm</Width>
                               <ZIndex>1</ZIndex>
                               <Style>
                                 <Border>
@@ -763,10 +763,10 @@
                                     </Paragraph>
                                   </Paragraphs>
                                   <rd:DefaultName>Textbox16</rd:DefaultName>
-                                  <Top>0.00877cm</Top>
+                                  <Top>0.00876cm</Top>
                                   <Left>0.318cm</Left>
-                                  <Height>0.49389cm</Height>
-                                  <Width>7.9217cm</Width>
+                                  <Height>0.49388cm</Height>
+                                  <Width>7.92169cm</Width>
                                   <Style>
                                     <Border>
                                       <Style>None</Style>
@@ -779,8 +779,8 @@
                               <KeepTogether>true</KeepTogether>
                               <Top>0.22215cm</Top>
                               <Left>10.97907cm</Left>
-                              <Height>0.60878cm</Height>
-                              <Width>8.54669cm</Width>
+                              <Height>0.60877cm</Height>
+                              <Width>8.54668cm</Width>
                               <ZIndex>2</ZIndex>
                               <Style>
                                 <Border>
@@ -821,7 +821,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>3.72208cm</Height>
+                  <Height>3.72207cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -849,10 +849,10 @@
                                         </Paragraph>
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox23</rd:DefaultName>
-                                      <Top>0.08121cm</Top>
-                                      <Left>0.2238cm</Left>
-                                      <Height>0.6cm</Height>
-                                      <Width>4.16751cm</Width>
+                                      <Top>0.0812cm</Top>
+                                      <Left>0.22379cm</Left>
+                                      <Height>0.59999cm</Height>
+                                      <Width>4.1675cm</Width>
                                       <Style>
                                         <Border>
                                           <Style>None</Style>
@@ -864,10 +864,10 @@
                                       </Style>
                                     </Textbox>
                                     <Line Name="Line1">
-                                      <Top>0.75529cm</Top>
-                                      <Left>9.87494cm</Left>
+                                      <Top>0.75528cm</Top>
+                                      <Left>9.87493cm</Left>
                                       <Height>0cm</Height>
-                                      <Width>-9.84426cm</Width>
+                                      <Width>-9.84427cm</Width>
                                       <ZIndex>1</ZIndex>
                                       <Style>
                                         <Border>
@@ -897,8 +897,8 @@
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox40</rd:DefaultName>
                                       <Top>0.80812cm</Top>
-                                      <Left>4.49714cm</Left>
-                                      <Height>0.6cm</Height>
+                                      <Left>4.49713cm</Left>
+                                      <Height>0.59999cm</Height>
                                       <Width>5.18468cm</Width>
                                       <ZIndex>2</ZIndex>
                                       <Style>
@@ -939,8 +939,8 @@
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox39</rd:DefaultName>
                                       <Top>1.4434cm</Top>
-                                      <Left>4.49714cm</Left>
-                                      <Height>0.6cm</Height>
+                                      <Left>4.49713cm</Left>
+                                      <Height>0.59999cm</Height>
                                       <Width>5.18468cm</Width>
                                       <ZIndex>3</ZIndex>
                                       <Style>
@@ -975,9 +975,9 @@
                                         </Paragraph>
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox8</rd:DefaultName>
-                                      <Top>2.02745cm</Top>
-                                      <Left>4.49714cm</Left>
-                                      <Height>0.57983cm</Height>
+                                      <Top>2.02744cm</Top>
+                                      <Left>4.49713cm</Left>
+                                      <Height>0.57982cm</Height>
                                       <Width>5.18468cm</Width>
                                       <ZIndex>4</ZIndex>
                                       <Style>
@@ -1015,8 +1015,8 @@
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox62</rd:DefaultName>
                                       <Top>2.64256cm</Top>
-                                      <Left>4.49714cm</Left>
-                                      <Height>0.6cm</Height>
+                                      <Left>4.49713cm</Left>
+                                      <Height>0.59999cm</Height>
                                       <Width>5.18468cm</Width>
                                       <ZIndex>5</ZIndex>
                                       <Style>
@@ -1049,9 +1049,9 @@
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox59</rd:DefaultName>
                                       <Top>0.80812cm</Top>
-                                      <Left>0.2238cm</Left>
-                                      <Height>0.6cm</Height>
-                                      <Width>4.16751cm</Width>
+                                      <Left>0.22379cm</Left>
+                                      <Height>0.59999cm</Height>
+                                      <Width>4.1675cm</Width>
                                       <ZIndex>6</ZIndex>
                                       <Style>
                                         <Border>
@@ -1089,10 +1089,10 @@
                                         </Paragraph>
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox38</rd:DefaultName>
-                                      <Top>1.40812cm</Top>
-                                      <Left>0.2238cm</Left>
-                                      <Height>0.6cm</Height>
-                                      <Width>4.16751cm</Width>
+                                      <Top>1.40811cm</Top>
+                                      <Left>0.22379cm</Left>
+                                      <Height>0.59999cm</Height>
+                                      <Width>4.1675cm</Width>
                                       <ZIndex>7</ZIndex>
                                       <Style>
                                         <Border>
@@ -1124,9 +1124,9 @@
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox58</rd:DefaultName>
                                       <Top>2.0434cm</Top>
-                                      <Left>0.2238cm</Left>
-                                      <Height>0.57983cm</Height>
-                                      <Width>4.16751cm</Width>
+                                      <Left>0.22379cm</Left>
+                                      <Height>0.57982cm</Height>
+                                      <Width>4.1675cm</Width>
                                       <ZIndex>8</ZIndex>
                                       <Style>
                                         <Border>
@@ -1161,10 +1161,10 @@
                                         </Paragraph>
                                       </Paragraphs>
                                       <rd:DefaultName>Textbox45</rd:DefaultName>
-                                      <Top>2.62323cm</Top>
-                                      <Left>0.2238cm</Left>
-                                      <Height>0.6cm</Height>
-                                      <Width>4.16751cm</Width>
+                                      <Top>2.62322cm</Top>
+                                      <Left>0.22379cm</Left>
+                                      <Height>0.59999cm</Height>
+                                      <Width>4.1675cm</Width>
                                       <ZIndex>9</ZIndex>
                                       <Style>
                                         <Border>
@@ -1192,9 +1192,9 @@
                                 </Rectangle>
                               </ReportItems>
                               <KeepTogether>true</KeepTogether>
-                              <Top>0.10583cm</Top>
+                              <Top>0.10582cm</Top>
                               <Height>3.61625cm</Height>
-                              <Width>19.58261cm</Width>
+                              <Width>19.5826cm</Width>
                               <Style>
                                 <Border>
                                   <Style>None</Style>
@@ -1222,8 +1222,8 @@
                                     </Paragraph>
                                   </Paragraphs>
                                   <Top>0.80424cm</Top>
-                                  <Left>0.30195cm</Left>
-                                  <Height>12pt</Height>
+                                  <Left>0.30194cm</Left>
+                                  <Height>11.99999pt</Height>
                                   <Width>231.68172pt</Width>
                                   <Style>
                                     <VerticalAlign>Middle</VerticalAlign>
@@ -1248,8 +1248,8 @@
                                     </Paragraph>
                                   </Paragraphs>
                                   <Top>1.26285cm</Top>
-                                  <Left>0.30195cm</Left>
-                                  <Height>12pt</Height>
+                                  <Left>0.30194cm</Left>
+                                  <Height>11.99999pt</Height>
                                   <Width>231.68172pt</Width>
                                   <ZIndex>1</ZIndex>
                                   <Style>
@@ -1274,9 +1274,9 @@
                                       <Style />
                                     </Paragraph>
                                   </Paragraphs>
-                                  <Top>1.72146cm</Top>
-                                  <Left>0.30195cm</Left>
-                                  <Height>12pt</Height>
+                                  <Top>1.72145cm</Top>
+                                  <Left>0.30194cm</Left>
+                                  <Height>11.99999pt</Height>
                                   <Width>231.68172pt</Width>
                                   <ZIndex>2</ZIndex>
                                   <Style>
@@ -1302,8 +1302,8 @@
                                     </Paragraph>
                                   </Paragraphs>
                                   <Top>2.14479cm</Top>
-                                  <Left>0.30195cm</Left>
-                                  <Height>12pt</Height>
+                                  <Left>0.30194cm</Left>
+                                  <Height>11.99999pt</Height>
                                   <Width>231.68172pt</Width>
                                   <ZIndex>3</ZIndex>
                                   <Style>
@@ -1328,9 +1328,9 @@
                                       <Style />
                                     </Paragraph>
                                   </Paragraphs>
-                                  <Top>2.56812cm</Top>
-                                  <Left>0.30195cm</Left>
-                                  <Height>12pt</Height>
+                                  <Top>2.56811cm</Top>
+                                  <Left>0.30194cm</Left>
+                                  <Height>11.99999pt</Height>
                                   <Width>231.68172pt</Width>
                                   <ZIndex>4</ZIndex>
                                   <Style>
@@ -1358,8 +1358,8 @@
                                   </Paragraphs>
                                   <rd:DefaultName>Textbox17</rd:DefaultName>
                                   <Top>2.99145cm</Top>
-                                  <Left>0.30195cm</Left>
-                                  <Height>12pt</Height>
+                                  <Left>0.30194cm</Left>
+                                  <Height>11.99999pt</Height>
                                   <Width>8.17322cm</Width>
                                   <ZIndex>5</ZIndex>
                                   <Style>
@@ -1371,9 +1371,9 @@
                                   </Style>
                                 </Textbox>
                                 <Line Name="Line2">
-                                  <Top>0.81138cm</Top>
+                                  <Top>0.81137cm</Top>
                                   <Height>0cm</Height>
-                                  <Width>8.62799cm</Width>
+                                  <Width>8.62798cm</Width>
                                   <ZIndex>6</ZIndex>
                                   <Style>
                                     <Border>
@@ -1403,8 +1403,8 @@
                                   </Paragraphs>
                                   <Top>0.06313cm</Top>
                                   <Left>0.32466cm</Left>
-                                  <Height>0.6cm</Height>
-                                  <Width>235.36998pt</Width>
+                                  <Height>0.59999cm</Height>
+                                  <Width>235.36997pt</Width>
                                   <ZIndex>7</ZIndex>
                                   <Style>
                                     <VerticalAlign>Middle</VerticalAlign>
@@ -1416,7 +1416,7 @@
                               <Top>0.19727cm</Top>
                               <Left>10.95462cm</Left>
                               <Height>3.41478cm</Height>
-                              <Width>8.62799cm</Width>
+                              <Width>8.62798cm</Width>
                               <ZIndex>1</ZIndex>
                               <Style>
                                 <Border>
@@ -1438,7 +1438,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.6cm</Height>
+                  <Height>0.59999cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1519,7 +1519,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>12.75441cm</Height>
+                  <Height>12.7544cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1529,10 +1529,10 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>1.51083in</Width>
+                                    <Width>1.51082in</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>2.84245in</Width>
+                                    <Width>2.84244in</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>0.46555in</Width>
@@ -1547,7 +1547,7 @@
                                     <Width>0.68378in</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.38461in</Width>
+                                    <Width>0.3846in</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>0.82545in</Width>
@@ -1555,7 +1555,7 @@
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.70917cm</Height>
+                                    <Height>0.70916cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3110,7 +3110,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.07938cm</Height>
+                                    <Height>0.07937cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3640,7 +3640,7 @@
                               </PageBreak>
                               <Top>0.12132cm</Top>
                               <Left>0.03243cm</Left>
-                              <Height>2.28855cm</Height>
+                              <Height>2.28854cm</Height>
                               <Width>7.69692in</Width>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
@@ -3654,18 +3654,18 @@
                                     <Width>0.78117in</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.25397in</Width>
+                                    <Width>1.25396in</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>0.63651in</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.13899in</Width>
+                                    <Width>1.13898in</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.55098cm</Height>
+                                    <Height>0.55097cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3783,7 +3783,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.36188cm</Height>
+                                    <Height>0.36187cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4035,7 +4035,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4138,7 +4138,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.58858cm</Height>
+                                    <Height>0.58857cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4235,7 +4235,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.44527cm</Height>
+                                    <Height>0.44526cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4346,7 +4346,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.44527cm</Height>
+                                    <Height>0.44526cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4441,7 +4441,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.44527cm</Height>
+                                    <Height>0.44526cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4610,7 +4610,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4707,7 +4707,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -4951,7 +4951,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.58858cm</Height>
+                                    <Height>0.58857cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5010,7 +5010,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.58858cm</Height>
+                                    <Height>0.58857cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5064,7 +5064,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.58858cm</Height>
+                                    <Height>0.58857cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5171,7 +5171,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5304,10 +5304,10 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>2.58736cm</Top>
-                              <Left>9.90358cm</Left>
-                              <Height>9.91751cm</Height>
-                              <Width>3.81064in</Width>
+                              <Top>2.58735cm</Top>
+                              <Left>9.90357cm</Left>
+                              <Height>9.9175cm</Height>
+                              <Width>3.81063in</Width>
                               <ZIndex>1</ZIndex>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
@@ -5321,12 +5321,12 @@
                                     <Width>0.82459cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>0.51745cm</Width>
+                                    <Width>0.51744cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.42334cm</Height>
+                                    <Height>0.42333cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5512,10 +5512,10 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                                 </TablixMembers>
                               </TablixRowHierarchy>
                               <DataSetName>DataSet_Result</DataSetName>
-                              <Top>0.09945cm</Top>
-                              <Left>0.92882cm</Left>
-                              <Height>0.42334cm</Height>
-                              <Width>1.34204cm</Width>
+                              <Top>0.09944cm</Top>
+                              <Left>0.92881cm</Left>
+                              <Height>0.42333cm</Height>
+                              <Width>1.34203cm</Width>
                               <ZIndex>2</ZIndex>
                               <Visibility>
                                 <Hidden>true</Hidden>
@@ -5529,15 +5529,15 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>1.61937in</Width>
+                                    <Width>1.61936in</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>2.11676in</Width>
+                                    <Width>2.11675in</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.67745cm</Height>
+                                    <Height>0.67744cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5576,7 +5576,7 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5663,7 +5663,7 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5748,7 +5748,7 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5839,7 +5839,7 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5930,7 +5930,7 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -5990,7 +5990,7 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.6cm</Height>
+                                    <Height>0.59999cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -6156,9 +6156,9 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>2.68696cm</Top>
-                              <Height>5.47253cm</Height>
-                              <Width>3.73613in</Width>
+                              <Top>2.68695cm</Top>
+                              <Height>5.47252cm</Height>
+                              <Width>3.73612in</Width>
                               <ZIndex>3</ZIndex>
                               <Style>
                                 <FontFamily>Segoe UI</FontFamily>
@@ -6233,23 +6233,23 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
             <PageBreak>
               <BreakLocation>End</BreakLocation>
             </PageBreak>
-            <Top>0.01342in</Top>
-            <Left>0.02442cm</Left>
-            <Height>21.83221cm</Height>
-            <Width>19.80305cm</Width>
+            <Top>0.01341in</Top>
+            <Left>0.02441cm</Left>
+            <Height>21.8322cm</Height>
+            <Width>19.80304cm</Width>
             <Style>
               <FontFamily>Segoe UI</FontFamily>
               <FontSize>8pt</FontSize>
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>21.8663cm</Height>
+        <Height>21.86629cm</Height>
         <Style>
           <FontFamily>Segoe UI</FontFamily>
           <FontSize>8pt</FontSize>
         </Style>
       </Body>
-      <Width>19.82747cm</Width>
+      <Width>19.82746cm</Width>
       <Page>
         <PageHeader>
           <Height>4.21204cm</Height>
@@ -6279,7 +6279,7 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                   </Paragraphs>
                   <Top>0.10466cm</Top>
                   <Left>0.25013cm</Left>
-                  <Height>25.78085pt</Height>
+                  <Height>25.78084pt</Height>
                   <Width>8.16849cm</Width>
                   <Style>
                     <Border />
@@ -6306,9 +6306,9 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                     </Paragraph>
                   </Paragraphs>
                   <rd:DefaultName>Textbox38</rd:DefaultName>
-                  <Top>1.08471cm</Top>
+                  <Top>1.0847cm</Top>
                   <Left>0.25013cm</Left>
-                  <Height>0.6cm</Height>
+                  <Height>0.59999cm</Height>
                   <Width>8.19476cm</Width>
                   <ZIndex>1</ZIndex>
                   <Style>
@@ -6323,10 +6323,10 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                 </Textbox>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Top>0.16404cm</Top>
-              <Left>11.03203cm</Left>
-              <Height>1.96662cm</Height>
-              <Width>8.55062cm</Width>
+              <Top>0.16403cm</Top>
+              <Left>11.03202cm</Left>
+              <Height>1.96661cm</Height>
+              <Width>8.55061cm</Width>
               <Style>
                 <Border>
                   <Style>Solid</Style>
@@ -6339,8 +6339,8 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
               <Value>=Convert.ToBase64String(Fields!CompanyInfoPicture.Value)</Value>
               <MIMEType>image/bmp</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Top>0.16404cm</Top>
-              <Left>0.0028cm</Left>
+              <Top>0.16403cm</Top>
+              <Left>0.00279cm</Left>
               <Height>109.90546pt</Height>
               <Width>8.75032cm</Width>
               <ZIndex>1</ZIndex>
@@ -6368,9 +6368,9 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>2.69511cm</Top>
-              <Left>11.19238cm</Left>
-              <Height>12pt</Height>
+              <Top>2.6951cm</Top>
+              <Left>11.19237cm</Left>
+              <Height>11.99999pt</Height>
               <Width>2.70784cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
@@ -6397,10 +6397,10 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>2.69511cm</Top>
+              <Top>2.6951cm</Top>
               <Left>14.04133cm</Left>
-              <Height>12pt</Height>
-              <Width>5.03776cm</Width>
+              <Height>11.99999pt</Height>
+              <Width>5.03775cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <Border />
@@ -6426,10 +6426,10 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox20</rd:DefaultName>
-              <Top>3.189cm</Top>
-              <Left>11.19238cm</Left>
-              <Height>13.74979pt</Height>
-              <Width>7.88671cm</Width>
+              <Top>3.18899cm</Top>
+              <Left>11.19237cm</Left>
+              <Height>13.74978pt</Height>
+              <Width>7.8867cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
                 <Border>
@@ -6473,9 +6473,9 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <Top>0.60324cm</Top>
-              <Left>0.02442cm</Left>
-              <Height>12.85008pt</Height>
-              <Width>19.80305cm</Width>
+              <Left>0.02441cm</Left>
+              <Height>12.85007pt</Height>
+              <Width>19.80304cm</Width>
               <Visibility>
                 <Hidden>=iif(Globals!PageNumber=Globals!TotalPages,false,true)</Hidden>
               </Visibility>
@@ -6505,10 +6505,10 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.12359cm</Top>
+              <Top>1.12358cm</Top>
               <Left>17.2498cm</Left>
-              <Height>12pt</Height>
-              <Width>2.57767cm</Width>
+              <Height>11.99999pt</Height>
+              <Width>2.57766cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border />
@@ -6523,7 +6523,7 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Réserve de propriété : Abrane conservera la propriété des biens vendus jusqu’au paiement effectif de l’intégralité du prix </Value>
+                      <Value>=First(Fields!ReserveProprieteTxt.Value, "DataSet_Result")</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -6537,9 +6537,9 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
               </Paragraphs>
               <rd:DefaultName>Textbox72</rd:DefaultName>
               <Top>0.05968cm</Top>
-              <Left>0.02442cm</Left>
-              <Height>0.49417cm</Height>
-              <Width>19.80305cm</Width>
+              <Left>0.02441cm</Left>
+              <Height>0.49416cm</Height>
+              <Width>19.80304cm</Width>
               <ZIndex>2</ZIndex>
               <Visibility>
                 <Hidden>=iif(Globals!PageNumber=Globals!TotalPages,false,true)</Hidden>
@@ -6562,11 +6562,11 @@ Cstr(Fields!VersionDate_SalesHeader.Value),1)</Hidden>
             </Border>
           </Style>
         </PageFooter>
-        <PageHeight>29.7cm</PageHeight>
+        <PageHeight>29.69999cm</PageHeight>
         <PageWidth>21cm</PageWidth>
         <InteractiveHeight>11in</InteractiveHeight>
         <InteractiveWidth>8.5in</InteractiveWidth>
-        <LeftMargin>0.7cm</LeftMargin>
+        <LeftMargin>0.69999cm</LeftMargin>
         <TopMargin>0.5cm</TopMargin>
         <BottomMargin>0.5cm</BottomMargin>
         <ColumnSpacing>1.27cm</ColumnSpacing>
@@ -6950,6 +6950,9 @@ End Function
         </Field>
         <Field Name="TextePenalitesRetard">
           <DataField>TextePenalitesRetard</DataField>
+        </Field>
+        <Field Name="ReserveProprieteTxt">
+          <DataField>ReserveProprieteTxt</DataField>
         </Field>
         <Field Name="LabelEscompte">
           <DataField>LabelEscompte</DataField>

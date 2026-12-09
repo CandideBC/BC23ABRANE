@@ -789,6 +789,47 @@ pageextension 50087 SalesQuoteExtension extends "Sales Quote"
                     Rec.ImprimerBP();
                 end;
             }
+            action(InfosPalette)
+            {
+                ApplicationArea = All;
+                Caption = 'Infos palette';
+                Promoted = true;
+                PromotedCategory = Category9;
+                Image = Print;
+                ToolTip = 'Imprime la feuille Infos palette vente';
+
+                trigger OnAction()
+                var
+                    EnteteVente: Record "Sales Header";
+                begin
+                    EnteteVente.SetRange("Document Type", Rec."Document Type");
+                    EnteteVente.SetRange("No.", Rec."No.");
+                    if EnteteVente.FindFirst() then
+                        Report.Run(Report::"ABRANE : infos palette vente", true, true, EnteteVente);
+                end;
+            }
+            action(InfosAchat)
+            {
+                ApplicationArea = All;
+                Caption = 'Infos achat';
+                Promoted = true;
+                PromotedCategory = Category9;
+                Image = PrintReport;
+                ToolTip = 'Imprime la feuille Récap achats vente';
+
+                trigger OnAction()
+                var
+                    EnteteVente: Record "Sales Header";
+                begin
+                    EnteteVente.SetRange("Document Type", Rec."Document Type");
+                    EnteteVente.SetRange("No.", Rec."No.");
+                    if EnteteVente.FindFirst() then begin
+                        EnteteVente.EtablirSuiviAchats();
+                        Commit();
+                        Report.Run(Report::"ABRANE : recap achats vente", true, true, EnteteVente);
+                    end;
+                end;
+            }
         }
         addlast(processing)
         {

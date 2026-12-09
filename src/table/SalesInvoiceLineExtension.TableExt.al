@@ -80,6 +80,11 @@ tableextension 50001 SalesInvoiceLineExtension extends "Sales Invoice Line"
             Caption = 'Ligne déduction acompte';
             DataClassification = ToBeClassified;
         }
+        field(50231; "Ligne deduction situation"; Boolean)
+        {
+            Caption = 'Ligne déduction situation';
+            DataClassification = ToBeClassified;
+        }
         field(50240; "Salesperson Code"; Code[10])
         {
             Caption = 'Code vendeur';

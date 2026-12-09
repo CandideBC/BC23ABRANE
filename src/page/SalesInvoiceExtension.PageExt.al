@@ -81,6 +81,7 @@ pageextension 50085 SalesInvoiceExtension extends "Sales Invoice"
             {
                 ApplicationArea = All;
                 ToolTip = 'Code opération';
+                Visible = false;
             }
             field("Code groupe"; Rec."Code groupe")
             {

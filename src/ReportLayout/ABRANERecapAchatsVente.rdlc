@@ -41,7 +41,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>6.49688cm</Height>
+                  <Height>7.13188cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -669,7 +669,8 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>2.2cm</Top>
+                              <Top>2.86139cm</Top>
+                              <Left>0cm</Left>
                               <Height>1.7cm</Height>
                               <Width>19.01218cm</Width>
                               <ZIndex>1</ZIndex>
@@ -1027,7 +1028,8 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>4.79688cm</Top>
+                              <Top>5.43188cm</Top>
+                              <Left>0cm</Left>
                               <Height>1.7cm</Height>
                               <Width>16.51217cm</Width>
                               <ZIndex>2</ZIndex>
@@ -1058,6 +1060,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                 </Paragraph>
                               </Paragraphs>
                               <Top>0.6cm</Top>
+                              <Left>0cm</Left>
                               <Height>0.5cm</Height>
                               <Width>19.8cm</Width>
                               <ZIndex>3</ZIndex>
@@ -1089,6 +1092,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                 </Paragraph>
                               </Paragraphs>
                               <Top>1.15cm</Top>
+                              <Left>0cm</Left>
                               <Height>0.9cm</Height>
                               <Width>19.8cm</Width>
                               <ZIndex>4</ZIndex>
@@ -1120,10 +1124,46 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                                 </Paragraph>
                               </Paragraphs>
                               <rd:DefaultName>Textbox6</rd:DefaultName>
-                              <Top>4.12632cm</Top>
+                              <Top>4.76132cm</Top>
+                              <Left>0cm</Left>
                               <Height>0.6cm</Height>
                               <Width>2.5cm</Width>
                               <ZIndex>5</ZIndex>
+                              <Style>
+                                <Border>
+                                  <Style>None</Style>
+                                </Border>
+                                <PaddingLeft>2pt</PaddingLeft>
+                                <PaddingRight>2pt</PaddingRight>
+                                <PaddingTop>2pt</PaddingTop>
+                                <PaddingBottom>2pt</PaddingBottom>
+                              </Style>
+                            </Textbox>
+                            <Textbox Name="Textbox7">
+                              <CanGrow>true</CanGrow>
+                              <KeepTogether>true</KeepTogether>
+                              <Paragraphs>
+                                <Paragraph>
+                                  <TextRuns>
+                                    <TextRun>
+                                      <Value>Commandes achats liées :</Value>
+                                      <Style>
+                                        <FontFamily>Segoe UI</FontFamily>
+                                        <FontSize>9pt</FontSize>
+                                        <FontWeight>Bold</FontWeight>
+                                        <TextDecoration>Underline</TextDecoration>
+                                      </Style>
+                                    </TextRun>
+                                  </TextRuns>
+                                  <Style />
+                                </Paragraph>
+                              </Paragraphs>
+                              <rd:DefaultName>Textbox6</rd:DefaultName>
+                              <Top>2.26139cm</Top>
+                              <Left>0.09146cm</Left>
+                              <Height>0.6cm</Height>
+                              <Width>4.32563cm</Width>
+                              <ZIndex>6</ZIndex>
                               <Style>
                                 <Border>
                                   <Style>None</Style>
@@ -1144,6 +1184,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                             <FontSize>8pt</FontSize>
                           </Style>
                         </Rectangle>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -1195,7 +1236,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
               <ResetPageNumber>true</ResetPageNumber>
             </PageBreak>
             <Top>0.03781in</Top>
-            <Height>6.57626cm</Height>
+            <Height>7.21126cm</Height>
             <Width>19.9cm</Width>
             <Style>
               <FontFamily>Segoe UI</FontFamily>
@@ -1203,7 +1244,7 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>6.6723cm</Height>
+        <Height>7.3073cm</Height>
         <Style>
           <FontFamily>Segoe UI</FontFamily>
           <FontSize>8pt</FontSize>
@@ -1699,9 +1740,10 @@ Cstr(Fields!LabelCommentaire.value),1)</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Left>16.1cm</Left>
+              <Top>0cm</Top>
+              <Left>16.86729cm</Left>
               <Height>12pt</Height>
-              <Width>3.80556cm</Width>
+              <Width>3.03827cm</Width>
               <Style>
                 <Border />
                 <VerticalAlign>Middle</VerticalAlign>

@@ -30,9 +30,9 @@ page 50044 "SF TBL Phases a preparer"
                 {
                     ApplicationArea = All;
                     Caption = 'Version';
-                    ToolTip = 'Version'; 
+                    ToolTip = 'Version';
                 }
-                
+
                 field(PctPrepaSurStock; format(PctPrepaSurStock) + ' %')
                 {
                     ApplicationArea = All;
@@ -42,7 +42,7 @@ page 50044 "SF TBL Phases a preparer"
                     //DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
-                field("Quantite prise sur stock";EnteteVente."Quantite prise sur stock")
+                field("Quantite prise sur stock"; EnteteVente."Quantite prise sur stock")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Quantité prise sur stock';
@@ -85,7 +85,7 @@ page 50044 "SF TBL Phases a preparer"
                     Caption = 'Date livraison demandée';
                     ToolTip = 'Date de livraison demandée';
                 }
-                
+
                 field("Prepa finie"; EnteteVente."Prepa finie")
                 {
                     ApplicationArea = All;
@@ -277,10 +277,53 @@ page 50044 "SF TBL Phases a preparer"
                     EnteteVente: Record "Sales Header";
 
                 begin
-                    EnteteVente.Get(Rec."Type document",Rec."No. document");
+                    EnteteVente.Get(Rec."Type document", Rec."No. document");
                     EnteteVente.ImprimerBP();
                 end;
             }
+            action(InfosPalette)
+            {
+                ApplicationArea = All;
+                Caption = 'Infos palette';
+                //Promoted = true;
+                //PromotedCategory = Process;
+                Image = Print;
+                ToolTip = 'Imprime la feuille Infos palette vente';
+
+                trigger OnAction()
+                var
+                    EnteteVente: Record "Sales Header";
+                begin
+                    EnteteVente.SetRange("Document Type", Rec."Type document");
+                    EnteteVente.SetRange("No.", Rec."No. document");
+                    if EnteteVente.FindFirst() then
+                        Report.Run(Report::"ABRANE : infos palette vente", true, true, EnteteVente);
+                end;
+            }
+            action(InfosAchat)
+            {
+                ApplicationArea = All;
+                Caption = 'Infos achat';
+                //Promoted = true;
+                //PromotedCategory = Process;
+                Image = PrintReport;
+                ToolTip = 'Imprime la feuille Récap achats vente';
+
+                trigger OnAction()
+                var
+                    EnteteVente: Record "Sales Header";
+                begin
+                    EnteteVente.SetRange("Document Type", Rec."Type document");
+                    EnteteVente.SetRange("No.", Rec."No. document");
+                    if EnteteVente.FindFirst() then begin
+                        EnteteVente.EtablirSuiviAchats();
+                        Commit();
+                        Report.Run(Report::"ABRANE : recap achats vente", true, true, EnteteVente);
+                    end;
+                end;
+
+            }
+
             action(AfficherUC)
             {
                 Caption = 'Palettes/Colis';
@@ -292,7 +335,7 @@ page 50044 "SF TBL Phases a preparer"
                     PageFicheColisage: page "Fiche colisage commande";
                 begin
                     Clear(PageFicheColisage);
-                    EnteteVente.SetRange("Document Type",EnteteVente."Document Type"::Order);
+                    EnteteVente.SetRange("Document Type", EnteteVente."Document Type"::Order);
                     EnteteVente.setrange("No.", Rec."No. document");
                     PageFicheColisage.SetTableView(EnteteVente);
                     PageFicheColisage.Run();
@@ -351,7 +394,7 @@ page 50044 "SF TBL Phases a preparer"
                     EnteteVente.CalculerStockDispo(true);
                 end;
             }
-            
+
             action(ExpeEnregistrees)
             {
                 ApplicationArea = All;
@@ -359,9 +402,10 @@ page 50044 "SF TBL Phases a preparer"
                 ToolTip = 'Affiche la liste des expéditions enregistrées liées à la commande de vente.';
                 Image = ShipmentLines;
                 RunObject = page "Posted Sales Shipments";
-                RunPageView = sorting ("Order No.");
+                RunPageView = sorting("Order No.");
                 RunPageLink = "Order No." = field("No. document");
             }
+
         }
     }
     var
@@ -373,7 +417,7 @@ page 50044 "SF TBL Phases a preparer"
     procedure OuvrirFicheSaisieExpe()
     var
         EnteteCommande: Record "Sales Header";
-        FicheSaisieExpe: page "Fiche saisie expedition";
+        FicheSaisieExpe: page "Fiche expedition";
     begin
         EnteteCommande.SetRange("Document Type", Rec."Type document");
         EnteteCommande.SetRange("No.", Rec."No. document");
@@ -396,16 +440,15 @@ page 50044 "SF TBL Phases a preparer"
         FicheCommande.Run();
     end;
 
-
     trigger OnAfterGetRecord()
     begin
         if not EnteteVente.get(Rec."Type document", Rec."No. document") then
             EnteteVente.Init();
 
         //KAN.FHA 29/10/2026 DEBUT
-        EnteteVente.SetRange("Filtre phase",Rec.Phase);
+        EnteteVente.SetRange("Filtre phase", Rec.Phase);
         //KAN.FHA 29/10/2026 FIN
-        EnteteVente.CalcFields("Nombre phases","No. of Archived Versions");
+        EnteteVente.CalcFields("Nombre phases", "No. of Archived Versions");
 
         VersionDocVente := EnteteVente."No. of Archived Versions";
 
@@ -419,4 +462,5 @@ page 50044 "SF TBL Phases a preparer"
             PctPrepaSurStock := 0;
         end;
     end;
+
 }
