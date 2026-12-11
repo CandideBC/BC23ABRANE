@@ -411,5 +411,9 @@ table 50055 RepriseT36
         {
             Clustered = true;
         }
+        key(MyKey1; "Annee commande")
+        {
+            
+        }
     }
 }

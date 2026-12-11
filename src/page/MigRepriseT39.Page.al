@@ -6,7 +6,7 @@ page 50161 MigRepriseT39
     SourceTable = RepriseT39;
     UsageCategory = Lists;
     Editable = false;
-    
+
     layout
     {
         area(Content)
@@ -280,6 +280,20 @@ page 50161 MigRepriseT39
                 field("Completement chargee"; Rec."Completement chargee")
                 {
                 }
+            }
+        }
+    }
+    actions
+    {
+        area(Processing)
+        {
+            action(Vider)
+            {
+                trigger OnAction()
+                begin
+                    if confirm('Vider cette liste') then
+                        Rec.deleteall();
+                end;
             }
         }
     }

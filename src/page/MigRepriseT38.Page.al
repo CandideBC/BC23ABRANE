@@ -325,4 +325,18 @@ page 50160 MigRepriseT38
             }
         }
     }
+        actions
+    {
+        area(Processing)
+        {
+            action(Vider)
+            {
+                trigger OnAction()
+                begin
+                    if confirm('Vider cette liste') then
+                        Rec.deleteall();
+                end;
+            }
+        }
+    }
 }
