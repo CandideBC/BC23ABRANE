@@ -103,42 +103,6 @@
                     TestField("Miscellaneous Item", true);
 
 
-                /*KAN.FHA 25/01/2021
-                //On ne veut plus que le passé soit mis à jour si on coche/décoche un article
-                IF Codifab <> xRec.Codifab THEN BEGIN
-                  ParamVente.GET;
-                  ParamVente.TESTFIELD("% taxe Codifab");
-                  LigneFactureVente.SETCURRENTKEY(Type,"No.");
-                  LigneFactureVente.SETRANGE(Type,LigneFactureVente.Type::Item);
-                  LigneFactureVente.SETRANGE("No.","No.");
-                  IF LigneFactureVente.FINDSET(TRUE,FALSE) THEN
-                    REPEAT
-                      EnteteFactureVente.GET(LigneFactureVente."Document No.");
-                      IF NOT Pays.GET(EnteteFactureVente."Bill-to Country/Region Code") THEN
-                        Pays.INIT;
-                      IF Pays."Pays Codifab" AND Codifab AND NOT (EnteteFactureVente.ASS) AND (STRPOS(EnteteFactureVente."No.",'SAV') = 0) THEN
-                        LigneFactureVente."Montant taxe Codifab" := ROUND(ParamVente."% taxe Codifab" / 100 * LigneFactureVente."Montant ligne HT (DS)",0.01)
-                      ELSE
-                        LigneFactureVente."Montant taxe Codifab" := 0;
-                      LigneFactureVente.MODIFY;
-                    UNTIL LigneFactureVente.NEXT = 0;
-                  LigneAvoirVente.SETCURRENTKEY(Type,"No.");
-                  LigneAvoirVente.SETRANGE(Type,LigneAvoirVente.Type::Item);
-                  LigneAvoirVente.SETRANGE("No.","No.");
-                  IF LigneAvoirVente.FINDSET(TRUE,FALSE) THEN
-                    REPEAT
-                      EnteteAvoirVente.GET(LigneAvoirVente."Document No.");
-                      IF NOT Pays.GET(EnteteAvoirVente."Bill-to Country/Region Code") THEN
-                        Pays.INIT;
-                      IF Pays."Pays Codifab" AND Codifab AND NOT (EnteteFactureVente.ASS) AND (STRPOS(EnteteAvoirVente."No.",'SAV') =0) THEN
-                        LigneAvoirVente."Montant taxe Codifab" := ROUND(ParamVente."% taxe Codifab" / 100 * LigneAvoirVente."Montant ligne HT (DS)",0.01)
-                      ELSE
-                        LigneAvoirVente."Montant taxe Codifab" := 0;
-                      LigneAvoirVente.MODIFY;
-                    UNTIL LigneAvoirVente.NEXT = 0;
-                
-                END;
-                KAN.FHA 25/01/2021*/
 
             end;
         }
