@@ -29,3 +29,5 @@ desktop.ini
 # === Éditeurs ===
 *.code-workspace.bak
 .history/
+
+.vscode/.alcache/
