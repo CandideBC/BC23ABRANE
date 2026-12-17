@@ -268,7 +268,7 @@ report 50004 "ABRANE : Sales - Quote"
             }
             column(ReserveProprieteTxt; ReserveProprieteTxt)
             {
-                
+
             }
             column(LabelEscompte; EscompteLblTxt)
             {
@@ -1501,8 +1501,16 @@ report 50004 "ABRANE : Sales - Quote"
                     Clear(SalesPurchPerson);
                     SalesPersonText := '';
                 end else begin
-                    SalesPurchPerson.Get("Salesperson Code");
-                    SalesPersonText := Text000txt;
+                    //KAN.FHA 17/12/2026 DEBUT
+                    //SalesPurchPerson.Get("Salesperson Code");
+                    //Remplacee par :
+                    if SalesPurchPerson.Get("Salesperson Code") then
+                        SalesPersonText := Text000txt
+                    else begin
+                        SalesPersonText := '';
+                        SalesPurchPerson.Init();
+                    end;
+                    //KAN.FHA 17/12/2026 FIN
                 end;
 
                 "Sales Header".RecupInfosDerniereArchive(MontantDernArchive, NoVersionDernArchive, DateDernArchive);

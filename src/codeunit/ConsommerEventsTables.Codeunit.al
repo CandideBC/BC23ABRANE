@@ -1572,7 +1572,11 @@ codeunit 50019 ConsommerEventsTables
     begin
         Item.TESTFIELD("Purchasing Blocked", false);
 
-        Item.TestField("Code matiere");
+        if Item."Poids obligatoire" then begin
+            Item.TestField("Code matiere");
+            Item.TestField("Tariff No.");
+            Item.TestField("Country/Region of Origin Code");
+        end;
 
         If Matiere.get(Item."Code matiere") then
             if Matiere."Code eco-taxe obligatoire" then
@@ -1580,10 +1584,6 @@ codeunit 50019 ConsommerEventsTables
 
         if not item."Miscellaneous Item" then
             Item.TestField("Net Weight");
-
-        Item.TestField("Tariff No.");
-
-        Item.TestField("Country/Region of Origin Code");
 
     end;
 

@@ -1141,8 +1141,16 @@ report 50015 "ABRANE : Purchase Order"
                     SalesPurchPerson.Init();
                     PurchaserText := '';
                 end else begin
-                    SalesPurchPerson.Get("Purchaser Code");
-                    PurchaserText := Text000Lbl
+                    //KAN.FHA 17/12/2026 DEBUT
+                    //SalesPurchPerson.Get("Purchaser Code");
+                    //Remplacee par :
+                    if SalesPurchPerson.Get("Purchaser Code") then
+                        PurchaserText := Text000Lbl
+                    else begin
+                        SalesPurchPerson.Init();
+                        PurchaserText := '';
+                    end;
+                    //KAN.FHA 17/12/2026 FIN
                 end;
                 if "Your Reference" = '' then
                     ReferenceText := ''
@@ -1420,7 +1428,7 @@ report 50015 "ABRANE : Purchase Order"
         CommentaireLbl: Label 'Comments : ';
         HSCode_wTxt: Text;
         DescriptionTxt: Text[130];
-        HSCodeLbl: Label 'HS Code : %1',Comment = '%1 = HS Code';
+        HSCodeLbl: Label 'HS Code : %1', Comment = '%1 = HS Code';
         VariantLbl: Label 'Variant';
         booGroupItem: Boolean;
 

@@ -262,7 +262,7 @@ report 50005 "ABRANE : Sales - Order"
             column(TexteTVA; TexteTVA)
             {
             }
-            column(ReserveProprieteTxt;ReserveProprieteTxt)
+            column(ReserveProprieteTxt; ReserveProprieteTxt)
             {
             }
             column(TextePenalitesRetard; TextePenalitesRetard)
@@ -1499,13 +1499,16 @@ report 50005 "ABRANE : Sales - Order"
 
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
-                if "Salesperson Code" = '' then begin
-                    Clear(SalesPurchPerson);
+                //KAN.FHA 17/12/2026 DEBUT
+                //SalesPurchPerson.Get("Salesperson Code");
+                //Remplacee par :
+                if SalesPurchPerson.Get("Salesperson Code") then
+                    SalesPersonText := Text000txt
+                else begin
+                    SalesPurchPerson.Init();
                     SalesPersonText := '';
-                end else begin
-                    SalesPurchPerson.Get("Salesperson Code");
-                    SalesPersonText := Text000txt;
                 end;
+                //KAN.FHA 17/12/2026 FIN
 
                 "Sales Header".RecupInfosDerniereArchive(MontantDernArchive, NoVersionDernArchive, DateDernArchive);
 

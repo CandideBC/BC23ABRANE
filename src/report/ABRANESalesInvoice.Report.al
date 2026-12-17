@@ -97,7 +97,7 @@ report 50006 "ABRANE : Sales - Invoice"
             column(TexteTVA; TexteTVA)
             {
             }
-            column(ReserveProprieteTxt;ReserveProprieteTxt)
+            column(ReserveProprieteTxt; ReserveProprieteTxt)
             {
             }
             column(TextePenalitesRetard; TextePenalitesRetard)
@@ -1195,7 +1195,13 @@ report 50006 "ABRANE : Sales - Invoice"
                     SalesPurchPerson.Init();
                     SalesPersonText := '';
                 end else begin
-                    SalesPurchPerson.Get("Salesperson Code");
+                    //KAN.FHA 17/12/2026 DEBUT
+                    //SalesPurchPerson.Get("Salesperson Code");
+                    //Remplacee par :
+                    if not SalesPurchPerson.Get("Salesperson Code") then
+                        SalesPurchPerson.Init();
+                    //KAN.FHA 17/12/2026 FIN
+
                     if "Sales Invoice Header"."Language Code" in ['', 'FRA'] then
                         SalesPersonText := Text000FRALbl
                     else
@@ -1659,7 +1665,7 @@ report 50006 "ABRANE : Sales - Invoice"
         EcoTaxENULbl: Label 'Including Ecocontribution Amount';
         EcoTaxFRALbl: Label 'Dont éco-participation';
         EcoTaxLblTxt: Text[50];
-        
+
 
         DevisENULbl: Label 'Quote No.:';
         DevisFRALbl: Label 'N° devis :';
