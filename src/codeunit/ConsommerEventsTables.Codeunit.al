@@ -593,18 +593,6 @@ codeunit 50019 ConsommerEventsTables
         DelaiTransitLbl: Label '<-%1D>', Comment = '%1 = nombre de jours';
         JourSemaine: Integer;
     begin
-        //KAN.FHA 15/01/2026 DEBUT
-        /*FHA L'année commande doit etre calculée sur la date de chargement maintenant, code déplacé vers l'OnValidate(Date chargement)
-        //KAN.FHA 23/11/2023 DEBUT
-        Rec."Annee commande" := DATE2DMY(Rec."Requested Delivery Date", 3);
-        SalesLine.Reset();
-        SalesLine.SetRange("Document Type", Rec."Document Type");
-        SalesLine.SetRange("Document No.", Rec."No.");
-        if SalesLine.FindSet(true) then
-            SalesLine.ModifyAll("Annee commande", Rec."Annee commande");
-        //KAN.FHA 23/11/2023 FIN
-        FHA*/
-        //KAN.FHA 15/01/2026 FIN
 
         //KAN.FHA 02/06/2025 DEBUT
         if Rec."Document Type" in [Rec."Document Type"::Quote, Rec."Document Type"::Order] then begin

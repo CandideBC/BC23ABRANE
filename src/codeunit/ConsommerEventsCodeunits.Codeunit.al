@@ -672,7 +672,6 @@ codeunit 50017 ConsommerEventsCodeunits
     local procedure CU97_OnAfterRun(var PurchaseHeader: Record "Purchase Header")
     begin
         PurchaseHeader."Date intention chargement" := 0D;
-        //PurchaseHeader."Order Date" := 0D;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 150, OnAfterLogin, '', false, false)]

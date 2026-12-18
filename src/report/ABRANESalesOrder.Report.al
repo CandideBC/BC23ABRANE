@@ -272,7 +272,7 @@ report 50005 "ABRANE : Sales - Order"
             column(LabelEscompte; EscompteLblTxt)
             {
             }
-            column(LabelAcompteverse; AcompteVerseLbl)
+            column(LabelAcompteverse; AcompteverseTxt)
             {
             }
             column(LabelMontantDejaVerse; MontantDejaVerseLbl)
@@ -1442,6 +1442,7 @@ report 50005 "ABRANE : Sales - Order"
                     InvDiscAmtCaption1LblTxt := InvDiscAmtCaptionFRALbl;
                     ReserveProprieteTxt := ReserveProprieteFRALbl;
                     MontantRemisesLignesTxt := MontantRemisesLignesFRALbl;
+                    AcompteverseTxt:= AcompteverseFRALbl;
                 end else begin
                     if ImpressionProforma then
                         Text004txt := Text004ProformaENULbl
@@ -1930,7 +1931,9 @@ report 50005 "ABRANE : Sales - Order"
         PenalitesRetardFRALbl: label 'Pénalité de retard : 3 fois le taux d''intérêt légal en vigueur + indemnité forfaitaire de frais de recouvrement de 40 € (Art. L. 441-6 du Code du Commerce)';
         PenalitesRetardENULbl: Label 'Late payment penalty: 3 times the legal interest rate in force + a fixed recovery cost indemnity of €40 (Art. L. 441-10 of the French Commercial Code)';
         PrepAmount: Decimal;
-        AcompteverseLbl: Label 'Prepayment Amount';
+        AcompteverseENULbl: Label 'Prepayment Amount';
+        AcompteverseFRALbl: Label 'Acomptes versés';
+        AcompteverseTxt: Text[20];
         MontantDejaVerseLbl: Label 'Already Paid';
         ResteAPayerENULbl: Label 'Still to pay (€)';
         ResteAPayerFRALbl: Label 'Reste à payer (€)';
