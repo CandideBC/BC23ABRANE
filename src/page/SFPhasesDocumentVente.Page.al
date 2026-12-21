@@ -4,7 +4,7 @@ page 50106 "SF phases document vente"
     Caption = 'Phasage document vente';
     PageType = ListPart;
     SourceTable = "Sales Line";
-    SourceTableView = sorting(TypeDocDuplique, NumDocDuplique, Phase);
+    SourceTableView = sorting(TypeDocDuplique, NumDocDuplique, Phase,TypeDuplique) ;
     UsageCategory = None;
     InsertAllowed = false;
     DeleteAllowed = false;

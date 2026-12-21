@@ -473,7 +473,7 @@ tableextension 50011 SalesLineExtension extends "Sales Line"
         {
             DataClassification = ToBeClassified;
             Editable = false;
-            DecimalPlaces = 0:5;
+            DecimalPlaces = 0 : 5;
             BlankZero = true;
         }
         field(51115; "Livre non facture HT (DS)"; Decimal)
@@ -980,19 +980,22 @@ tableextension 50011 SalesLineExtension extends "Sales Line"
         {
 
         }
-        key(MyKey18; TypeDocDuplique, NumDocDuplique, "Article a coliser", Phase,NumArtDuplique)
+        key(MyKey18; TypeDocDuplique, NumDocDuplique, "Article a coliser", Phase, NumArtDuplique)
 
         {
             SumIndexFields = "Quantite prise sur stock";
         }
-        key(MyKey19; TypeDocDuplique,"Code chantier")
+        key(MyKey19; TypeDocDuplique, "Code chantier")
         {
-            
+
         }
 
         key(MyKey20; TypeDocDuplique, NumDocDuplique, "Article a coliser", Phase, DescriptionDuplique)
         {
-            
+
+        }
+        key(MyKey21; TypeDocDuplique, NumDocDuplique, Phase, TypeDuplique)
+        {
         }
     }
 

@@ -15,7 +15,7 @@ table 50010 TamponAffectationsDocVente
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
 
-        field(21; "No. article achete"; Code[20])
+        field(21; "No. article achete"; Code[50]) //50 car pour un DIV, je stocke N° article-N°ligne
         {
             Caption = 'N° article acheté';
             Editable = false;

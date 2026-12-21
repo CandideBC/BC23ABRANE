@@ -1175,6 +1175,7 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
         EnteteAchat: Record "Purchase Header";
         LigneAchat: Record "Purchase Line";
         CodeUtil: Text[50];
+        NumArticleAchete: Code[50];
     begin
         CodeUtil := CopyStr(UserId, 1, 50);
         TamponCdesAchats.SetRange("Code utilisateur", CodeUtil);
@@ -1226,11 +1227,23 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                         LigneAchat.Setrange("Document No.", AffectationsAchats."No. document achat");
                         if LigneAchat.FindSet(false) then
                             repeat
-                                if not TamponAffectationsDocVente.get(CodeUtil, AffectationsAchats."No. document achat", LigneAchat."No.") then begin
+                                if LigneAchat."Article divers" then
+                                    NumArticleAchete := LigneAchat."No." + '-' + Format(LigneAchat."Line No.")
+                                else
+                                    NumArticleAchete := LigneAchat."No.";
+                                
+                                //KAN.FHA 21/12/2026 DEBUT
+                                //if not TamponAffectationsDocVente.get(CodeUtil, AffectationsAchats."No. document achat", LigneAchat."No.") then begin
+                                //Remplacé par :
+                                if not TamponAffectationsDocVente.get(CodeUtil, AffectationsAchats."No. document achat", NumArticleAchete) then begin
+                                //KAN.FHA 21/12/2026 FIN
                                     TamponAffectationsDocVente.Init();
                                     TamponAffectationsDocVente."Code utilisateur" := CodeUtil;
                                     TamponAffectationsDocVente."No. commande achat" := AffectationsAchats."No. document achat";
-                                    TamponAffectationsDocVente."No. article achete" := LigneAchat."No.";
+                                    //KAN.FHA 21/12/2026 DEBUT
+                                    //TamponAffectationsDocVente."No. article achete" := LigneAchat."No.";
+                                    TamponAffectationsDocVente."No. article achete" := NumArticleAchete;
+                                    //KAN.FHA 21/12/2026 FIN
                                     TamponAffectationsDocVente."Description article achete" := LigneAchat.Description;
                                     //KAN.FHA 09/09/2026 DEBUT
                                     TamponAffectationsDocVente."Type document vente" := "Document Type";

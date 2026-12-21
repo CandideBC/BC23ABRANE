@@ -54,7 +54,7 @@ page 50105 "Phases document vente"
             }
             part("SF Phases document vente"; "SF phases document vente")
             {
-                SubPageLink = "TypedocDuplique" = field("Type document"), NumDocDuplique = field("No. document"), Phase = field(Phase);
+                SubPageLink = "TypedocDuplique" = field("Type document"), NumDocDuplique = field("No. document"), Phase = field(Phase), TypeDuplique = const(Item);
                 Editable = SFEditable;
             }
         }
