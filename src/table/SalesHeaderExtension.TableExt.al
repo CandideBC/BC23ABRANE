@@ -3331,7 +3331,6 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
         ParamStock: Record "Inventory Setup";
         ReferenceFicheBE: code[10];
         DateLimiteReponseBE: Date;
-        //NouvelleDate: Date;
         DossierBEExisteDeja: Boolean;
         intTypeDoc: Integer;
         NumLigne: Integer;

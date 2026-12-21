@@ -910,6 +910,12 @@ codeunit 50017 ConsommerEventsCodeunits
             SalesHeader.TestField("Annee commande");
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, 86, OnAfterOnRun, '', false, false)]
+    local procedure CU86On_AfterOnRun(var SalesOrderHeader: Record "Sales Header")
+    begin
+        SalesOrderHeader.MAJDossierBE();
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, 86, OnBeforeModifySalesOrderHeader, '', false, false)]
     local procedure CU86_OnBeforeModifySalesOrderHeader(var SalesOrderHeader: Record "Sales Header"; SalesQuoteHeader: Record "Sales Header")
     var

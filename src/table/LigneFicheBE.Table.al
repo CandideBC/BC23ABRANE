@@ -200,7 +200,7 @@ table 50052 "Ligne fiche BE"
             begin
                 LigneAchat.Reset();
                 LigneAchat.SetCurrentKey("Reference Fiche BE");
-                LigneAchat.Setrange("Reference Fiche BE");
+                LigneAchat.Setrange("Reference Fiche BE",Rec.Reference);
                 if LigneAchat.FindSet(true) then
                     repeat  
                         LigneAchat."Reference 102 B.E." := Rec."No. article B.E.";
