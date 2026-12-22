@@ -1231,12 +1231,12 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                                     NumArticleAchete := LigneAchat."No." + '-' + Format(LigneAchat."Line No.")
                                 else
                                     NumArticleAchete := LigneAchat."No.";
-                                
+
                                 //KAN.FHA 21/12/2026 DEBUT
                                 //if not TamponAffectationsDocVente.get(CodeUtil, AffectationsAchats."No. document achat", LigneAchat."No.") then begin
                                 //Remplacé par :
                                 if not TamponAffectationsDocVente.get(CodeUtil, AffectationsAchats."No. document achat", NumArticleAchete) then begin
-                                //KAN.FHA 21/12/2026 FIN
+                                    //KAN.FHA 21/12/2026 FIN
                                     TamponAffectationsDocVente.Init();
                                     TamponAffectationsDocVente."Code utilisateur" := CodeUtil;
                                     TamponAffectationsDocVente."No. commande achat" := AffectationsAchats."No. document achat";
@@ -1687,7 +1687,7 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                 if ListeFournisseurAConfirmerMsg = '' then
                     ListeFournisseurAConfirmerMsg := ListeFournisseur."Nom fournisseur"
                 else
-                    ListeFournisseurAConfirmerMsg := ListeFournisseurAConfirmerMsg + '\' + ListeFournisseur."Nom fournisseur";
+                    ListeFournisseurAConfirmerMsg := ListeFournisseurAConfirmerMsg + ' - ' + ListeFournisseur."Nom fournisseur";
             until ListeFournisseur.NEXT() = 0;
             if not CONFIRM(ConfirmerListeFnsQst, true, ListeFournisseurAConfirmerMsg) then
                 ERROR(AbandonMsg);
@@ -1702,9 +1702,6 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
         if pAcheterQueCertainesPhases then
             lrecSalesLine.SetRange("A acheter", true);
         if lrecSalesLine.FINDSET(true) then
-            //KAN.FHA 21/09/2026 DEBUT
-            //(suppression du calcul de PhaseAchat : on stocke maintenant la phase brute de la ligne dans le tampon, voir plus bas)
-            //KAN.FHA 21/09/2026 FIN
             repeat
                 if (lrecSalesLine."Creer cde achat") and (lrecSalesLine."Quantite a acheter" <> 0) then begin
                     lrecSalesLine.TESTFIELD("Vendor No.");
@@ -1733,11 +1730,10 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                         TableTampon."Code pays origine" := ListeFournisseur."Code pays origine";
                         TableTampon."Nomenclature produits" := lrecSalesLine."Nomenclature produits";
                         TableTampon."Poids net" := lrecSalesLine."Net Weight";
+                        TableTampon."Article divers" := lrecSalesLine."Article divers";
                         if lrecSalesLine."Article divers" then begin
                             TableTampon."Prix achat prevu" := lrecSalesLine."Prix achat prevu";
-                            //KAN.FHA 02/11/2026 DEBUT
                             TableTampon."Reference Fiche BE" := lrecSalesLine."Reference Fiche BE";
-                            //KAN.FHA 02/11/2026 FIN
                         end;
                         //KAN.FHA 21/09/2026 DEBUT
                         TableTampon."Achete pour phase (si unique)" := lrecSalesLine.Phase; //Phase brute de la ligne de vente (0 possible)
@@ -1956,7 +1952,7 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                 end;
                 //KAN.FHA 21/09/2026 FIN
                 if (TableTampon.Type = TableTampon.Type::Item) and (TableTampon."Qte a prendre hors cadre" <> 0) then begin
-                    if TableTampon."No." <> ItemNo then begin
+                    if (TableTampon."No." <> ItemNo) or (TableTampon."Article divers") then begin
                         //Recherche du dernier N° ligne dans la commande
                         lrecPurchaseLine.SetRange("Document No.", TableTampon."No. commande achat creee");
                         if lrecPurchaseLine.FindLast() then
@@ -3192,6 +3188,7 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                             if StdSalesLine.Type = StdSalesLine.Type::" " then begin
                                 TamponExtraireDocument."No." := StdSalesLine."No.";
                                 TamponExtraireDocument.Description := StdSalesLine.Description;
+                                TamponExtraireDocument."Type ligne" := StdSalesLine."Type ligne";
                             end else
                                 if not StdSalesLine.EmptyLine() then begin
                                     StdSalesLine.TestField("No.");
@@ -3872,7 +3869,7 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
 
     end;
 
-        procedure RemplirLignesBonPrepa(pTri: Integer)
+    procedure RemplirLignesBonPrepa(pTri: Integer)
     var
         TableTampon: Record TamponTriLignesDocument;
         LigneVente: Record "Sales Line";
@@ -3998,11 +3995,11 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
                             if not Tronque then begin
                                 if StrLen(ListeCF + SeparateurLbl + NoCmd + ' : ' + Format(QtesCmd.Get(NoCmd))) > LongueurMax - StrLen(ListeCFTropLongueLbl) then
                                     Tronque := true
-                                else 
+                                else
                                     if ListeCF <> '' then
                                         ListeCF += SeparateurLbl;
-                                    ListeCF += NoCmd + ' : ' + Format(QtesCmd.Get(NoCmd));
-                                
+                                ListeCF += NoCmd + ' : ' + Format(QtesCmd.Get(NoCmd));
+
                             end;
                         if Tronque then
                             ListeCF += ListeCFTropLongueLbl;

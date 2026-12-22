@@ -1488,6 +1488,7 @@ report 50005 "ABRANE : Sales - Order"
                     InvDiscAmtCaption1LblTxt := InvDiscAmtCaptionENULbl;
                     ReserveProprieteTxt := ReserveProprieteENULbl;
                     MontantRemisesLignesTxt := MontantRemisesLignesENULbl;
+                    AcompteverseTxt:= AcompteverseENULbl;
                 end;
                 //KAN.FHA 10/11/2026 FIN
 

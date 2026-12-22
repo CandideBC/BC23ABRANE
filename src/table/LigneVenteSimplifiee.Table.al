@@ -692,11 +692,16 @@ table 50005 "Ligne vente simplifiee"
                         LigneVente."Nomenclature produits" := LigneMere."Nomenclature produits";
                         LigneVente."Country/Region of Origin Code" := LigneMere."Code pays origine";
                         LigneVente."Net Weight" := LigneMere."Poids unitaire";
-                        //KAN.FHA 22/05/2026 DEBUT
-                        LigneVente.Phase := LigneMere.Phase;
-                        //KAN.FHA 22/05/2026 FIN
+                        //KAN.FHA 22/12/2026 DEBUT
+                        //Code deplacé ci-apres car je pense qu'on doit reprendre la phase dans tous les cas (div ou non div)
+                        //LigneVente.Phase := LigneMere.Phase;
+                        //KAN.FHA 22/12/2026 FIN
 
                     end;
+                    //KAN.FHA 22/12/2026 DEBUT
+                    LigneVente.Phase := LigneMere.Phase;
+                    //KAN.FHA 22/12/2026 FIN
+                    
                     LigneVente."Type ligne" := LigneMere."Type ligne";
                     //KAN.FHA 20/05/2026 DEBUT
                     if (LigneVente.Type = LigneVente.Type::Item) and (LigneVente."Article divers") then begin
@@ -948,6 +953,7 @@ table 50005 "Ligne vente simplifiee"
                             if StdSalesLine.Type = StdSalesLine.Type::" " then begin
                                 TamponExtraireDocument."No." := StdSalesLine."No.";
                                 TamponExtraireDocument.Description := StdSalesLine.Description;
+                                TamponExtraireDocument."Type ligne" := StdSalesLine."Type ligne";
                             end else
                                 if not StdSalesLine.EmptyLine() then begin
                                     StdSalesLine.TestField("No.");
@@ -1004,6 +1010,9 @@ table 50005 "Ligne vente simplifiee"
                         if TamponExtraireDocument.Type = TamponExtraireDocument.Type::" " then begin
                             LigneVenteSimplifiee.Validate("No.", TamponExtraireDocument."No.");
                             LigneVenteSimplifiee.Description := TamponExtraireDocument.Description;
+                            //Début / fin de sous-total (le Validate remet la description "Sous-total" sur une fin de total)
+                            if (TamponExtraireDocument."Type ligne" <> TamponExtraireDocument."Type ligne"::" ") and (TamponExtraireDocument."No." = '') then
+                                LigneVenteSimplifiee.Validate("Type ligne", TamponExtraireDocument."Type ligne");
                         end else
                             if not TamponExtraireDocument.EmptyLine() then begin
                                 TamponExtraireDocument.TestField("No.");
@@ -1014,6 +1023,8 @@ table 50005 "Ligne vente simplifiee"
                                     LigneVenteSimplifiee.Validate(Phase, TamponExtraireDocument.Phase);
                                 LigneVenteSimplifiee.Validate("Prix achat prevu", TamponExtraireDocument."Prix achat prevu");
                                 LigneVenteSimplifiee.Validate("Code variante", TamponExtraireDocument."Code variante");
+                                LigneVenteSimplifiee."Type ligne" := TamponExtraireDocument."Type ligne";
+                                LigneVenteSimplifiee."Type Fiche BE" := TamponExtraireDocument."Type Fiche BE";
                                 //KAN.FHA 13/05/2026 FIN
                                 if TamponExtraireDocument.Description <> '' then
                                     LigneVenteSimplifiee.Validate(Description, TamponExtraireDocument.Description);
