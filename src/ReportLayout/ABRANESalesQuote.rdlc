@@ -7257,9 +7257,6 @@ End Function
         <Field Name="TypeLigneSalesLine">
           <DataField>TypeLigneSalesLine</DataField>
         </Field>
-        <Field Name="SubTot">
-          <DataField>SubTot</DataField>
-        </Field>
         <Field Name="SubAmount">
           <DataField>SubAmount</DataField>
         </Field>
@@ -7496,9 +7493,6 @@ End Function
         </Field>
         <Field Name="EcoMob">
           <DataField>EcoMob</DataField>
-        </Field>
-        <Field Name="SalesLineSubTot">
-          <DataField>SalesLineSubTot</DataField>
         </Field>
         <Field Name="DimText2">
           <DataField>DimText2</DataField>

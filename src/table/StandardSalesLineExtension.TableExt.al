@@ -101,7 +101,11 @@ tableextension 50043 StandardSalesLineExtension extends "Standard Sales Line"
             begin
                 if "Type ligne" <> "Type ligne"::" " then begin
                     TestField("No.", '');
-                    Validate(Type, 0);
+                    //KAN.FHA 22/12/2026 DEBUT
+                    //Validate(Type, 0); //Contient un init de la ligne qui fait qu'on perd le Type ligne en cours de saisie
+                    //Remplacé par :
+                    Type := Type::" ";
+                    //KAN.FHA 22/12/2026 FIN
                 end;
             end;
         }

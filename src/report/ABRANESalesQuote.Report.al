@@ -617,10 +617,11 @@ report 50004 "ABRANE : Sales - Quote"
                         column(TypeLigneSalesLine; Format("Sales Line"."Type ligne"))
                         {
                         }
-
+                        /*
                         column(SubTot; SousTotal)
                         {
                         }
+                        */
                         column(SubAmount; "Sales Line"."SubTotal Amount")
                         {
                         }
@@ -629,9 +630,15 @@ report 50004 "ABRANE : Sales - Quote"
                             AutoFormatExpression = "Sales Header"."Currency Code";
                             AutoFormatType = 1;
                         }
+                        /*
                         column(Desc_SalesLine; "Sales Line".Description + ' ' + "Sales Line"."Description 2")
                         {
                         }
+                        */
+                        column(Desc_SalesLine; DescriptionLigne)
+                        {
+                        }
+
                         column(Variante; "Sales Line"."Variant Code")
                         {
                         }
@@ -808,9 +815,11 @@ report 50004 "ABRANE : Sales - Quote"
                         column(EcoMob; "Sales Line"."Eco Tax Furniture Line")
                         {
                         }
+                        /*
                         column(SalesLineSubTot; SousTotal)
                         {
                         }
+                        */
                         dataitem(DimensionLoop2; "Integer")
                         {
                             DataItemTableView = sorting(Number) where(Number = filter(1 ..));
@@ -911,6 +920,13 @@ report 50004 "ABRANE : Sales - Quote"
                                         Error(PoidsObligatoireErr, TempSalesLine."Line No.", TempSalesLine."No.", TempSalesLine.Description);
                             //KAN.FHA 21/10/2020 FIN
 
+                            //KAN.FHA 22/12/2026 DEBUT
+                            if TempSalesLine."SubTotal Amount" = 0 then 
+                                DescriptionLigne := TempSalesLine.Description + ' ' + TempSalesLine."Description 2"
+                            else
+                                DescriptionLigne := DescriptionSousTotalTxt;
+                            //KAN.FHA 22/12/2026 FIN
+
                             //KAN.FHA 17/10/2022 DEBUT
                             if (TempSalesLine.Type = TempSalesLine.Type::Item) and ("Sales Header"."Ship-to Country/Region Code" <> CompanyInfo."Country/Region Code") then begin
                                 TempSalesLine.TestField("Country/Region of Origin Code");
@@ -981,7 +997,7 @@ report 50004 "ABRANE : Sales - Quote"
                             MoreLines := TempSalesLine.Find('+');
                             while MoreLines and (TempSalesLine.Description = '') and (TempSalesLine."Description 2" = '') and
                                   (TempSalesLine."No." = '') and (TempSalesLine.Quantity = 0) and
-                                  (TempSalesLine.Amount = 0)
+                                  (TempSalesLine.Amount = 0) and (TempSalesLine."SubTotal Amount" = 0)
                             do
                                 MoreLines := TempSalesLine.Next(-1) <> 0;
                             if not MoreLines then
@@ -1441,6 +1457,7 @@ report 50004 "ABRANE : Sales - Quote"
                     VATRegNoCaptionLblTxt := VATRegNoCaptionFRALbl;
                     ReserveProprieteTxt := ReserveProprieteFRALbl;
                     MontantRemisesLignesTxt := MontantRemisesLignesFRALbl;
+                    DescriptionSousTotalTxt := DescriptionSousTotalFRA;
                 end else begin
                     if ImpressionProforma then
                         Text004txt := Text004ProformaENULbl
@@ -1485,6 +1502,7 @@ report 50004 "ABRANE : Sales - Quote"
                     VATRegNoCaptionLblTxt := VATRegNoCaptionENULbl;
                     ReserveProprieteTxt := ReserveProprieteENULbl;
                     MontantRemisesLignesTxt := MontantRemisesLignesENULbl;
+                    DescriptionSousTotalTxt := DescriptionSousTotalENU;
                 end;
                 //KAN.FHA 10/11/2026 FIN
 
@@ -1975,6 +1993,10 @@ report 50004 "ABRANE : Sales - Quote"
         EscompteENULbl: Label 'No prompt-payment discount granted in the case of payment before invoice due date.';
         EscompteFRALbl: Label 'Pas d''escompte en cas de règlement avant échéance.';
         EscompteLblTxt: Text[100];
+        DescriptionSousTotalENU : Label 'Subtotal';
+        DescriptionSousTotalFRA : Label 'Sous-total';
+        DescriptionSousTotalTxt: Text[20];
+        DescriptionLigne: Text[250];
         ImpressionProforma: Boolean;
 
     procedure DefinirImpressionProforma(pImpProforma: Boolean)

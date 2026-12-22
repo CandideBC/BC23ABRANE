@@ -629,7 +629,12 @@ report 50005 "ABRANE : Sales - Order"
                             AutoFormatExpression = "Sales Header"."Currency Code";
                             AutoFormatType = 1;
                         }
+                        /*
                         column(Desc_SalesLine; "Sales Line".Description + ' ' + "Sales Line"."Description 2")
+                        {
+                        }
+                        */
+                        column(Desc_SalesLine; DescriptionLigne)
                         {
                         }
                         column(Variante; "Sales Line"."Variant Code")
@@ -911,6 +916,13 @@ report 50005 "ABRANE : Sales - Order"
                                     if TempSalesLine."Net Weight" = 0 then
                                         Error(PoidsObligatoireErr, TempSalesLine."Line No.", TempSalesLine."No.", TempSalesLine.Description);
                             //KAN.FHA 21/10/2020 FIN
+
+                            //KAN.FHA 22/12/2026 DEBUT
+                            if TempSalesLine."SubTotal Amount" = 0 then 
+                                DescriptionLigne := TempSalesLine.Description + ' ' + TempSalesLine."Description 2"
+                            else
+                                DescriptionLigne := DescriptionSousTotalTxt;
+                            //KAN.FHA 22/12/2026 FIN
 
                             //KAN.FHA 17/10/2022 DEBUT
                             if (TempSalesLine.Type = TempSalesLine.Type::Item) and ("Sales Header"."Ship-to Country/Region Code" <> CompanyInfo."Country/Region Code") then begin
@@ -1443,6 +1455,7 @@ report 50005 "ABRANE : Sales - Order"
                     ReserveProprieteTxt := ReserveProprieteFRALbl;
                     MontantRemisesLignesTxt := MontantRemisesLignesFRALbl;
                     AcompteverseTxt:= AcompteverseFRALbl;
+                    DescriptionSousTotalTxt := DescriptionSousTotalFRA;
                 end else begin
                     if ImpressionProforma then
                         Text004txt := Text004ProformaENULbl
@@ -1489,6 +1502,7 @@ report 50005 "ABRANE : Sales - Order"
                     ReserveProprieteTxt := ReserveProprieteENULbl;
                     MontantRemisesLignesTxt := MontantRemisesLignesENULbl;
                     AcompteverseTxt:= AcompteverseENULbl;
+                    DescriptionSousTotalTxt := DescriptionSousTotalENU;
                 end;
                 //KAN.FHA 10/11/2026 FIN
 
@@ -1982,6 +1996,10 @@ report 50005 "ABRANE : Sales - Order"
         EscompteENULbl: Label 'No prompt-payment discount granted in the case of payment before invoice due date.';
         EscompteFRALbl: Label 'Pas d''escompte en cas de règlement avant échéance.';
         EscompteLblTxt: Text[100];
+        DescriptionSousTotalENU : Label 'Subtotal';
+        DescriptionSousTotalFRA : Label 'Sous-total';
+        DescriptionSousTotalTxt: Text[20];
+        DescriptionLigne: Text[250];
         ImpressionProforma: Boolean;
 
     procedure DefinirImpressionProforma(pImpProforma: Boolean)
