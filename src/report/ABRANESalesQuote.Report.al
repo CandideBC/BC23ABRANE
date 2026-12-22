@@ -1993,8 +1993,8 @@ report 50004 "ABRANE : Sales - Quote"
         EscompteENULbl: Label 'No prompt-payment discount granted in the case of payment before invoice due date.';
         EscompteFRALbl: Label 'Pas d''escompte en cas de règlement avant échéance.';
         EscompteLblTxt: Text[100];
-        DescriptionSousTotalENU : Label 'Subtotal';
-        DescriptionSousTotalFRA : Label 'Sous-total';
+        DescriptionSousTotalENU : Label 'SUBTOTAL';
+        DescriptionSousTotalFRA : Label 'SOUS-TOTAL';
         DescriptionSousTotalTxt: Text[20];
         DescriptionLigne: Text[250];
         ImpressionProforma: Boolean;
