@@ -113,7 +113,6 @@ page 50090 "Liste containers"
                     AutoFormatType = 10;
                     BlankZero = true;
                     Caption = 'Taux approche';
-
                     ToolTip = 'Taux approche';
                 }
             }

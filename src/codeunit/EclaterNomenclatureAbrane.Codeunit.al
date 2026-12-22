@@ -47,6 +47,10 @@ codeunit 50001 "Eclater nomenclature ABRANE"
         ToSalesLine.Validate("Unit Price", Rec."Unit Price");
         ToSalesLine.Validate("Qty. to Assemble to Order", 0);
         ToSalesLine."Ligne eclatee" := true;
+        //KAN.FHA 22/12/2026 DEBUT
+        //L'Init() a remis la phase à zéro : on la reprend de la ligne mère (elle sera ainsi reprise par la ligne d'éco-contribution)
+        ToSalesLine.Phase := Rec.Phase;
+        //KAN.FHA 22/12/2026 FIN
         ToSalesLine.Modify();
         ToSalesLine2 := ToSalesLine;
 

@@ -273,8 +273,11 @@ table 50036 "Stock dispo pour creer cde"
                             end;
 
                         end;
-                    LigneVente.Modify(); //Inutile mais grace à cela, cela met à jour le FlowField "Stock dispo instant t" à l'affichage dans la sous-page
+                    //FHA 22/12/2026 DEBUT
+                    //LigneVente.Modify(); //Inutile mais grace à cela, cela met à jour le FlowField "Stock dispo instant t" à l'affichage dans la sous-page
+                    //FHA 22/12/2026 FIN
                 until LigneVente.Next() = 0;
+
 
     end;
 }

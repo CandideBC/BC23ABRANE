@@ -1,4 +1,4 @@
-table 50031 "Mes Chantiers"
+table 50089 "Mes Chantiers"
 {
     Caption = 'Mes Chantiers';
 
@@ -8,8 +8,6 @@ table 50031 "Mes Chantiers"
         {
             Caption = 'Code utilisateur';
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(3; "Code chantier"; Code[20])

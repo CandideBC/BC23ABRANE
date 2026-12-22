@@ -696,7 +696,7 @@ table 50040 Container
                 repeat
                     if UCContainer."No. commande achat" <> NumCdeAchat then
                         if EnteteAchat.Get(EnteteAchat."Document Type"::Order, UCContainer."No. commande achat") then begin
-                            EnteteAchat.ObtenirInfosDocumentVenteLie(NoDocVente, DateChargementTxt, DateLivDemandeeTxt,PhasesTxt);
+                            EnteteAchat.ObtenirInfosDocumentVenteLie(NoDocVente, DateChargementTxt, DateLivDemandeeTxt, PhasesTxt);
                             TransfererUC := (Copystr(NoDocVente, 1, 2) = 'CC'); //Pas génial mais permet d'exclure les devis et la valeur "Multiple" 
                         end;
 
@@ -734,7 +734,7 @@ table 50040 Container
                             UC.Insert();
                         end;
                     end;
-                        
+
                     NumCdeAchat := UCContainer."No. commande achat";
                     UCContainer."Statut UC" := UCContainer."Statut UC"::"Reçue";
                     UCContainer.Modify();
@@ -1010,6 +1010,7 @@ table 50040 Container
     var
         EnteteFactAchat: Record "Purch. Inv. Header";
         EnteteAvoirAchat: Record "Purch. Cr. Memo Hdr.";
+        RepriseFactAvoirTransitNAV: Record RepriseFacturesTransitaires;
         MontantTotal: Decimal;
     begin
         MontantTotal := 0;
@@ -1030,6 +1031,16 @@ table 50040 Container
                 EnteteAvoirAchat.CalcFields(Amount);
                 MontantTotal := MontantTotal - EnteteAvoirAchat.Amount;
             until EnteteAvoirAchat.Next() = 0;
+
+        RepriseFactAvoirTransitNAV.SetCurrentKey("No. container");
+        RepriseFactAvoirTransitNAV.SetRange("No. container", Rec."No.");
+        if RepriseFactAvoirTransitNAV.FindSet(false) then
+            repeat
+                if RepriseFactAvoirTransitNAV."Type document" = RepriseFactAvoirTransitNAV."Type document" then
+                    MontantTotal := MontantTotal + RepriseFactAvoirTransitNAV.Montant
+                else
+                    MontantTotal := MontantTotal - RepriseFactAvoirTransitNAV.Montant;
+            until RepriseFactAvoirTransitNAV.Next() = 0;
 
         exit(MontantTotal);
     end;

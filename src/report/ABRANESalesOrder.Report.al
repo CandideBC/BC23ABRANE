@@ -994,7 +994,7 @@ report 50005 "ABRANE : Sales - Order"
                             MoreLines := TempSalesLine.Find('+');
                             while MoreLines and (TempSalesLine.Description = '') and (TempSalesLine."Description 2" = '') and
                                   (TempSalesLine."No." = '') and (TempSalesLine.Quantity = 0) and
-                                  (TempSalesLine.Amount = 0)
+                                  (TempSalesLine.Amount = 0) and (TempSalesLine."SubTotal Amount" = 0)
                             do
                                 MoreLines := TempSalesLine.Next(-1) <> 0;
                             if not MoreLines then
