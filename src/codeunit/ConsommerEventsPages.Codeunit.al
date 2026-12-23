@@ -4,8 +4,6 @@ codeunit 50018 ConsommerEventsPages
     begin
     end;
 
-
-
     [EventSubscriber(ObjectType::Page, 42, OnBeforePostSalesOrder, '', false, false)]
     local procedure Page42_OnBeforePostSalesOrder(var SalesHeader: Record "Sales Header")
     var

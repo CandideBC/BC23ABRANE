@@ -32,7 +32,10 @@ pageextension 50084 SalesCreditMemoExtension extends "Sales Credit Memo"
         {
             Visible = true;
         }
-
+        modify("Prices Including VAT")
+        {
+            Visible = true;
+        }
         addbefore("No.")
         {
             field(ass; Rec.ass)
@@ -42,7 +45,7 @@ pageextension 50084 SalesCreditMemoExtension extends "Sales Credit Memo"
             }
 
         }
-
+        
         addbefore(Status)
         {
             field("Amount included Ecotax"; Rec."Amount included Ecotax")
@@ -148,6 +151,50 @@ pageextension 50084 SalesCreditMemoExtension extends "Sales Credit Memo"
                 ToolTip = 'Code banque';
             }
 
+        }
+
+        addafter(Billing)
+        {
+            group(LivraisonAvoir)
+            {
+                Caption = 'Livraison';
+
+                field("Ship-to Name"; Rec."Ship-to Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Nom du destinataire';
+                }
+                field("Ship-to Name 2"; Rec."Ship-to Name 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Nom 2 du destinataire';
+                }
+                field("Ship-to Address"; Rec."Ship-to Address")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Adresse du destinataire';
+                }
+                field("Ship-to Address 2"; Rec."Ship-to Address 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Adresse 2 du destinataire';
+                }
+                field("Ship-to Post Code"; Rec."Ship-to Post Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Code postal du destinataire';
+                }
+                field("Ship-to City"; Rec."Ship-to City")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Ville du destinataire';
+                }
+                field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Code pays du destinataire';
+                }
+            }
         }
 
     }

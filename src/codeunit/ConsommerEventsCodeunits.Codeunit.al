@@ -117,7 +117,7 @@ codeunit 50017 ConsommerEventsCodeunits
 
         if (SalesCrMemoHeader."Bill-to Country/Region Code" <> 'FR') and (SalesCrMemoHeader."Bill-to Country/Region Code" <> '') then begin
             SalesCrMemoHeader."Concerne DEB" := (Pays."Intrastat Code" <> '') and not SalesHeader."Facture acompte";
-            SalesCrMemoHeader.Modify();
+            //SalesCrMemoHeader.Modify();
         end;
         //KAN.FHA 17/11/2026 DEBUT
         if SalesCrMemoHeader."Code chantier" <> '' then
