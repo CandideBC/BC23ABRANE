@@ -27,6 +27,12 @@ table 50063 "Piles ABRANE"
             CalcFormula = count("Dossier BE" where ("Alerte decalage date" = const(true)));
             FieldClass = FlowField;
         }
+        field(40; "OCR : packing lists"; Integer)
+        {
+            Caption = 'OCR packing lists';
+            CalcFormula = count("OCR Packing List");
+            FieldClass = FlowField;
+        }
     }
     keys
     {

@@ -1489,6 +1489,8 @@ tableextension 50013 SalesHeaderExtension extends "Sales Header"
         if not ("Document Type" in ["Document Type"::Quote, "Document Type"::Order]) then
             exit(false);
 
+        Rec.MAJDossierBE();
+
         if "Devis Stock" and ("Document Type" = "Document Type"::Quote) then
             if not CONFIRM(CreerAchatDevisStockLbl) then
                 exit(false);

@@ -152,6 +152,9 @@ codeunit 50001 "Eclater nomenclature ABRANE"
             ToSalesLine."Composant de la ligne No." := SalesLine."Line No.";
             ToSalesLine.Validate("Unit Price", 0);
             ToSalesLine."Prix bloque" := true;
+            //KAN.FHA 24/12/2026 DEBUT
+            ToSalesLine.Phase := SalesLine.Phase;   // le composant reprend la phase du composé
+            //KAN.FHA 24/12/2026 FIN
             ToSalesLine.Insert();
 
             ToSalesLine."Shortcut Dimension 1 Code" := SalesLine."Shortcut Dimension 1 Code";

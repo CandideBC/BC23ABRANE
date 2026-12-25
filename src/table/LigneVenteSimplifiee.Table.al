@@ -156,12 +156,12 @@ table 50005 "Ligne vente simplifiee"
                     TempLigneVente.Validate(Type, Type);
                     TempLigneVente.Validate("No.", "No.");
                     TempLigneVente.insert();
-                    
+
                     //Description := TempLigneVente.Description;
-                    TempLigneVente.Validate(Quantity,Quantite);
+                    TempLigneVente.Validate(Quantity, Quantite);
                     Rec."prix unitaire" := TempLigneVente."Unit Price";
                     Rec."% remise ligne" := TempLigneVente."Line Discount %";
-                    
+
                     Rec.Montant := TempLigneVente.Amount;
                     /*
                     if Type = Type::Item then begin
@@ -180,7 +180,7 @@ table 50005 "Ligne vente simplifiee"
 
                         end;
                         */
-                        
+
                     //end;
                     exit;
                 end;
@@ -701,7 +701,7 @@ table 50005 "Ligne vente simplifiee"
                     //KAN.FHA 22/12/2026 DEBUT
                     LigneVente.Phase := LigneMere.Phase;
                     //KAN.FHA 22/12/2026 FIN
-                    
+
                     LigneVente."Type ligne" := LigneMere."Type ligne";
                     //KAN.FHA 20/05/2026 DEBUT
                     if (LigneVente.Type = LigneVente.Type::Item) and (LigneVente."Article divers") then begin
@@ -808,6 +808,9 @@ table 50005 "Ligne vente simplifiee"
                 LigneVente."Type ligne" := LigneVenteSimplifiee."Type ligne";
                 LigneVente."Vendor No." := LigneVenteSimplifiee."No. fournisseur";
                 LigneVente."Ligne eclatee" := LigneVenteSimplifiee."Ligne eclatee";
+                //KAN.FHA 24/12/2026 DEBUT
+                LigneVente.Phase := LigneVenteSimplifiee.Phase;   // la renumerotation ne doit pas faire perdre la phase
+                //KAN.FHA 24/12/2026 FIN
                 LigneVente.insert();
             until LigneVenteSimplifiee.Next() = 0;
             LigneVenteSimplifiee.DeleteAll(); //Pour éviter de remettre à jour les lignes qui sont à l'écran puisque leur numero de ligne ne correspond plus aux lignes ventes recrees

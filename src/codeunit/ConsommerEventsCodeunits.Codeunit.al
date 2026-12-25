@@ -3,7 +3,9 @@ codeunit 50017 ConsommerEventsCodeunits
     Permissions = tabledata "Sales Invoice Header" = rm,
                 tableData "Purch. Inv. Header" = rm,
                 tabledata "Sales Shipment Header" = rm,
-                tabledata "Sales Shipment Line" = rm;
+                tabledata "Sales Shipment Line" = rm,
+                tabledata "Sales Cr.Memo Header" = rm,
+                tabledata "Sales Cr.Memo Line" = rm;
 
     [EventSubscriber(ObjectType::Codeunit, 12, OnBeforeInsertDtldCustLedgEntry, '', false, false)]
     local procedure CU12_OnBeforeInsertDtldCustLedgEntry(var DtldCustLedgEntry: Record "Detailed Cust. Ledg. Entry"; GenJournalLine: Record "Gen. Journal Line")

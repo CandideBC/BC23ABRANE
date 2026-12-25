@@ -112,8 +112,12 @@ page 50020 "Insert Component"
                     RecSalesLine."Composant de la ligne No." := NumLigneParent;
                     RecSalesLine."BOM Item No." := NumArticleParent;
                     RecSalesLine."Quantite pour 1" := QuantitePour1;
+                    //KAN.FHA 24/12/2026 DEBUT
+                    if RecSalesLine.Phase = 0 then //La phase pourrait etre venue de l'article
+                        RecSalesLine.Phase := LigneParent.Phase;
+                    //KAN.FHA 24/12/2026 FIN
                     RecSalesLine.Insert();
-                    RecSalesLine.Validate("Location Code", LigneParent."Code magasin");
+                    RecSalesLine.Validate("Location Code", LigneParent."Code magasin"); 
                     RecSalesLine.Modify();
                 end else begin
                     LigneVente.Get(TypeDocumentOrigine, NoDocumentOrigine, NumLigneOrigine);
@@ -127,6 +131,9 @@ page 50020 "Insert Component"
                     RecSalesLine.Validate("Unit Price", 0);
                     RecSalesLine."Composant de la ligne No." := LigneVente."Composant de la ligne No.";
                     RecSalesLine."BOM Item No." := NumArticleParent;
+                    //KAN.FHA 24/12/2026 DEBUT
+                    RecSalesLine.Phase := LigneVente.Phase;
+                    //KAN.FHA 24/12/2026 FIN
                     RecSalesLine.Insert();
                     RecSalesLine.Validate("Location Code", LigneVente."Location Code");
                     RecSalesLine.Modify();
